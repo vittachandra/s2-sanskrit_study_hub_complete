@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="briefing">
+<title>S2 Sanskrit Semester Study &amp; Exam Prep Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+  --positive: #1d6356;
+  --positive-bg: #e1efe9;
+  --warning: #785008;
+  --warning-bg: #f5e6c4;
+  --error-bg: #fce8e6;
+  --masc-bg: #e6f0f5;
+  --masc-fg: #143d52;
+  --fem-bg: #f9ebea;
+  --fem-fg: #7a1f28;
+  --neut-bg: #eaf3ec;
+  --neut-fg: #1a5435;
+  --same-hl: #fff3bf;
+  --focus: #1f4e5f;
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+  --font-headline: 'Noto Sans Devanagari', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Noto Sans Devanagari', 'Geist Mono', monospace;
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --badge-radius: 2px;
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.06em;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; background: var(--background); color: var(--on-surface); font-family: var(--font-body); font-size: var(--body-size); line-height: 1.6; }
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+.page-shell { max-width: 1280px; margin: 0 auto; padding: var(--space-lg); display: grid; gap: var(--space-lg); }
+.page-shell * { min-width: 0; }
+
+.dossier-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); border-bottom: var(--section-rule); padding-bottom: var(--space-sm); margin-bottom: var(--space-md); }
+.dossier-left { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.dossier-pill { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; font-size: var(--label-size); letter-spacing: var(--label-tracking); text-transform: uppercase; padding: var(--space-xs) var(--space-sm); border-radius: var(--badge-radius); }
+.dossier-meta { font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); }
+
+.site-title { font-family: var(--font-headline); font-size: var(--display-size); font-weight: 700; letter-spacing: var(--heading-tracking); line-height: 1.15; margin: 0; color: var(--on-surface); }
+.site-standfirst { font-weight: 600; color: var(--secondary); margin: var(--space-xs) 0 0; font-size: var(--subhead-size); }
+
+.kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--space-md); }
+.figure-card { background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded-lg); padding: var(--space-md); }
+.figure-label { font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); text-transform: uppercase; letter-spacing: var(--label-tracking); }
+.figure-value { font-family: var(--font-headline); font-size: 1.65rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: var(--space-xs); color: var(--on-surface); }
+.figure-sub { font-size: 0.8125rem; color: var(--secondary); font-weight: 600; margin-top: var(--space-xs); }
+
+.nav-tabs { display: flex; flex-wrap: wrap; gap: var(--space-sm); border-bottom: var(--section-rule); padding-bottom: var(--space-sm); }
+.tab-btn { min-height: 44px; padding: var(--space-sm) var(--space-md); background: var(--surface-container-low); color: var(--on-surface); border: var(--card-border); border-radius: var(--rounded); cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: var(--space-xs); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.tab-btn:hover { background: var(--surface-container-high); }
+.tab-btn.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.tab-idx { font-family: var(--font-label); font-size: var(--label-size); opacity: 0.85; }
+.tab-panel { display: none; gap: var(--space-lg); }
+.tab-panel.active { display: grid; animation: fadeIn var(--dur-short) var(--ease-out); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); border-top: var(--section-rule); padding-top: var(--space-md); margin-top: var(--space-sm); }
+.section-head h2 { font-family: var(--font-headline); font-size: var(--headline-size); font-weight: 700; margin: 0; color: var(--on-surface); }
+.section-tag { font-family: var(--font-label); font-size: var(--label-size); color: var(--secondary); font-weight: 600; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-md); }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: var(--space-md); }
+.panel { background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded-lg); padding: var(--space-md); }
+.aside-box { background: var(--surface-container); border-top: var(--section-rule); border-radius: var(--rounded); padding: var(--space-md); }
+.formula-box { background: var(--surface-container); border-left: 4px solid var(--secondary); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); font-weight: 600; }
+.sloka-box { background: var(--warning-bg); border-left: 4px solid var(--tertiary); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); color: var(--on-surface); font-weight: 500; }
+
+.controls-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-md); }
+.field { display: grid; gap: var(--space-xs); }
+.field label { font-family: var(--font-label); font-size: var(--label-size); font-weight: 600; color: var(--on-surface-variant); text-transform: uppercase; letter-spacing: var(--label-tracking); }
+.field input, .field select { min-height: 44px; padding: var(--space-xs) var(--space-md); background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: var(--rounded); color: var(--on-surface); }
+.field select { padding-right: var(--space-xl); }
+
+.btn { min-height: 44px; padding: var(--space-xs) var(--space-md); border-radius: var(--rounded); cursor: pointer; font-weight: 600; border: 1px solid var(--outline-variant); background: var(--surface-container-low); color: var(--on-surface); transition: background-color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--surface-container-high); }
+.btn-primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+.btn-pill { min-height: 40px; padding: var(--space-xs) var(--space-md); border-radius: var(--rounded); border: var(--card-border); background: var(--surface-container-low); color: var(--on-surface); cursor: pointer; font-weight: 600; font-size: 0.875rem; }
+.btn-pill:hover { background: var(--surface-container-high); }
+.btn-pill.active { background: var(--secondary); color: var(--on-primary); border-color: var(--secondary); }
+.btn-reset { background: var(--warning-bg); color: var(--tertiary); border-color: var(--tertiary); }
+
+.table-wrap { overflow-x: auto; border: var(--card-border); border-radius: var(--rounded-lg); background: var(--surface-container-low); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: var(--space-sm) var(--space-md); text-align: left; border-bottom: 1px solid var(--outline-variant); vertical-align: top; }
+thead th { background: var(--surface-container); font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; color: var(--on-surface); border-bottom: var(--section-rule); white-space: nowrap; }
+tbody tr:hover { background: var(--background); }
+
+.skt { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.tag { display: inline-block; padding: 2px var(--space-sm); border-radius: var(--badge-radius); font-size: 0.75rem; font-weight: 700; }
+.tag-gold { background: var(--primary-container); color: var(--on-primary-container); }
+.tag-amber { background: var(--warning-bg); color: var(--tertiary); }
+.tag-pos { background: var(--positive-bg); color: var(--positive); }
+.tag-err { background: var(--error-bg); color: var(--error); }
+.tag-masc { background: var(--masc-bg); color: var(--masc-fg); }
+.tag-fem { background: var(--fem-bg); color: var(--fem-fg); }
+.tag-neut { background: var(--neut-bg); color: var(--neut-fg); }
+.col-masc { background: var(--masc-bg); color: var(--masc-fg); }
+.col-fem { background: var(--fem-bg); color: var(--fem-fg); }
+.col-neut { background: var(--neut-bg); color: var(--neut-fg); }
+.same-form { background: var(--same-hl) !important; outline: 1px solid var(--tertiary); }
+
+.chain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: var(--space-sm); }
+.chain-col { background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-sm); }
+.chain-col h4 { margin: 0 0 var(--space-xs); font-size: 0.85rem; border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-xs); }
+.chain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 0.875rem; }
+.chain-list li { display: flex; justify-content: space-between; gap: var(--space-xs); padding: 2px 4px; border-radius: 2px; }
+.chain-list li:nth-child(even) { background: var(--background); }
+
+.quiz-card { background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded-lg); padding: var(--space-md); display: grid; gap: var(--space-sm); }
+.quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-sm); }
+.quiz-opt { min-height: 44px; text-align: left; padding: var(--space-sm) var(--space-md); border: var(--card-border); border-radius: var(--rounded); background: var(--background); cursor: pointer; font-weight: 500; }
+.quiz-opt:hover { background: var(--surface-container-high); }
+.quiz-opt.correct { background: var(--positive-bg); border-color: var(--positive); color: var(--positive); font-weight: 700; }
+.quiz-opt.wrong { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+.feedback-msg { font-size: 0.875rem; font-weight: 600; padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded); }
+.feedback-ok { background: var(--positive-bg); color: var(--positive); }
+.feedback-bad { background: var(--error-bg); color: var(--error); }
+
+.num-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr)); gap: var(--space-xs); }
+.num-cell { background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-xs) var(--space-sm); font-size: 0.85rem; }
+.num-cell.trap { border-left: 3px solid var(--error); background: var(--warning-bg); }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .page-shell { padding: var(--space-sm); }
+  .tab-btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">S2 Sanskrit Dossier</span>
+        <span class="dossier-meta">संस्कृत-अध्ययन-कोषः • COMPLETE PARADIGMS, RULES &amp; DRILLS</span>
+      </div>
+      <div class="dossier-meta" id="saved-status">Progress sync ready</div>
+    </div>
+    <h1 class="site-title">S2 Sanskrit Semester Study &amp; Exam Prep Hub</h1>
+    <p class="site-standfirst">Unified Parasmaipada Lakāras, Multi-Upasargas, Complete Ajanta Vibhaktis, Pronouns &amp; -क्तवतु Participles, Svara Sandhi (Māheśvara + Scriptural Verses), Anusvāra-Ṇatva Rules, and 25-Homework Practice Suite.</p>
+  </header>
+
+  <section class="kpi-strip" aria-label="Study Coverage Summary">
+    <div class="figure-card">
+      <div class="figure-label">Verbs &amp; Prefixes</div>
+      <div class="figure-value">40 + 22</div>
+      <div class="figure-sub">5 Lakāras, Ktvā/Lyap, Tumun, Upasargas</div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-label">Ajanta &amp; Pronouns</div>
+      <div class="figure-value">16 + 7</div>
+      <div class="figure-sub">All Stems (a–ṛ) + Kāraka/Upapada Matrix</div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-label">Svara Sandhi</div>
+      <div class="figure-value">6 Rules</div>
+      <div class="figure-sub">Māheśvara Sūtras + Gītā &amp; Rāmāyaṇa</div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-label">Practice Progress</div>
+      <div class="figure-value" id="kpi-score">0 / 0</div>
+      <div class="figure-sub" id="kpi-streak">Saved automatically via Notebook API</div>
+    </div>
+  </section>
+
+  <nav class="nav-tabs" role="tablist" aria-label="Course Modules">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="btn-tab-1" onclick="switchTab(1)"><span class="tab-idx">01</span> Lakāras &amp; Upasargas</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" id="btn-tab-2" onclick="switchTab(2)"><span class="tab-idx">02</span> Ajanta &amp; Vibhakti Rules</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" id="btn-tab-3" onclick="switchTab(3)"><span class="tab-idx">03</span> Pronouns &amp; -क्तवतु</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" id="btn-tab-4" onclick="switchTab(4)"><span class="tab-idx">04</span> Svara Sandhi &amp; Filters</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" id="btn-tab-5" onclick="switchTab(5)"><span class="tab-idx">05</span> Anusvāra-niyamaḥ</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" id="btn-tab-6" onclick="switchTab(6)"><span class="tab-idx">06</span> Practice &amp; Homework Hub</button>
+  </nav>
+
+  <!-- TAB 1: LAKĀRAS & UPASARGAS -->
+  <section id="tab-1" class="tab-panel active" role="tabpanel" aria-labelledby="btn-tab-1">
+    <div class="section-head">
+      <h2>01. Parasmaipada Lakāra Matrix &amp; Tense-Mood Classification</h2>
+      <span class="section-tag">लट् • लृट् • लोट् • लङ् • विधिलिङ्</span>
+    </div>
+
+    <div class="two-col">
+      <div class="sloka-box">
+        <div class="skt">लड्वर्तमाने लेड्वेदे भूते लुङ्लङ् लिटस्तथा।<br>विध्याशिषोस्तु लिङ्लोटौ लृङ्लृटौ लुड् भविष्यति॥</div>
+        <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;"><strong>Kāla (Time):</strong> वर्तमानकालः (लट्) · भूतकालः (लिट्, लङ्, लुङ्) · भविष्यत्कालः (लुट्, लृट्).<br><strong>Bhāva (Mood):</strong> आज्ञा/प्रार्थना/इच्छा (लोट्) · विधि/आशीर्लिङ् (विधिलिङ्) · क्रियातिपत्तिः (लृङ्). S2 covers: <strong>लट्, लृट्, लोट्, लङ्, विधिलिङ्</strong>.</p>
+      </div>
+      <div class="aside-box">
+        <strong>Person &amp; Subject Concord:</strong>
+        <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem; font-size:0.9rem;">
+          <li><strong>प्रथमपुरुषः:</strong> सः/सा/तत्/भवान्/नाम (1), तौ/ते (2), ते/ताः/तानि/भवन्तः (3+)</li>
+          <li><strong>मध्यमपुरुषः:</strong> त्वम् (1), युवाम् (2), यूयम् (3+)</li>
+          <li><strong>उत्तमपुरुषः:</strong> अहम् (1), आवाम् (2), वयम् (3+)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>लकारः</th><th>प्रथम (एक / द्वि / बहु)</th><th>मध्यम (एक / द्वि / बहु)</th><th>उत्तम (एक / द्वि / बहु)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>लट्</strong> (Present)</td><td class="skt">(अ)ति · (अ)तः · (अ)न्ति</td><td class="skt">(अ)सि · (अ)थः · (अ)थ</td><td class="skt">(आ)मि · (आ)वः · (आ)मः</td></tr>
+          <tr><td><strong>लृट्</strong> (Future)</td><td class="skt">(इष्य)ति · (इष्य)तः · (इष्य)न्ति</td><td class="skt">(इष्य)सि · (इष्य)थः · (इष्य)थ</td><td class="skt">(इष्या)मि · (इष्या)वः · (इष्या)मः</td></tr>
+          <tr><td><strong>लोट्</strong> (Imperative)</td><td class="skt">(अ)तु · (अ)ताम् · (अ)न्तु</td><td class="skt">अ / ∅ · (अ)तम् · (अ)त</td><td class="skt">(आ)नि · (आ)व · (आ)म</td></tr>
+          <tr><td><strong>लङ्</strong> (Past)</td><td class="skt">अ+(अ)त् · अ+(अ)ताम् · अ+(अ)न्</td><td class="skt">अ+(अ)ः · अ+(अ)तम् · अ+(अ)त</td><td class="skt">अ+(अ)म् · अ+(आ)व · अ+(आ)म</td></tr>
+          <tr><td><strong>विधिलिङ्</strong> (Potential)</td><td class="skt">(ए)त् · (ए)ताम् · (ए)युः</td><td class="skt">(ए)ः · (ए)तम् · (ए)त</td><td class="skt">(एय)म् · (ए)व · (ए)म</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head">
+      <h2>Interactive 40-Verb Full 5-Lakāra Conjugator</h2>
+      <span class="section-tag">SELECT ANY ROOT FOR ALL 45 FORMS</span>
+    </div>
+
+    <div class="panel">
+      <div class="controls-row">
+        <div class="field" style="flex:1 1 260px;">
+          <label for="verb-select">Choose Verbal Root (40 S2 Parasmaipada Dhātus)</label>
+          <select id="verb-select" onchange="renderVerbDetail(this.value)"></select>
+        </div>
+        <div class="field" style="flex:1 1 220px;">
+          <label for="verb-search">Filter 40-Verb Master Table</label>
+          <input type="text" id="verb-search" placeholder="Search root, meaning, or Sanskrit..." oninput="filterVerbTable(this.value)">
+        </div>
+      </div>
+      <div id="verb-detail-out" style="margin-top:var(--space-md);"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>धातुः &amp; Meaning</th><th>लट् (एक / बहु)</th><th>लृट् (एक / बहु)</th><th>लोट् (एक / बहु)</th><th>लङ् (एक / बहु)</th><th>विधिलिङ् (एक / बहु)</th><th>क्तवतु (पुं. एक / बहु)</th><th>क्त्वा / ल्यप् &amp; तुमुन्</th>
+          </tr>
+        </thead>
+        <tbody id="verb-master-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="section-head">
+      <h2>22 Upasargas, Multi-Prefix Derivations &amp; अलम् Syntax</h2>
+      <span class="section-tag">उपसर्गाः • द्वौ त्रयः उपसर्गाः • अलम्</span>
+    </div>
+
+    <div class="two-col">
+      <div class="sloka-box">
+        <div class="skt"><strong>22 Upasargas Śloka:</strong><br>प्रपरापसमन्ववनिर्निसो दुर्दुरत्यधि।<br>प्रत्यभिपर्युपोत्सु च विंशतिर्द्विसमाह्वयाः॥</div>
+        <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;"><strong>22 List:</strong> प्र, परा, अप, सम्, अनु, अव, निस्, निर्, दुस्, दुर्, वि, आ (आङ्), नि, अधि, अपि, अति, सु, उत्, अभि, प्रति, परि, उप।</p>
+        <div class="skt" style="margin-top:var(--space-sm); border-top:1px solid var(--outline-variant); padding-top:var(--space-xs);"><strong>हृ धातुः + उपसर्गाः:</strong> प्रहाराहार संहार विहार परिहारवत्॥<br>
+        • हरति (रमा पुष्पं हरति) · प्र + हरति = प्रहरति (वाली सुग्रीवं प्रहरति) · आ + हरति = आहरति (गोविन्दः पुण्यम् आहरति) · सम् + हरति = संहरति (रामः रावणं संहरति) · वि + हरति = विहरति (बालकः क्रीडाङ्गणे विहरति) · परि + हरति = परिहरति (शिक्षकः संशयं परिहरति)</div>
+      </div>
+      <div class="aside-box">
+        <strong>5 Core Upasarga Rules:</strong>
+        <ol style="margin:var(--space-xs) 0 0; padding-left:1.2rem; font-size:0.9rem;">
+          <li><strong>धातोः पूर्वम्:</strong> उपसर्गः धातोः पूर्वं भवति (prefix attaches before the verbal root).</li>
+          <li><strong>अर्थपरिवर्तनम्:</strong> उपसर्गयोगेन धात्वर्थः परिवर्तते, अनुवर्तते वा विशिष्यते (changes, follows, or intensifies meaning).</li>
+          <li><strong>लङ्-लकारः:</strong> भूतकालस्य 'अ' उपसर्गस्य अनन्तरं (धातोः पूर्वं) भवति — e.g., प्र + अ + हरत् = प्राहरत्, उप + अ + गच्छत् = उपागच्छत्।</li>
+          <li><strong>क्त्वा → ल्यप्:</strong> उपसर्गयुक्तधातोः क्त्वा-स्थाने ल्यप् (-य) भवति — गत्वा → आगम्य / आगत्य, हत्वा → संहृत्य।</li>
+          <li><strong>सन्धि-नियमाः:</strong> उपसर्ग-धात्वोः मध्ये नित्यः सन्धिः भवति — प्रति + आ + गम् = प्रत्यागच्छति (यण्)।</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="panel">
+        <span class="tag tag-gold">Multi-Upasarga Rule</span>
+        <p class="skt" style="margin:var(--space-xs) 0;">उपसर्गः धातोः पूर्वं भवति। कदाचित् धातोः पूर्वं द्वौ त्रयः उपसर्गाः भवन्ति।</p>
+        <p style="margin:0; font-size:0.875rem;"><strong>2-Upasarga Derivations:</strong><br>
+        • <span class="skt">सम् + आ + गम् = समागच्छति</span> (comes together / arrives)<br>
+        • <span class="skt">प्रति + आ + गम् = प्रत्यागच्छति</span> (Yaṇ Sandhi: इ + आ = या; returns)<br>
+        • <span class="skt">उप + सम् + कृ = उपसंस्करोति</span> (refines / prepares)</p>
+      </div>
+      <div class="panel">
+        <span class="tag tag-amber">3-Upasarga &amp; Multi-Prefix Lyap</span>
+        <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;"><strong>Step-by-step 3-Upasarga Yaṇ Derivation:</strong><br>
+        <span class="skt">अभि + वि + आ + हृ</span><br>
+        Step 1: <span class="skt">वि + आ = व्या</span> (इ + आ = या by Yaṇ Sandhi)<br>
+        Step 2: <span class="skt">अभि + व्या = अभिव्या</span><br>
+        Result: <span class="skt">अभिव्याहरति</span> (utters / speaks clearly)<br>
+        <strong>Multi-prefix Lyap:</strong> <span class="skt">समागत्य</span> (having arrived), <span class="skt">प्रत्यागम्य</span> (having returned), <span class="skt">अभिव्याहृत्य</span> (having uttered).</p>
+      </div>
+      <div class="panel">
+        <span class="tag tag-pos">अलम् Upapada Syntax</span>
+        <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+          <strong>1. अलम् + तृतीया (Prohibition / "Enough of"):</strong><br>
+          <span class="skt">अलं कोलाहलेन।</span> (Enough of noise!) · <span class="skt">अलं चिन्तया।</span> (Stop worrying!)<br>
+          <strong>2. अलम् + चतुर्थी (Competence / "Sufficient for"):</strong><br>
+          <span class="skt">मल्लो मल्लाय अलम्।</span> (One wrestler is a match for another) · <span class="skt">हरिः दैत्येभ्यः अलम्।</span> (Hari is capable against the demons.)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: AJANTA ŚABDA & VIBHAKTI RULES -->
+  <section id="tab-2" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-2">
+    <div class="section-head">
+      <h2>02. Complete Ajanta Paradigms (पुं / स्त्री / नपुं — a, ā, i, ī, u, ū, ṛ)</h2>
+      <span class="section-tag">COLOR-CODED BY GENDER &amp; IDENTICAL FORMS</span>
+    </div>
+
+    <div class="panel">
+      <div class="controls-row">
+        <div class="field" style="flex:1 1 220px;">
+          <label for="ajanta-group">Select Stem Group</label>
+          <select id="ajanta-group" onchange="renderAjantaTable(this.value)">
+            <option value="g1">Group 1: अ / आ / ई (राम, सीता, लेखनी/नदी, पुस्तक)</option>
+            <option value="g2">Group 2: इ-कारान्त (हरि, पति [Special], मति, वारि)</option>
+            <option value="g3">Group 3: उ / ऊ-कारान्त (गुरु, धेनु, वधू [Long ū], मधु)</option>
+            <option value="g4">Group 4: ऋ-कारान्त (कर्तृ पुं, पितृ, मातृ, स्वसृ [Special], कर्तृ नपुं)</option>
+            <option value="g5">Group 5: ककार-रूपाणि (किम् — पुं, स्त्री, नपुं)</option>
+          </select>
+        </div>
+        <button type="button" class="btn" id="btn-hl-same" onclick="toggleSameForms()">Highlight Identical Forms (Within Paradigm)</button>
+        <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+          <span class="tag tag-masc">पुल्लिङ्ग (Masc.)</span>
+          <span class="tag tag-fem">स्त्रीलिङ्ग (Fem.)</span>
+          <span class="tag tag-neut">नपुंसकलिङ्ग (Neut.)</span>
+        </div>
+      </div>
+      <div id="ajanta-table-out" style="margin-top:var(--space-md);"></div>
+    </div>
+
+    <div class="card-grid">
+      <div class="panel">
+        <span class="tag tag-gold">Single-Column नदी Shortcut Chain</span>
+        <p style="font-size:0.875rem; margin:var(--space-xs) 0;">All long ई feminine nouns (नदी, लेखनी, गौरी, भवती, कूपी, पठितवती) follow one exact chain:</p>
+        <div class="skt" style="font-size:0.9rem; line-height:1.7;">
+          <strong>एक:</strong> नदी · नदीम् · नद्या · नद्यै · नद्याः · नद्याः · नद्याम् · हे नदि!<br>
+          <strong>द्वि:</strong> नद्यौ · नद्यौ · नदीभ्याम् · नदीभ्याम् · नदीभ्याम् · नद्योः · नद्योः · हे नद्यौ!<br>
+          <strong>बहु:</strong> नद्यः · नदीः · नदीभिः · नदीभ्यः · नदीभ्यः · नदीनाम् · नदीषु · हे नद्यः!
+        </div>
+      </div>
+      <div class="panel">
+        <span class="tag tag-amber">Exam Trap Spotlights &amp; Dual Patterns</span>
+        <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem; font-size:0.875rem;">
+          <li><strong>पति (Special) vs हरि:</strong> पत्या (3.1), पत्ये (4.1), पत्युः (5.1/6.1), पत्यौ (7.1), पत्योः (6.2/7.2) vs हरिणा, हरये, हरेः, हरौ, हर्योः। (Compound भूपति follows हरि!)</li>
+          <li><strong>स्वसृ vs मातृ/पितृ:</strong> स्वसा, स्वसारौ, स्वसारः (long आ like कर्तृ); 2.3 is स्वसॄः (Fem. visarga) vs पितॄन् (Masc. न्).</li>
+          <li><strong>Dual 6th/7th Endings:</strong> -योः (रामयोः, हर्योः), <strong>-वोः (वध्वोः, धेन््वोः, गुर्वोः)</strong>, -णोः (वारिणोः), -नोः (मधुनोः), -त्रोः (पित्रोः/मात्रोः), -स्रोः (स्वस्रोः).</li>
+          <li><strong>Optional Fem. 4–7.1 (मति/धेनु):</strong> मतये/मत्यै, मतेः/मत्याः, मतौ/मत्याम्; धेनवे/धेन्वै, धेनोः/धेन्वाः, धेनौ/धेन्वाम्।</li>
+          <li><strong>Neuter Rule:</strong> Prathamā = Dvitīyā = Sambodhana (except Voc. sg. हे वारे/वारि, हे मधो/मधु). 3rd–7th match Masculine!</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <span class="tag tag-pos">S2 Class Slides Summary &amp; Quick Traps</span>
+        <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem; font-size:0.875rem;">
+          <li><strong>Slide 05/06:</strong> कर्तृ (Agent) has long आ in 1.2/1.3 (कर्तारौ, कर्तारः) &amp; 2.1/2.2 (कर्तारम्, कर्तारौ); Kinship पितृ/मातृ keep short अ (पितरौ, पितरः).</li>
+          <li><strong>Slide 10:</strong> 2.3 Feminine takes long vowel + ः (सीताः, नदीः, मतीः, धेनूः, वधूः, मातॄः, स्वसॄः); Masculine takes long vowel + न् (रामान्, हरीन्, पतीन्, गुरून्, पितॄन्).</li>
+          <li><strong>Kakāra Trap:</strong> कः/कौ/के (Masc.), का/के/काः (Fem.), किम्/के/कानि (Neut.). Note 7.1 कुत्र acts as indeclinable substitute for कस्मिन् / कस्याम्.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Pure Vertical Suffix Chains (प्रत्यय-श्रृङ्खलाः / स्तम्भ-प्रत्ययाः)</h2>
+      <span class="section-tag">100% VERTICAL ENDING CHAINS ACROSS ALL STEMS</span>
+    </div>
+    <div class="controls-row" style="margin-bottom:var(--space-sm);">
+      <button type="button" class="btn-pill active" id="vc-ek" onclick="renderVerticalChains('ek', this)">एकवचनम् (Singular)</button>
+      <button type="button" class="btn-pill" id="vc-dvi" onclick="renderVerticalChains('dvi', this)">द्विविचनम् (Dual)</button>
+      <button type="button" class="btn-pill" id="vc-bahu" onclick="renderVerticalChains('bahu', this)">बहुवचनम् (Plural)</button>
+    </div>
+    <div id="vertical-chains-out" class="chain-grid"></div>
+
+    <div class="section-head">
+      <h2>Consolidated Vibhakti Rules Matrix (Kārakam &amp; Upapada Triggers)</h2>
+      <span class="section-tag">ALL 7 VIBHAKTIS + EXACT SENTENCE EXAMPLES</span>
+    </div>
+    <div class="field" style="max-width:340px;">
+      <label for="vib-search">Filter Upapada / Kāraka Rules</label>
+      <input type="text" id="vib-search" placeholder="Search keyword (e.g., सह, नमः, भीतिः, कुशलः)..." oninput="filterVibhaktiRules(this.value)">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>विभक्तिः &amp; कारकम्</th><th>Trigger Type / Keywords (उपपद-पदानि)</th><th>Rule Meaning</th><th>Source Sentence Examples</th>
+          </tr>
+        </thead>
+        <tbody id="vib-rules-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: PRONOUNS & -क्तवतु MODULE -->
+  <section id="tab-3" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-3">
+    <div class="section-head">
+      <h2>03. Subantam vs. Tiṅantam Formulas &amp; -क्तवतु Core Principle</h2>
+      <span class="section-tag">प्रत्यय-सूत्रम् • ACTIVE PAST PARTICIPLE</span>
+    </div>
+
+    <div class="card-grid">
+      <div class="formula-box">1. तिङन्तम्: धातुः + तिङ्-प्रत्ययः = तिङन्तपदम् / क्रियापदम्<br><span class="skt" style="color:var(--secondary);">पठ् + तिप् = पठति</span></div>
+      <div class="formula-box">2. सुबन्तम्: प्रातिपदिकम् + सुप्-प्रत्ययः = सुबन्तपदम्<br><span class="skt" style="color:var(--secondary);">राम + सुँ = रामः</span></div>
+      <div class="formula-box">3. क्तवतु-पदम्: धातुः + क्तवतु-प्रत्ययः = प्रातिपदिकम् + सुप् = सुबन्तपदम्<br><span class="skt" style="color:var(--secondary);">पठितवान् (पुं) / पठितवती (स्त्री) / पठितवत् (नपुं)</span></div>
+    </div>
+
+    <div class="sloka-box">
+      <strong>Core Principle:</strong> <span class="skt">क्तवतुप्रत्ययान्त-पदं तिङन्तपदं न भवति, सुबन्तपदम् भवति। अतः त्रिषु लिङ्गेषु, त्रिषु वचनेषु, सप्तसु विभक्तिषु रूपाणि सिध्यन्ति।</span><br>
+      <strong>Adjective-Noun Agreement (विशेषण-विशेष्य-भावः):</strong> <span class="skt">यल्लिङ्गं यद्वचनं या च विभक्तिर्विशेष्यस्य। तल्लिङ्गं तद्वचनं सा च विभक्तिर्विशेषणस्यापि॥</span> (Must match in Gender, Number, and Case!)
+    </div>
+
+    <div class="section-head">
+      <h2>Complete 7-Vibhakti Pronoun Tables (सर्वनामानि)</h2>
+      <span class="section-tag">अस्मद् • युष्मद् • भवत् • भवती • तद् • एतद् • किम्</span>
+    </div>
+
+    <div class="panel">
+      <div class="controls-row">
+        <div class="field" style="flex:1 1 260px;">
+          <label for="pronoun-select">Select Pronoun Paradigm</label>
+          <select id="pronoun-select" onchange="renderPronounTable(this.value)">
+            <option value="asmad">अस्मद् (I / We — 3 Genders Same)</option>
+            <option value="yusmad">युष्मद् (You — 3 Genders Same)</option>
+            <option value="bhavat">भवत् (You Polite — पुं. Masc.)</option>
+            <option value="bhavati">भवती (You Polite — स्त्री. Fem. like नदी)</option>
+            <option value="tad_m">तद् (That / He — पुं. Masc.)</option>
+            <option value="tad_f">तद् (That / She — स्त्री. Fem.)</option>
+            <option value="tad_n">तद् (That / It — नपुं. Neut.)</option>
+            <option value="etad_m">एतद् (This — पुं. Masc.)</option>
+            <option value="etad_f">एतद् (This — स्त्री. Fem.)</option>
+            <option value="etad_n">एतद् (This — नपुं. Neut.)</option>
+            <option value="kim_all">किम् (Who / What — पुं, स्त्री, नपुं)</option>
+          </select>
+        </div>
+      </div>
+      <div id="pronoun-table-out" style="margin-top:var(--space-md);"></div>
+    </div>
+
+    <div class="section-head">
+      <h2>Pure Vertical Suffix Ending Chains for -क्तवतु (All 3 Genders)</h2>
+      <span class="section-tag">तवत्-प्रत्यय-स्तम्भाः (MASC. / FEM. / NEUT.)</span>
+    </div>
+
+    <div class="chain-grid">
+      <div class="chain-col col-masc">
+        <h4>पुल्लिङ्गम् (Masc. -वत् e.g. पठितवत्)</h4>
+        <ul class="chain-list skt">
+          <li><span>1</span><span>-वान् · -वन्तौ · -वन्तः</span></li>
+          <li><span>2</span><span>-वन्तम् · -वन्तौ · -वतः</span></li>
+          <li><span>3</span><span>-वता · -वद्भ्याम् · -वद्भिः</span></li>
+          <li><span>4</span><span>-वते · -वद्भ्याम् · -वद्भ्यः</span></li>
+          <li><span>5</span><span>-वतः · -वद्भ्याम् · -वद्भ्यः</span></li>
+          <li><span>6</span><span>-वतः · -वतोः · -वताम्</span></li>
+          <li><span>7</span><span>-वति · -वतोः · -वत्सु</span></li>
+          <li><span>स</span><span>हे -वन् · -वन्तौ · -वन्तः</span></li>
+        </ul>
+      </div>
+      <div class="chain-col col-fem">
+        <h4>स्त्रीलिङ्गम् (Fem. -वती like नदी)</h4>
+        <ul class="chain-list skt">
+          <li><span>1</span><span>-वती · -वत्यौ · -वत्यः</span></li>
+          <li><span>2</span><span>-वतीम् · -वत्यौ · -वतीः</span></li>
+          <li><span>3</span><span>-वत्या · -वतीभ्याम् · -वतीभिः</span></li>
+          <li><span>4</span><span>-वत्यै · -वतीभ्याम् · -वतीभ्यः</span></li>
+          <li><span>5</span><span>-वत्याः · -वतीभ्याम् · -वतीभ्यः</span></li>
+          <li><span>6</span><span>-वत्याः · -वत्योः · -वतीनाम्</span></li>
+          <li><span>7</span><span>-वत्याम् · -वत्योः · -वतीषु</span></li>
+          <li><span>स</span><span>हे -वति · -वत्यौ · -वत्यः</span></li>
+        </ul>
+      </div>
+      <div class="chain-col col-neut">
+        <h4>नपुंसकलिङ्गम् (Neut. -वत् e.g. पतितवत्)</h4>
+        <ul class="chain-list skt">
+          <li><span>1</span><span>-वत् · -वती · -वन्ति</span></li>
+          <li><span>2</span><span>-वत् · -वती · -वन्ति</span></li>
+          <li><span>3</span><span>-वता · -वद्भ्याम् · -वद्भिः</span></li>
+          <li><span>4</span><span>-वते · -वद्भ्याम् · -वद्भ्यः</span></li>
+          <li><span>5</span><span>-वतः · -वद्भ्याम् · -वद्भ्यः</span></li>
+          <li><span>6</span><span>-वतः · -वतोः · -वताम्</span></li>
+          <li><span>7</span><span>-वति · -वतोः · -वत्सु</span></li>
+          <li><span>स</span><span>हे -वत् · -वती · -वन्ति</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Laṅlakāra &lt;-&gt; Ktavatu Converter &amp; 7-Case Sentence Paradigms</h2>
+      <span class="section-tag">पठ् • लिख् • खाद् • MULTI-CLAUSE SYNTHESIS</span>
+    </div>
+
+    <div class="two-col">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>लङ्-लकारः (Past Finite)</th><th>क्तवतु (पुं. / स्त्री. / नपुं.)</th><th>English</th></tr></thead>
+          <tbody class="skt">
+            <tr><td>सः / सा अपठत्</td><td>सः पठितवान् / सा पठितवती</td><td>He / She read</td></tr>
+            <tr><td>तौ / ते अलिखताम्</td><td>तौ लिखितवन्तौ / ते लिखितवत्यौ</td><td>Those two wrote</td></tr>
+            <tr><td>ते / ताः अपठन्</td><td>ते पठितवन्तः / ताः पठितवत्यः</td><td>They read</td></tr>
+            <tr><td>अहम् अखादम्</td><td>अहं खादितवान् / खादितवती</td><td>I ate</td></tr>
+            <tr><td>त्वम् अपठः</td><td>त्वं पठितवान् / पठितवती</td><td>You read</td></tr>
+            <tr><td>मित्रम् अपतत्</td><td>मित्रं पतितवत्</td><td>Friend fell (Neut.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>विभक्तिः</th><th>7-Case -क्तवतु Sentence Paradigm (खाद् / रच् / पठ् / लिख्)</th></tr></thead>
+          <tbody class="skt">
+            <tr><td>1. प्रथमा</td><td>सर्पः अण्डान् खादितवान्। / छात्राः श्लोकं पठितवन्तः।</td></tr>
+            <tr><td>2. द्वितीया</td><td>खादितवन्तं सर्पं दृष्ट्वान्। / लिखितवतीं छात्रां पश्यति।</td></tr>
+            <tr><td>3. तृतीया</td><td>पद्यानि रचितवता कृष्णेन सह गच्छति। / पठितवत्या बालिकया उक्तम्।</td></tr>
+            <tr><td>4. चतुर्थी</td><td>खादितवते बालकाय फलं ददाति। / लिखितवत्यै छात्रायै पुस्तकं यच्छति।</td></tr>
+            <tr><td>5. पञ्चमी</td><td>पठितवतः गुरोः ज्ञानं प्राप्नोति। / आगतवत्याः मातुः प्रसादं स्वीकरोति।</td></tr>
+            <tr><td>6. षष्ठी</td><td>लिखितवतः कवेः नाम कालिदासः। / गीतवत्याः गायक्याः स्वरः मधुरः।</td></tr>
+            <tr><td>7. सप्तमी</td><td>पठितवति छात्रे आचार्यः स्निह्यति। / पतितवति पत्रे जलं तिष्ठति।</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <strong>Multi-Clause Vibhakti Synthesis Practice (Combining Finite Clauses with -क्तवतु Adjectives):</strong>
+      <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem; font-size:0.9rem;">
+        <li><strong>1st + 2nd:</strong> <span class="skt">बालकः पुस्तकं पठितवान्। सः तं बालकं पश्यति। → पुस्तकं पठितवन्तं बालकं सः पश्यति।</span></li>
+        <li><strong>1st + 3rd:</strong> <span class="skt">कृष्णः पद्यानि रचितवान्। अर्जुनः तेन सह युद्धं कृतवान्। → पद्यानि रचितवता कृष्णेन सह अर्जुनः युद्धं कृतवान्।</span></li>
+        <li><strong>1st + 4th:</strong> <span class="skt">बालकः मोदकं खादितवान्। माता तस्मै जलं दत्तवती। → मोदकं खादितवते बालकाय माता जलं दत्तवती।</span></li>
+        <li><strong>1st + 7th:</strong> <span class="skt">बालिका सुन्दरं चित्रं लिखितवती। पिता तस्यां स्निह्यति। → सुन्दरं चित्रं लिखितवत्यां बालिकायां पिता स्निह्यति।</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 4: SVARA SANDHI EQUATIONS & FILTERS -->
+  <section id="tab-4" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-4">
+    <div class="section-head">
+      <h2>04. Māheśvara Sūtrāṇi &amp; Pratyāhāra Foundations</h2>
+      <span class="section-tag">माहेश्वरसूत्राणि • इक् • अच् • यण् • एच्</span>
+    </div>
+
+    <div class="two-col">
+      <div class="sloka-box">
+        <strong>14 Māheśvara Sūtrāṇi (Svara &amp; Semi-Vowel Foundation):</strong>
+        <div class="skt" style="font-size:0.95rem; margin-top:var(--space-xs);">
+          1. अ इ उ ण् · 2. ऋ ऌ क् · 3. ए ओ ङ् · 4. ऐ औ च्<br>
+          5. ह य व र ट् · 6. ल ण् · 7. ञ म ङ ण न म् · 8. झ भ ञ् ... 14. ह ल्
+        </div>
+        <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;"><strong>4 Key Pratyāhāra Shortcuts for Sandhi:</strong><br>
+        • <strong>अक् (ak):</strong> अ, इ, उ, ऋ, ऌ (Sūtras 1–2)<br>
+        • <strong>इक् (ik):</strong> इ, उ, ऋ, ऌ (Sūtras 1–2 from इ)<br>
+        • <strong>अच् (ac):</strong> All Vowels (अ, इ, उ, ऋ, ऌ, ए, ओ, ऐ, औ — Sūtras 1–4)<br>
+        • <strong>यण् (yaṇ):</strong> य्, व्, र्, ल् (Sūtras 5–6) &nbsp;|&nbsp; <strong>एच् (ec):</strong> ए, ओ, ऐ, औ (Sūtras 3–4)</p>
+      </div>
+      <div class="aside-box">
+        <strong>Quick Recognition Memory Rules:</strong>
+        <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem; font-size:0.9rem;">
+          <li><strong>सवर्णदीर्घः:</strong> Same family vowel + same family vowel = Long (आ, ई, ऊ, ॠ).</li>
+          <li><strong>गुणः:</strong> अ/आ + इ/उ/ऋ/ऌ = <strong>ए, ओ, अर्, अल्</strong> (1 mātrā rise).</li>
+          <li><strong>वृद्धिः:</strong> अ/आ + ए/ऐ/ओ/औ = <strong>ऐ, औ</strong> (2 mātrās rise).</li>
+          <li><strong>यण्:</strong> इ/उ/ऋ/ऌ + <em>dissimilar</em> vowel = <strong>य्/व्/र्/ल्</strong>.</li>
+          <li><strong>अयादि / यान्तवान्तादेशः:</strong> ए/ओ/ऐ/औ + vowel (except अ after ए/ओ) = <strong>अय्, अव्, आय्, आव्</strong> (forms ending in य्/व् = यान्त/वान्त आदेश!).</li>
+          <li><strong>पूर्वरूपः:</strong> ए/ओ at word-end + short अ = merges into <strong>एऽ / ओऽ</strong> (Avagraha `ऽ` marks dropped अ).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Svara Sandhi Filter Bar &amp; Complete Equation Cards</h2>
+      <span class="section-tag">FILTER BY SANDHI TYPE • GĪTĀ &amp; RĀMĀYAṆA VERSES</span>
+    </div>
+
+    <div class="controls-row" role="group" aria-label="Filter Svara Sandhi Rules">
+      <button type="button" class="btn-pill active" data-sandhi="all" onclick="filterSandhi('all', this)">All Sandhis</button>
+      <button type="button" class="btn-pill" data-sandhi="dirgha" onclick="filterSandhi('dirgha', this)">Savarna Dīrgha</button>
+      <button type="button" class="btn-pill" data-sandhi="guna" onclick="filterSandhi('guna', this)">Guṇa</button>
+      <button type="button" class="btn-pill" data-sandhi="vrddhi" onclick="filterSandhi('vrddhi', this)">Vṛddhi</button>
+      <button type="button" class="btn-pill" data-sandhi="yan" onclick="filterSandhi('yan', this)">Yaṇ</button>
+      <button type="button" class="btn-pill" data-sandhi="ayadi" onclick="filterSandhi('ayadi', this)">Ayādi / Yāntāvāntādeśa</button>
+      <button type="button" class="btn-pill" data-sandhi="purvarupa" onclick="filterSandhi('purvarupa', this)">Pūrvarūpa</button>
+      <button type="button" class="btn-pill btn-reset" onclick="resetSandhiFilter()">Clear Filter / Reset All</button>
+    </div>
+
+    <div id="sandhi-cards-out" class="card-grid"></div>
+
+    <div class="section-head">
+      <h2>Scriptural Breakdowns (Class Slides 06/09/10, Bhagavad Gītā &amp; Saṅkṣepa Rāmāyaṇa)</h2>
+      <span class="section-tag">FILTERABLE VERSE &amp; SLIDE PRACTICE</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Combined Word (सन्धिपदम्)</th><th>Split (विच्छेदः)</th><th>Vowel Equation</th><th>Sandhi Type</th></tr>
+        </thead>
+        <tbody id="sandhi-verse-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 5: ANUSVĀRA-NIYAMAḤ -->
+  <section id="tab-5" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-5">
+    <div class="section-head">
+      <h2>05. Anusvāra-niyamaḥ, Class-Nasal Assimilation &amp; Ṇatva Rule</h2>
+      <span class="section-tag">मोऽनुस्वारः • वर्ग-पञ्चमाक्षरः • णत्व-नियमः</span>
+    </div>
+
+    <div class="card-grid">
+      <div class="panel">
+        <span class="tag tag-gold">Rule 1: Sentence-Final म् vs Internal ◌ं</span>
+        <p style="font-size:0.9rem; margin:var(--space-xs) 0 0;">
+          <strong>मोऽनुस्वारः (8.3.23):</strong> Word-final <span class="skt">म्</span> turns into Anusvāra (<span class="skt">◌ं</span>) <em>only</em> when followed by a consonant (हल्).<br>
+          • <strong>Before Consonant:</strong> <span class="skt">पुस्तकम् + पठति = पुस्तकं पठति।</span><br>
+          • <strong>Before Vowel:</strong> <span class="skt">पुस्तकम् + आनय = पुस्तकमानय</span> (joins cleanly, NO Anusvāra!).<br>
+          • <strong>At Sentence End (अवसाने):</strong> <span class="skt">अहं पुस्तकं पठामि / सः गच्छति स्म। रामं नमामः / अहं पठितवान् / अहं श्लोकं पठामि</span> — final word ending in म् stays <span class="skt">म्</span>: <span class="skt">सः श्लोकं पठितुम्।</span> (Never write ◌ं at the end of a sentence!)
+        </p>
+      </div>
+      <div class="panel">
+        <span class="tag tag-amber">Rule 2: Class-Nasal Assimilation (वर्ग-पञ्चमाक्षरः)</span>
+        <p style="font-size:0.9rem; margin:var(--space-xs) 0 0;">
+          <strong>अनुस्वारस्य ययि परसवर्णः (8.4.58):</strong> Internally (and optionally at word boundary before stops), Anusvāra takes the 5th nasal letter of the following consonant's varga:<br>
+          • <strong>क-वर्ग (क ख ग घ) → ङ्:</strong> <span class="skt">सं + कल्पाः = सङ्कल्पाः / गङ्गा / अङ्कः</span><br>
+          • <strong>च-वर्ग (च छ ज झ) → ञ्:</strong> <span class="skt">सं + चयः = सञ्चयः / पञ्च / अञ्जलिः</span><br>
+          • <strong>ट-वर्ग (ट ठ ड ढ) → ण्:</strong> <span class="skt">कं + ठः = कण्ठः / पण्डितः / दण्डः</span><br>
+          • <strong>त-वर्ग (त थ द ध) → न्:</strong> <span class="skt">सं + तोषः = सन्तोषः / नन्दनः / चिन्ता</span><br>
+          • <strong>प-वर्ग (प फ ब भ) → म्:</strong> <span class="skt">सं + पूर्णः = सम्पूर्णः / अम्बा / स्तम्भः</span><br>
+          <em>Note: Before श, ष, स, ह, य, र, ल, व (अन्तस्थाः/ऊष्माणः), Anusvāra remains ◌ं (संशयः, संवादः, संहारः).</em>
+        </p>
+      </div>
+      <div class="panel">
+        <span class="tag tag-pos">Rule 3: Ṇatva Rule (णत्व-नियमः)</span>
+        <p style="font-size:0.9rem; margin:var(--space-xs) 0 0;">
+          <strong>रषाभ्यां नो णः समानपदे (8.4.1):</strong> Inside a single word, <span class="skt">न्</span> becomes <span class="skt">ण्</span> after <span class="skt">ऋ, ॠ, र्, ष्</span> — even when separated by vowels, क-वर्ग, प-वर्ग, य, व, ह, or अनुस्वार (<span class="skt">अट्कुप्वाङ्नुम्व्यवायेऽपि</span>), provided a vowel/nasal/य/व follows.<br>
+          • <strong>Triggers:</strong> <span class="skt">रामेण</span> (र् → न् becomes ण्), <span class="skt">पुष्पेण</span> (ष् → ण्), <span class="skt">कृष्णेन</span> (ऋ/ष् → ण्), <span class="skt">हरीणाम्</span>, <span class="skt">कर्तॄणाम्</span>, <span class="skt">प्रणमति</span>.<br>
+          • <strong>Blocked when:</strong> No ऋ/र्/ष् (पुस्तकेन, सीतानाम्), or intervened by च/ट/त-वर्ग (अर्चेन, रथेन), or final न् (रामान्, कर्तृन् — word-final न् NEVER becomes ण्!).
+        </p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <strong>Interactive Anusvāra &amp; Class-Nasal Checker</strong>
+      <div class="controls-row" style="margin-top:var(--space-sm);">
+        <div class="field" style="flex:1 1 200px;">
+          <label for="anu-word1">First Word (ending in म् or सम्/कम्)</label>
+          <input type="text" id="anu-word1" value="फलम्">
+        </div>
+        <div class="field" style="flex:1 1 200px;">
+          <label for="anu-word2">Next Word (or leave blank for End)</label>
+          <input type="text" id="anu-word2" value="खादति">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="checkAnusvara()">Analyze Rule</button>
+      </div>
+      <div id="anu-result" class="aside-box" style="margin-top:var(--space-sm);">Click "Analyze Rule" or try presets: फलम् + आनयति, फलम् + खादति, सम् + तोषः, फलम् + [empty].</div>
+    </div>
+  </section>
+
+  <!-- TAB 6: PRACTICE & HOMEWORK HUB -->
+  <section id="tab-6" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-6">
+    <div class="section-head">
+      <h2>06. Interactive Practice Suite (Compiled from 25 Homework Sets)</h2>
+      <span class="section-tag">MCQ • FILL-IN-BLANKS • VIBHAKTI SYNTHESIS • KTAVATU/LYAP CONVERSIONS</span>
+    </div>
+
+    <div class="controls-row">
+      <button type="button" class="btn-pill active" data-qcat="all" onclick="filterQuiz('all', this)">All Questions (24)</button>
+      <button type="button" class="btn-pill" data-qcat="mcq" onclick="filterQuiz('mcq', this)">Multiple Choice</button>
+      <button type="button" class="btn-pill" data-qcat="fib" onclick="filterQuiz('fib', this)">Fill in the Blanks</button>
+      <button type="button" class="btn-pill" data-qcat="combo" onclick="filterQuiz('combo', this)">Sentence Combinations</button>
+      <button type="button" class="btn-pill" data-qcat="conv" onclick="filterQuiz('conv', this)">Ktavatu / Lyap / Laṅ</button>
+      <button type="button" class="btn btn-reset" id="btn-reset-quiz" onclick="resetQuizProgress(this)">Reset Progress</button>
+    </div>
+
+    <div id="quiz-container" class="card-grid"></div>
+
+    <div class="section-head">
+      <h2>Cardinal Numbers 1 to 100 (सङ्ख्याः १–१००)</h2>
+      <span class="section-tag">GENDER FORMS (1–4) &amp; -ऊन/नवति EXAM TRAPS</span>
+    </div>
+
+    <div class="aside-box">
+      <strong>1–4 Gender Distinctions:</strong> 1 (एकः पुं / एका स्त्री / एकम् नपुं), 2 (द्वौ / द्वे / द्वे), 3 (त्रयः / तिस्रः / त्रीणि), 4 (चत्वारः / चतस्रः / चत्वारि). From 5–18 same across genders; 19–99 are always Feminine Singular! Red-accented cells mark key <strong>9-series traps</strong> (एकोनविंशतिः / नवदश, etc.).
+    </div>
+    <div class="field" style="max-width:300px;">
+      <label for="num-search">Search Number (1–100 or Sanskrit)</label>
+      <input type="text" id="num-search" placeholder="Type 19, 50, पञ्चाशत्..." oninput="renderNumbers(this.value)">
+    </div>
+    <div id="numbers-grid" class="num-grid"></div>
+  </section>
+</div>
+
+<api-shim></api-shim>
+<script>
+// --- STATE & SHIM PERSISTENCE ---
+const appState = { activeTab: 1, sandhiFilter: 'all', quizAnswers: {}, fibInputs: {} };
+
+function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    window.notebookAppApi.setAppState(appState).catch(function(){});
+  }
+  updateScoreUI();
+}
+
+function updateScoreUI() {
+  let correct = 0;
+  let total = Object.keys(appState.quizAnswers).length;
+  Object.values(appState.quizAnswers).forEach(function(v){ if (v === true) correct++; });
+  const el = document.getElementById('kpi-score');
+  if (el) el.textContent = correct + ' / ' + quizItems.length;
+  const st = document.getElementById('saved-status');
+  if (st) st.textContent = 'Answered: ' + total + ' • Correct: ' + correct;
+}
+
+function switchTab(num) {
+  appState.activeTab = num;
+  for (let i = 1; i <= 6; i++) {
+    const btn = document.getElementById('btn-tab-' + i);
+    const pnl = document.getElementById('tab-' + i);
+    if (btn) {
+      btn.classList.toggle('active', i === num);
+      btn.setAttribute('aria-selected', i === num ? 'true' : 'false');
+    }
+    if (pnl) pnl.classList.toggle('active', i === num);
+  }
+  saveState();
+}
+
+// --- TAB 1 DATA: 40 PARASMAIPADA VERBS ---
+// [root, meaning, lat1, lat3, lrt1, lrt3, lot1, lot3, lan1, lan3, vid1, vid3, ktva, tumun, ktavatu1, ktavatu3]
+const verbs40 = [
+  ['पठ्', 'read', 'पठति', 'पठन्ति', 'पठिष्यति', 'पठिष्यन्ति', 'पठतु', 'पठन्तु', 'अपठत्', 'अपठन्', 'पठेत्', 'पठेयुः', 'पठित्वा', 'पठितुम्', 'पठितवान्', 'पठितवन्तः'],
+  ['लिख्', 'write', 'लिखति', 'लिखन्ति', 'लेखिष्यति', 'लेखिष्यन्ति', 'लिखतु', 'लिखन्तु', 'अलिखत्', 'अलिखन्', 'लिखेत्', 'लिखेयुः', 'लिखित्वा', 'लेखितुम्', 'लिखितवान्', 'लिखितवन्तः'],
+  ['गम्', 'go', 'गच्छति', 'गच्छन्ति', 'गमिष्यति', 'गमिष्यन्ति', 'गच्छतु', 'गच्छन्तु', 'अगच्छत्', 'अगच्छन्', 'गच्छेत्', 'गच्छेयुः', 'गत्वा', 'गन्तुम्', 'गतवान्', 'गतवन्तः'],
+  ['आ+गम्', 'come', 'आगच्छति', 'आगच्छन्ति', 'आगमिष्यति', 'आगमिष्यन्ति', 'आगच्छतु', 'आगच्छन्तु', 'आगच्छत्', 'आगच्छन्', 'आगच्छेत्', 'आगच्छेयुः', 'आगत्य', 'आगन्तुम्', 'आगतवान्', 'आगतवन्तः'],
+  ['खाद्', 'eat', 'खादति', 'खादन्ति', 'खादिष्यति', 'खादिष्यन्ति', 'खादतु', 'खादन्तु', 'अखादत्', 'अखादन्', 'खादेत्', 'खादेयुः', 'खादित्वा', 'खादितुम्', 'खादितवान्', 'खादितवन्तः'],
+  ['पा', 'drink', 'पिबति', 'पिबन्ति', 'पास्यति', 'पास्यन्ति', 'पिबतु', 'पिबन्तु', 'अपिबत्', 'अपिबन्', 'पिबेत्', 'पिबेयुः', 'पीत्वा', 'पातुम्', 'पीतवान्', 'पीतवन्तः'],
+  ['क्रीड्', 'play', 'क्रीडति', 'क्रीडन्ति', 'क्रीडिष्यति', 'क्रीडिष्यन्ति', 'क्रीडतु', 'क्रीडन्तु', 'अक्रीडत्', 'अक्रीडन्', 'क्रीडेत्', 'क्रीडेयुः', 'क्रीडित्वा', 'क्रीडितुम्', 'क्रीडितवान्', 'क्रीडितवन्तः'],
+  ['धाव्', 'run', 'धावति', 'धावन्ति', 'धाविष्यति', 'धाविष्यन्ति', 'धावतु', 'धावन्तु', 'अधावत्', 'अधावन्', 'धावेत्', 'धावेयुः', 'धावित्वा', 'धावितुम्', 'धावितवान्', 'धावितवन्तः'],
+  ['हस्', 'laugh', 'हसति', 'हसन्ति', 'हसिष्यति', 'हसिष्यन्ति', 'हसतु', 'हसन्तु', 'अहसत्', 'अहसन्', 'हसेत्', 'हसेयुः', 'हसित्वा', 'हसितुम्', 'हसितवान्', 'हसितवन्तः'],
+  ['वद्', 'speak', 'वदति', 'वदन्ति', 'वदिष्यति', 'वदिष्यन्ति', 'वदतु', 'वदन्तु', 'अवदत्', 'अवदन्', 'वदेत्', 'वदेयुः', 'उदित्वा', 'वदितुम्', 'उक्तवान्/उदितवान्', 'उदितवन्तः'],
+  ['चल्', 'walk/move', 'चलति', 'चलन्ति', 'चलिष्यति', 'चलिष्यन्ति', 'चलतु', 'चलन्तु', 'अचलत्', 'अचलन्', 'चलेत्', 'चलेयुः', 'चलित्वा', 'चलितुम्', 'चलितवान्', 'चलितवन्तः'],
+  ['पत्', 'fall', 'पतति', 'पतन्ति', 'पतिष्यति', 'पतिष्यन्ति', 'पततु', 'पतन्तु', 'अपतत्', 'अपतन्', 'पतेत्', 'पतेयुः', 'पतित्वा', 'पतितुम्', 'पतितवान्', 'पतितवन्तः'],
+  ['दृश्', 'see', 'पश्यति', 'पश्यन्ति', 'द्रक्ष्यति', 'द्रक्ष्यन्ति', 'पश्यतु', 'पश्यन्तु', 'अपश्यत्', 'अपश्यन्', 'पश्येत्', 'पश्येयुः', 'दृष्ट्वा', 'द्रष्टुम्', 'दृष्टवान्', 'दृष्टवन्तः'],
+  ['स्था', 'stand', 'तिष्ठति', 'तिष्ठन्ति', 'स्थास्यति', 'स्थास्यन्ति', 'तिष्ठतु', 'तिष्ठन्तु', 'अतिष्ठत्', 'अतिष्ठन्', 'तिष्ठेत्', 'तिष्ठेयुः', 'स्थित्वा', 'स्थातुम्', 'स्थितवान्', 'स्थितवन्तः'],
+  ['उत्+स्था', 'get up', 'उत्तिष्ठति', 'उत्तिष्ठन्ति', 'उत्थास्यति', 'उत्थास्यन्ति', 'उत्तिष्ठतु', 'उत्तिष्ठन्तु', 'उदतिष्ठत्', 'उदतिष्ठन्', 'उत्तिष्ठेत्', 'उत्तिष्ठेयुः', 'उत्थाय', 'उत्थातुम्', 'उत्थितवान्', 'उत्थितवन्तः'],
+  ['उप+विश्', 'sit', 'उपविशति', 'उपविशन्ति', 'उपवेक्ष्यति', 'उपवेक्ष्यन्ति', 'उपविशतु', 'उपविशन्तु', 'उपाविशत्', 'उपाविशन्', 'उपविशेत्', 'उपविशेयुः', 'उपविश्य', 'उपवेष्टुम्', 'उपविष्टवान्', 'उपविष्टवन्तः'],
+  ['भू', 'be/become', 'भवति', 'भवन्ति', 'भविष्यति', 'भविष्यन्ति', 'भवतु', 'भवन्तु', 'अभवत्', 'अभवन्', 'भवेत्', 'भवेयुः', 'भूत्वा', 'भवितुम्', 'भूतवान्', 'भूतवन्तः'],
+  ['अस्', 'be', 'अस्ति', 'सन्ति', 'भविष्यति', 'भविष्यन्ति', 'अस्तु', 'सन्तु', 'आसीत्', 'आसन्', 'स्यात्', 'स्युः', 'भूत्वा', 'भवितुम्', 'भूतवान्', 'भूतवन्तः'],
+  ['कृ', 'do', 'करोति', 'कुर्वन्ति', 'करिष्यति', 'करिष्यन्ति', 'करोतु', 'कुर्वन्तु', 'अकरोत्', 'अकुर्वन्', 'कुर्यात्', 'कुर्युः', 'कृत्वा', 'कर्तुम्', 'कृतवान्', 'कृतवन्तः'],
+  ['स्वी+कृ', 'accept', 'स्वीकरोति', 'स्वीकुर्वन्ति', 'स्वीकरिष्यति', 'स्वीकरिष्यन्ति', 'स्वीकरोतु', 'स्वीकुर्वन्तु', 'स्व्यकरोत्', 'स्व्यकुर्वन्', 'स्वीकुर्यात्', 'स्वीकुर्युः', 'स्वीकृत्य', 'स्वीकर्तुम्', 'स्वीकृतवान्', 'स्वीकृतवन्तः'],
+  ['दा', 'give', 'ददाति', 'ददति', 'दास्यति', 'दास्यन्ति', 'ददातु', 'ददतु', 'अददात्', 'अददुः', 'दद्यात्', 'दद्युः', 'दत्त्वा', 'दातुम्', 'दत्तवान्', 'दत्तवन्तः'],
+  ['प्र+दा', 'give/offer', 'प्रददाति', 'प्रददति', 'प्रदास्यति', 'प्रदास्यन्ति', 'प्रददातु', 'प्रददतु', 'प्राददात्', 'प्राददुः', 'प्रदद्यात्', 'प्रदद्युः', 'प्रदाय', 'प्रदातुम्', 'प्रदत्तवान्', 'प्रदत्तवन्तः'],
+  ['नी', 'lead/take', 'नयति', 'नयन्ति', 'नेष्यति', 'नेष्यन्ति', 'नयतु', 'नयन्तु', 'अनयत्', 'अनयन्', 'नयेत्', 'नयेयुः', 'नीत्वा', 'नेतुम्', 'नीतवान्', 'नीतवन्तः'],
+  ['आ+नी', 'bring', 'आनयति', 'आनयन्ति', 'आनेष्यति', 'आनेष्यन्ति', 'आनयतु', 'आनयन्तु', 'आनयत्', 'आनयन्', 'आनयेत्', 'आनयेयुः', 'आनीय', 'आनेतुम्', 'आनीतवान्', 'आनीतवन्तः'],
+  ['नम्', 'salute', 'नमति', 'नमन्ति', 'नंस्यति', 'नंस्यन्ति', 'नमतु', 'नमन्तु', 'अनमत्', 'अनमन्', 'नमेत्', 'नमेयुः', 'नत्वा', 'नन्तुम्', 'नतवान्', 'नतवन्तः'],
+  ['रक्ष्', 'protect', 'रक्षति', 'रक्षन्ति', 'रक्षिष्यति', 'रक्षिष्यन्ति', 'रक्षतु', 'रक्षन्तु', 'अरक्षत्', 'अरक्षन्', 'रक्षेत्', 'रक्षेयुः', 'रक्षित्वा', 'रक्षितुम्', 'रक्षितवान्', 'रक्षितवन्तः'],
+  ['स्मृ', 'remember', 'स्मरति', 'स्मरन्ति', 'स्मरिष्यति', 'स्मरिष्यन्ति', 'स्मरतु', 'स्मरन्तु', 'अस्मरत्', 'अस्मरन्', 'स्मरेत्', 'स्मरेयुः', 'स्मृत्वा', 'स्मर्तुम्', 'स्मृतवान्', 'स्मृतवन्तः'],
+  ['त्यज्', 'abandon', 'त्यजति', 'त्यजन्ति', 'त्यक्ष्यति', 'त्यक्ष्यन्ति', 'त्यजतु', 'त्यजन्तु', 'अत्यजत्', 'अत्यजन्', 'त्यजेत्', 'त्यजेयुः', 'त्यक्त्वा', 'त्यक्तुम्', 'त्यक्तवान्', 'त्यक्तवन्तः'],
+  ['क्री', 'buy', 'क्रीणाति', 'क्रीणन्ति', 'क्रेष्यति', 'क्रेष्यन्ति', 'क्रीणातु', 'क्रीणन्तु', 'अक्रीणात्', 'अक्रीणन्', 'क्रीणीयात्', 'क्रीणीयुः', 'क्रीत्वा', 'क्रेतुम्', 'क्रीतवान्', 'क्रीतवन्तः'],
+  ['ज्ञा', 'know', 'जानाति', 'जानन्ति', 'ज्ञास्यति', 'ज्ञास्यन्ति', 'जानातु', 'जानन्तु', 'अजानात्', 'अजानन्', 'जानीयात्', 'जानीयुः', 'ज्ञात्वा', 'ज्ञातुम्', 'ज्ञातवान्', 'ज्ञातवन्तः'],
+  ['नि+द्रा', 'sleep', 'निद्राति', 'निद्रान्ति', 'निद्रास्यति', 'निद्रास्यन्ति', 'निद्रातु', 'निद्रान्तु', 'अनिद्रात्', 'अनिद्रान्', 'निद्रायात्', 'निद्रायुः', 'निद्राय', 'निद्रातुम्', 'निद्राणवान्', 'निद्राणवन्तः'],
+  ['श्रु', 'hear', 'शृणोति', 'शृण्वन्ति', 'श्रोष्यति', 'श्रोष्यन्ति', 'शृणोतु', 'शृण्वन्तु', 'अशृणोत्', 'अशृण्वन्', 'शृणुयात्', 'शृणुयुः', 'श्रुत्वा', 'श्रोतुम्', 'श्रुतवान्', 'श्रुतवन्तः'],
+  ['ग्रह्', 'take/catch', 'गृह्णाति', 'गृह्णन्ति', 'ग्रहीष्यति', 'ग्रहीष्यन्ति', 'गृह्णातु', 'गृह्णन्तु', 'अगृह्णात्', 'अगृह्णन्', 'गृह्णीयात्', 'गृह्णीयुः', 'गृहीत्वा', 'ग्रहीतुम्', 'गृहीतवान्', 'गृहीतवन्तः'],
+  ['रुद्', 'cry', 'रोदिति', 'रुदन्ति', 'रोदिष्यति', 'रोदिष्यन्ति', 'रोदितु', 'रुदन्तु', 'अरोदीत्', 'अरुदन्', 'रुद्यात्', 'रुद्युः', 'रुदित्वा', 'रोदितुम्', 'रुदितवान्', 'रुदितवन्तः'],
+  ['कथ्', 'tell', 'कथयति', 'कथयन्ति', 'कथयिष्यति', 'कथयिष्यन्ति', 'कथयतु', 'कथयन्तु', 'अकथयत्', 'अकथयन्', 'कथयेत्', 'कथयेयुः', 'कथयित्वा', 'कथयितुम्', 'कथितवान्', 'कथितवन्तः'],
+  ['नृत्', 'dance', 'नृत्यति', 'नृत्यन्ति', 'नर्तिष्यति', 'नर्तिष्यन्ति', 'नृत्यतु', 'नृत्यन्तु', 'अनृत्यत्', 'अनृत्यन्', 'नृत्येत्', 'नृत्येयुः', 'नर्तित्वा', 'नर्तितुम्', 'नृत्तवान्', 'नृत्तवन्तः'],
+  ['गा (गै)', 'sing', 'गायति', 'गायन्ति', 'गास्यति', 'गास्यन्ति', 'गायतु', 'गायन्तु', 'अगायत्', 'अगायन्', 'गायेत्', 'गायेयुः', 'गीत्वा', 'गातुम्', 'गीतवान्', 'गीतवन्तः'],
+  ['हृ', 'carry/take', 'हरति', 'हरन्ति', 'हरिष्यति', 'हरिष्यन्ति', 'हरतु', 'हरन्तु', 'अहरत्', 'अहरन्', 'हरेत्', 'हरेयुः', 'हृत्वा', 'हर्तुम्', 'हृतवान्', 'हृतवन्तः'],
+  ['चोर् (चुर्)', 'steal', 'चोरयति', 'चोरयन्ति', 'चोरयिष्यति', 'चोरयिष्यन्ति', 'चोरयतु', 'चोरयन्तु', 'अचोरयत्', 'अचोरयन्', 'चोरयेत्', 'चोरयेयुः', 'चोरयित्वा', 'चोरयितुम्', 'चोरितवान्', 'चोरितवन्तः'],
+  ['प्रच्छ्', 'ask', 'पृच्छति', 'पृच्छन्ति', 'प्रक्ष्यति', 'प्रक्ष्यन्ति', 'पृच्छतु', 'पृच्छन्तु', 'अपृच्छत्', 'अपृच्छन्', 'पृच्छेत्', 'पृच्छेयुः', 'पृष्ट्वा', 'प्रष्टुम्', 'पृष्टवान्', 'पृष्टवन्तः']
+];
+
+function populateVerbControls() {
+  const sel = document.getElementById('verb-select');
+  if (!sel) return;
+  sel.innerHTML = verbs40.map(function(v, idx) {
+    return `<option value="${idx}">${idx+1}. ${v[0]} (${v[1]}) — ${v[2]}</option>`;
+  }).join('');
+  renderVerbDetail(0);
+  filterVerbTable('');
+}
+
+function buildStemForms(stemSg, stemPl, lakaar) {
+  // Generates full 9 forms cleanly for regular a-ending stems or displays key 1/3 forms for irregulars
+  if (lakaar === 'लट्' && stemSg.endsWith('ति')) {
+    const base = stemSg.slice(0, -2);
+    if (base.endsWith('अ') || !['तिष्ठ','पश्य','गच्छ','पिब','नृत्य','गाय','पृच्छ','पठ','लिख','खाद','क्रीड','धाव','हस','वद','चल','पत','भव','नय','आनय','नम','रक्ष','स्मर','त्यज','कथय','हर','चोरय'].some(function(s){ return base === s; })) {
+      // Check if simple -ति stem with -न्ति
+      if (stemPl === base + 'न्ति') {
+        const longA = base.slice(0, -1) + 'आ';
+        const stemRoot = base.endsWith('अ') ? base : base;
+        // simple thematic
+        const aStem = base;
+        const aaStem = aStem + 'ा';
+        return [
+          [aStem+'ति', aStem+'तः', stemPl],
+          [aStem+'सि', aStem+'थः', aStem+'थ'],
+          [aaStem+'मि', aaStem+'वः', aaStem+'मः']
+        ];
+      }
+    }
+  }
+  return null;
+}
+
+function getFull9(v, idx) {
+  // Compute 9 forms for regular thematic stems, or clean structural templates for irregulars
+  const r = v[0];
+  if (r === 'अस्') {
+    return {
+      'लट्': [['अस्ति','स्तः','सन्ति'],['असि','स्थः','स्थ'],['अस्मि','स्वः','स्मः']],
+      'लृट्': [['भविष्यति','भविष्यतः','भविष्यन्ति'],['भविष्यसि','भविष्यथः','भविष्यथ'],['भविष्यामि','भविष्यावः','भविष्यामः']],
+      'लोट्': [['अस्तु','स्ताम्','सन्तु'],['एधि','स्तम्','स्त'],['असानि','असाव','असाम']],
+      'लङ्': [['आसीत्','आस्ताम्','आसन्'],['आसीः','आस्तम्','आस्त'],['आसम्','आस्व','आस्म']],
+      'विधिलिङ्': [['स्यात्','स्याताम्','स्युः'],['स्याः','स्यातम्','स्यात'],['स्याम्','स्याव','स्याम']]
+    };
+  }
+  if (r === 'कृ') {
+    return {
+      'लट्': [['करोति','कुरुतः','कुर्वन्ति'],['करोषि','कुरुथः','कुरुथ'],['करोमि','कुर्वः','कुर्मः']],
+      'लृट्': [['करिष्यति','करिष्यतः','करिष्यन्ति'],['करिष्यसि','करिष्यथः','करिष्यथ'],['करिष्यामि','करिष्यावः','करिष्यामः']],
+      'लोट्': [['करोतु','कुरुताम्','कुर्वन्तु'],['कुरु','कुरुतम्','कुरुत'],['करवाणि','करवाव','करवाम']],
+      'लङ्': [['अकरोत्','अकुरुताम्','अकुर्वन्'],['अकरोः','अकुरुतम्','अकुरुत'],['अकरवम्','अकुर्व','अकुर्म']],
+      'विधिलिङ्': [['कुर्यात्','कुर्याताम्','कुर्युः'],['कुर्याः','कुर्यातम्','कुर्यात'],['कुर्याम्','कुर्याव','कुर्याम']]
+    };
+  }
+  if (r === 'दा') {
+    return {
+      'लट्': [['ददाति','दत्तः','ददति'],['ददासि','दत्थः','दत्थ'],['ददामि','दद्वः','दद्मः']],
+      'लृट्': [['दास्यति','दास्यतः','दास्यन्ति'],['दास्यसि','दास्यथः','दास्यथ'],['दास्यामि','दास्यावः','दास्यामः']],
+      'लोट्': [['ददातु','दत्ताम्','ददतु'],['देहि','दत्तम्','दत्त'],['ददानि','ददाव','ददाम']],
+      'लङ्': [['अददात्','अदत्ताम्','अददुः'],['अददाः','अदत्तम्','अदत्त'],['अददाम्','अदद्व','अदद्म']],
+      'विधिलिङ्': [['दद्यात्','दद्याताम्','दद्युः'],['दद्याः','दद्यातम्','दद्यात'],['दद्याम्','दद्याव','दद्याम']]
+    };
+  }
+  // Helper for thematic conjugation
+  function conjThematic(sg3, pl3, mode) {
+    if (mode === 'lat' || mode === 'lrt') {
+      const b = sg3.slice(0, -2);
+      if (pl3 === b + 'न्ति') {
+        return [[b+'ति', b+'तः', b+'न्ति'], [b+'सि', b+'थः', b+'थ'], [b+'ामि', b+'ावः', b+'ामः']];
+      }
+    }
+    if (mode === 'lot') {
+      const b = sg3.slice(0, -2);
+      if (pl3 === b + 'न्तु') {
+        return [[b+'तु', b+'ताम्', b+'न्तु'], [b, b+'तम्', b+'त'], [b+'ानि', b+'ाव', b+'ाम']];
+      }
+    }
+    if (mode === 'lan') {
+      const b = sg3.slice(0, -2);
+      if (pl3 === b + 'न्') {
+        const longA = b + 'ा';
+        return [[b+'त्', b+'ताम्', b+'न्'], [b+'ः', b+'तम्', b+'त'], [b+'म्', longA+'व', longA+'म']];
+      }
+    }
+    if (mode === 'vid') {
+      const b = sg3.slice(0, -2);
+      if (pl3 === b + 'युः') {
+        return [[b+'त्', b+'ताम्', b+'युः'], [b+'ः', b+'तम्', b+'त'], [b+'यम्', b+'व', b+'म']];
+      }
+    }
+    return [[sg3, '—', pl3], ['—', '—', '—'], ['—', '—', '—']];
+  }
+  return {
+    'लट्': conjThematic(v[2], v[3], 'lat'),
+    'लृट्': conjThematic(v[4], v[5], 'lrt'),
+    'लोट्': conjThematic(v[6], v[7], 'lot'),
+    'लङ्': conjThematic(v[8], v[9], 'lan'),
+    'विधिलिङ्': conjThematic(v[10], v[11], 'vid')
+  };
+}
+
+function renderVerbDetail(idxStr) {
+  const v = verbs40[Number(idxStr) || 0];
+  const out = document.getElementById('verb-detail-out');
+  if (!v || !out) return;
+  const forms = getFull9(v, Number(idxStr));
+  let rows = '';
+  ['लट्','लृट्','लोट्','लङ्','विधिलिङ्'].forEach(function(lk) {
+    const m = forms[lk];
+    rows += `<tr><td><strong>${lk}</strong></td><td class="skt">${m[0].join(' · ')}</td><td class="skt">${m[1].join(' · ')}</td><td class="skt">${m[2].join(' · ')}</td></tr>`;
+  });
+  out.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center; margin-bottom:var(--space-sm);">
+      <span class="tag tag-gold skt">धातुः: ${v[0]} (${v[1]})</span>
+      <span class="tag tag-pos skt">क्त्वा/ल्यप्: ${v[12]}</span>
+      <span class="tag tag-amber skt">तुमुन्: ${v[13]}</span>
+      <span class="tag tag-masc skt">क्तवतु: ${v[14]} / ${v[15]}</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>लकारः</th><th>प्रथमपुरुषः (एक / द्वि / बहु)</th><th>मध्यमपुरुषः (एक / द्वि / बहु)</th><th>उत्तमपुरुषः (एक / द्वि / बहु)</th></tr></thead><tbody>${rows}</tbody></table></div>
+  `;
+}
+
+function filterVerbTable(q) {
+  const tbody = document.getElementById('verb-master-tbody');
+  if (!tbody) return;
+  const term = q.trim().toLowerCase();
+  const filtered = verbs40.map(function(v, i){ return {v:v, i:i}; }).filter(function(item){
+    if (!term) return true;
+    return item.v.join(' ').toLowerCase().includes(term);
+  });
+  tbody.innerHTML = filtered.map(function(item){
+    const v = item.v;
+    return `<tr>
+      <td>${item.i+1}</td>
+      <td><strong class="skt">${v[0]}</strong><br><span style="font-size:0.8rem;color:var(--on-surface-variant)">${v[1]}</span></td>
+      <td class="skt">${v[2]}<br>${v[3]}</td>
+      <td class="skt">${v[4]}<br>${v[5]}</td>
+      <td class="skt">${v[6]}<br>${v[7]}</td>
+      <td class="skt">${v[8]}<br>${v[9]}</td>
+      <td class="skt">${v[10]}<br>${v[11]}</td>
+      <td class="skt">${v[14]}<br>${v[15]}</td>
+      <td class="skt">${v[12]}<br>${v[13]}</td>
+    </tr>`;
+  }).join('');
+}
+
+// --- TAB 2 DATA: AJANTA PARADIGMS, VERTICAL CHAINS & VIBHAKTI MATRIX ---
+const vibNames = ['1. प्रथमा (Subject)', '2. द्वितीया (Object)', '3. तृतीया (By/With)', '4. चतुर्थी (For/To)', '5. पञ्चमी (From)', '6. षष्ठी (Of/\'s)', '7. सप्तमी (In/On)', 'सम्बोधनम् (Voc.)'];
+
+const ajantaGroups = {
+  g1: {
+    cols: [
+      { title: 'अ.पुं. राम (देव, बालक, वृक्ष)', cls: 'col-masc', rows: [['रामः','रामौ','रामाः'],['रामम्','रामौ','रामान्'],['रामेण','रामाभ्याम्','रामैः'],['रामाय','रामाभ्याम्','रामेभ्यः'],['रामात्','रामाभ्याम्','रामेभ्यः'],['रामस्य','रामयोः','रामाणाम्'],['रामे','रामयोः','रामेषु'],['हे राम','हे रामौ','हे रामाः']] },
+      { title: 'आ.स्त्री. सीता (रमा, बालिका, शाला)', cls: 'col-fem', rows: [['सीता','सीते','सीताः'],['सीताम्','सीते','सीताः'],['सीतया','सीताभ्याम्','सीताभिः'],['सीतायै','सीताभ्याम्','सीताभ्यः'],['सीतायाः','सीताभ्याम्','सीताभ्यः'],['सीतायाः','सीतयोः','सीतानाम्'],['सीतायाम्','सीतयोः','सीतासु'],['हे सीते','हे सीते','हे सीताः']] },
+      { title: 'ई.स्त्री. लेखनी / नदी (गौरी, कूपी)', cls: 'col-fem', rows: [['लेखनी','लेखन्यौ','लेखन्यः'],['लेखनीम्','लेखन्यौ','लेखनीः'],['लेखन्या','लेखनीभ्याम्','लेखनीभिः'],['लेखन्यै','लेखनीभ्याम्','लेखनीभ्यः'],['लेखन्याः','लेखनीभ्याम्','लेखनीभ्यः'],['लेखन्याः','लेखन्योः','लेखनीनाम्'],['लेखन्याम्','लेखन्योः','लेखनीषु'],['हे लेखनि','हे लेखन्यौ','हे लेखन्यः']] },
+      { title: 'अ.नपुं. पुस्तक (फल, मित्र, ज्ञान)', cls: 'col-neut', rows: [['पुस्तकम्','पुस्तके','पुस्तकानि'],['पुस्तकम्','पुस्तके','पुस्तकानि'],['पुस्तकेन','पुस्तकाभ्याम्','पुस्तकैः'],['पुस्तकाय','पुस्तकाभ्याम्','पुस्तकेभ्यः'],['पुस्तकात्','पुस्तकाभ्याम्','पुस्तकेभ्यः'],['पुस्तकस्य','पुस्तकयोः','पुस्तकानाम्'],['पुस्तके','पुस्तकयोः','पुस्तकेषु'],['हे पुस्तक','हे पुस्तके','हे पुस्तकानि']] }
+    ]
+  },
+  g2: {
+    cols: [
+      { title: 'इ.पुं. हरि (कवि, मुनि, भूपति)', cls: 'col-masc', rows: [['हरिः','हरी','हरयः'],['हरिम्','हरी','हरीन्'],['हरिणा','हरिभ्याम्','हरिभिः'],['हरये','हरिभ्याम्','हरिभ्यः'],['हरेः','हरिभ्याम्','हरिभ्यः'],['हरेः','हर्योः','हरीणाम्'],['हरौ','हर्योः','हरिषु'],['हे हरे','हे हरी','हे हरयः']] },
+      { title: 'इ.पुं. पति (Special Case)', cls: 'col-masc', rows: [['पतिः','पती','पतयः'],['पतिम्','पती','पतीन्'],['पत्या','पतिभ्याम्','पतिभिः'],['पत्ये','पतिभ्याम्','पतिभ्यः'],['पत्युः','पतिभ्याम्','पतिभ्यः'],['पत्युः','पत्योः','पतीनाम्'],['पत्यौ','पत्योः','पतिषु'],['हे पते','हे पती','हे पतयः']] },
+      { title: 'इ.स्त्री. मति (भक्ति, बुद्धि, प्रकृति)', cls: 'col-fem', rows: [['मतिः','मती','मतयः'],['मतिम्','मती','मतीः'],['मत्या','मतिभ्याम्','मतिभिः'],['मतये/मत्यै','मतिभ्याम्','मतिभ्यः'],['मतेः/मत्याः','मतिभ्याम्','मतिभ्यः'],['मतेः/मत्याः','मत्योः','मतीनाम्'],['मतौ/मत्याम्','मत्योः','मतिषु'],['हे मते','हे मती','हे मतयः']] },
+      { title: 'इ.नपुं. वारि (शुचि, दधि, अस्थि)', cls: 'col-neut', rows: [['वारि','वारिणी','वारीणि'],['वारि','वारिणी','वारीणि'],['वारिणा','वारिभ्याम्','वारिभिः'],['वारिणे','वारिभ्याम्','वारिभ्यः'],['वारिणः','वारिभ्याम्','वारिभ्यः'],['वारिणः','वारिणोः','वारीणाम्'],['वारिणि','वारिणोः','वारिषु'],['हे वारे/वारि','हे वारिणी','हे वारीणि']] }
+    ]
+  },
+  g3: {
+    cols: [
+      { title: 'उ.पुं. गुरु (भानु, बाहु, शिशु, बन्धु)', cls: 'col-masc', rows: [['गुरुः','गुरू','गुरवः'],['गुरुम्','गुरू','गुरून्'],['गुरुणा','गुरुभ्याम्','गुरुभिः'],['गुरवे','गुरुभ्याम्','गुरुभ्यः'],['गुरोः','गुरुभ्याम्','गुरुभ्यः'],['गुरोः','गुर्वोः','गुरूणाम्'],['गुरौ','गुर्वोः','गुरुषु'],['हे गुरो','हे गुरू','हे गुरवः']] },
+      { title: 'उ.स्त्री. धेनु (तनु, रेणु, रज्जु)', cls: 'col-fem', rows: [['धेनुः','धेनू','धेनवः'],['धेनुम्','धेनू','धेनूः'],['धेन्वा','धेनुभ्याम्','धेनुभिः'],['धेन्वै/धेनवे','धेनुभ्याम्','धेनुभ्यः'],['धेन्वाः/धेनोः','धेनुभ्याम्','धेनुभ्यः'],['धेन्वाः/धेनोः','धेन््वोः','धेनूनाम्'],['धेन्वाम्/धेनौ','धेन््वोः','धेनुषु'],['हे धेनो','हे धेनू','हे धेनवः']] },
+      { title: 'ऊ.स्त्री. वधू (चमू, श्वश्रू, जम्बू)', cls: 'col-fem', rows: [['वधूः','वध्वौ','वध्वः'],['वधूम्','वध्वौ','वधूः'],['वध्वा','वधूभ्याम्','वधूभिः'],['वध्वै','वधूभ्याम्','वधूभ्यः'],['वध्वाः','वधूभ्याम्','वधूभ्यः'],['वध्वाः','वध्वोः','वधूनाम्'],['वध्वाम्','वध्वोः','वधूषु'],['हे वधु','हे वध्वौ','हे वध्वः']] },
+      { title: 'उ.नपुं. मधु (अम्बु, अश्रु, वस्तु)', cls: 'col-neut', rows: [['मधु','मधुनी','मधूनि'],['मधु','मधुनी','मधूनि'],['मधुना','मधुभ्याम्','मधुभिः'],['मधुने','मधुभ्याम्','मधुभ्यः'],['मधुनः','मधुभ्याम्','मधुभ्यः'],['मधुनः','मधुनोः','मधूनाम्'],['मधुनि','मधुनोः','मधुषु'],['हे मधो/मधु','हे मधुनी','हे मधूनि']] }
+    ]
+  },
+  g4: {
+    cols: [
+      { title: 'ऋ.पुं. कर्तृ (दातृ, नेतृ, श्रोतृ)', cls: 'col-masc', rows: [['कर्ता','कर्तारौ','कर्तारः'],['कर्तारम्','कर्तारौ','कर्तॄन्'],['कर्त्रा','कर्तृभ्याम्','कर्तृभिः'],['कर्त्रे','कर्तृभ्याम्','कर्तृभ्यः'],['कर्तुः','कर्तृभ्याम्','कर्तृभ्यः'],['कर्तुः','कर्त्रोः','कर्तॄणाम्'],['कर्तरि','कर्त्रोः','कर्तृषु'],['हे कर्तः','हे कर्तारौ','हे कर्तारः']] },
+      { title: 'ऋ.पुं. पितृ (भ्रातृ, जामातृ)', cls: 'col-masc', rows: [['पिता','पितरौ','पितरः'],['पितरम्','पितरौ','पितॄन्'],['पित्रा','पितृभ्याम्','पितृभिः'],['पित्रे','पितृभ्याम्','पितृभ्यः'],['पितुः','पितृभ्याम्','पितृभ्यः'],['पितुः','पित्रोः','पितॄणाम्'],['पितरि','पित्रोः','पितृषु'],['हे पितः','हे पितरौ','हे पितरः']] },
+      { title: 'ऋ.स्त्री. मातृ (दुहितृ, यातृ)', cls: 'col-fem', rows: [['माता','मातरौ','मातरः'],['मातरम्','मातरौ','मातॄः'],['मात्रा','मातृभ्याम्','मातृभिः'],['मात्रे','मातृभ्याम्','मातृभ्यः'],['मातुः','मातृभ्याम्','मातृभ्यः'],['मातुः','मात्रोः','मातॄणाम्'],['मातरि','मात्रोः','मातृषु'],['हे मातः','हे मातरौ','हे मातरः']] },
+      { title: 'ऋ.स्त्री. स्वसृ (Special Case)', cls: 'col-fem', rows: [['स्वसा','स्वसारौ','स्वसारः'],['स्वसारम्','स्वसारौ','स्वसॄः'],['स्वस्रा','स्वसृभ्याम्','स्वसृभिः'],['स्वस्रे','स्वसृभ्याम्','स्वसृभ्यः'],['स्वसुः','स्वसृभ्याम्','स्वसृभ्यः'],['स्वसुः','स्वस्रोः','स्वसॄणाम्'],['स्वसरि','स्वस्रोः','स्वसृषु'],['हे स्वसः','हे स्वसारौ','हे स्वसारः']] },
+      { title: 'ऋ.नपुं. कर्तृ (Neuter ṛ-Stem)', cls: 'col-neut', rows: [['कर्तृ','कर्तृणी','कर्तॄणि'],['कर्तृ','कर्तृणी','कर्तॄणि'],['कर्त्रा/कर्तृणा','कर्तृभ्याम्','कर्तृभिः'],['कर्त्रे/कर्तृणे','कर्तृभ्याम्','कर्तृभ्यः'],['कर्तुः/कर्तृणः','कर्तृभ्याम्','कर्तृभ्यः'],['कर्तुः/कर्तृणः','कर्त्रोः/कर्तृणोः','कर्तॄणाम्'],['कर्तरि/कर्तृणि','कर्त्रोः/कर्तृणोः','कर्तृषु'],['हे कर्तः/कर्तृ','हे कर्तृणी','हे कर्तॄणि']] }
+    ]
+  },
+  g5: {
+    cols: [
+      { title: 'किम् — पुल्लिङ्ग (Who / Masc.)', cls: 'col-masc', rows: [['कः ?','कौ ?','के ?'],['कम् ?','कौ ?','कान् ?'],['केन ?','काभ्याम् ?','कैः ?'],['कस्मै ?','काभ्याम् ?','केभ्यः ?'],['कस्मात् ?','काभ्याम् ?','केभ्यः ?'],['कस्य ?','कयोः ?','केषाम् ?'],['कस्मिन् / कुत्र ?','कयोः ?','केषु ?'],['—','—','—']] },
+      { title: 'किम् — स्त्रीलिङ्ग (Who / Fem.)', cls: 'col-fem', rows: [['का ?','के ?','काः ?'],['काम् ?','के ?','काः ?'],['कया ?','काभ्याम् ?','काभिः ?'],['कस्यै ?','काभ्याम् ?','काभ्यः ?'],['कस्याः ?','काभ्याम् ?','काभ्यः ?'],['कस्याः ?','कयोः ?','कासाम् ?'],['कस्याम् / कुत्र ?','कयोः ?','कासु ?'],['—','—','—']] },
+      { title: 'किम् — नपुंसकलिङ्ग (What / Neut.)', cls: 'col-neut', rows: [['किम् ?','के ?','कानि ?'],['किम् ?','के ?','कानि ?'],['केन ?','काभ्याम् ?','कैः ?'],['कस्मै ?','काभ्याम् ?','केभ्यः ?'],['कस्मात् ?','काभ्याम् ?','केभ्यः ?'],['कस्य ?','कयोः ?','केषाम् ?'],['कस्मिन् / कुत्र ?','कयोः ?','केषु ?'],['—','—','—']] }
+    ]
+  }
+};
+
+let highlightSame = false;
+function toggleSameForms() {
+  highlightSame = !highlightSame;
+  const btn = document.getElementById('btn-hl-same');
+  if (btn) btn.classList.toggle('active', highlightSame);
+  const sel = document.getElementById('ajanta-group');
+  renderAjantaTable(sel ? sel.value : 'g1');
+}
+
+function renderAjantaTable(gKey) {
+  const g = ajantaGroups[gKey];
+  const out = document.getElementById('ajanta-table-out');
+  if (!g || !out) return;
+  let head1 = '<tr><th rowspan="2">विभक्तिः</th>';
+  let head2 = '<tr>';
+  g.cols.forEach(function(c){
+    head1 += `<th colspan="3" class="${c.cls}">${c.title}</th>`;
+    head2 += `<th class="${c.cls}">एक</th><th class="${c.cls}">द्वि</th><th class="${c.cls}">बहु</th>`;
+  });
+  head1 += '</tr>'; head2 += '</tr>';
+
+  // Count form frequency inside each paradigm column if highlightSame is true
+  const freqMaps = g.cols.map(function(c){
+    const m = {};
+    c.rows.forEach(function(r){ r.forEach(function(w){ if (w !== '—') m[w] = (m[w]||0)+1; }); });
+    return m;
+  });
+
+  let body = '';
+  vibNames.forEach(function(vn, rIdx){
+    body += `<tr><td><strong>${vn}</strong></td>`;
+    g.cols.forEach(function(c, cIdx){
+      c.rows[rIdx].forEach(function(w){
+        const isSame = highlightSame && freqMaps[cIdx][w] > 1;
+        body += `<td class="skt ${c.cls} ${isSame ? 'same-form' : ''}">${w}</td>`;
+      });
+    });
+    body += '</tr>';
+  });
+  out.innerHTML = `<div class="table-wrap"><table><thead>${head1}${head2}</thead><tbody>${body}</tbody></table></div>`;
+}
+
+const verticalChains = {
+  ek: [
+    { name:'अ.पुं (राम)', cls:'col-masc', items:['-ः','-म्','-एन/एण','-आय','-आत्','-अस्य','-ए','हे अ'] },
+    { name:'इ.पुं (हरि)', cls:'col-masc', items:['-इः','-इम्','-इना/इणा','-अये','-एः','-एः','-औ','हे -ए'] },
+    { name:'उ.पुं (गुरु)', cls:'col-masc', items:['-उः','-उम्','-उना/उणा','-अवे','-ओः','-ओः','-औ','हे -ओ'] },
+    { name:'ऋ.पुं (कर्तृ/पितृ)', cls:'col-masc', items:['-आ','-आरम्/अरम्','-त्रा','-त्रे','-तुः','-तुः','-तरि','हे -अः'] },
+    { name:'आ.स्त्री (सीता)', cls:'col-fem', items:['-आ','-आम्','-अया','-आयै','-आयाः','-आयाः','-आयाम्','हे -ए'] },
+    { name:'ई.स्त्री (नदी)', cls:'col-fem', items:['-ई','-ईम्','-या','-यै','-याः','-याः','-याम्','हे -इ'] },
+    { name:'इ.स्त्री (मति)', cls:'col-fem', items:['-इः','-इम्','-या','-अये/-यै','-एः/-याः','-एः/-याः','-औ/-याम्','हे -ए'] },
+    { name:'उ.स्त्री (धेनु)', cls:'col-fem', items:['-उः','-उम्','-वा','-वै/-अवे','-वाः/-ओः','-वाः/-ओः','-वाम्/-औ','हे -ओ'] },
+    { name:'ऊ.स्त्री (वधू)', cls:'col-fem', items:['-ऊः','-ऊम्','-वा','-वै','-वाः','-वाः','-वाम्','हे -उ'] },
+    { name:'ऋ.स्त्री (मातृ/स्वसृ)', cls:'col-fem', items:['-आ','-अरम्/आरम्','-त्रा','-त्रे','-तुः/सुः','-तुः/सुः','-तरि/सरि','हे -अः'] },
+    { name:'अ.नपुं (पुस्तक)', cls:'col-neut', items:['-अम्','-अम्','-एन/एण','-आय','-आत्','-अस्य','-ए','हे अ'] },
+    { name:'इ.नपुं (वारि)', cls:'col-neut', items:['-इ','-इ','-इणा','-इणे','-इणः','-इणः','-इणि','हे -ए/-इ'] },
+    { name:'उ.नपुं (मधु)', cls:'col-neut', items:['-उ','-उ','-उना','-उने','-उनः','-उनः','-उनि','हे -ओ/-उ'] }
+  ],
+  dvi: [
+    { name:'अ.पुं (राम)', cls:'col-masc', items:['-औ','-औ','-आभ्याम्','-आभ्याम्','-आभ्याम्','-अयोः','-अयोः','हे -औ'] },
+    { name:'इ.पुं (हरि)', cls:'col-masc', items:['-ई','-ई','-इभ्याम्','-इभ्याम्','-इभ्याम्','-योः','-योः','हे -ई'] },
+    { name:'उ.पुं (गुरु)', cls:'col-masc', items:['-ऊ','-ऊ','-उभ्याम्','-उभ्याम्','-उभ्याम्','-वोः','-वोः','हे -ऊ'] },
+    { name:'ऋ.पुं (कर्तृ/पितृ)', cls:'col-masc', items:['-आरौ/अरौ','-आरौ/अरौ','-ऋभ्याम्','-ऋभ्याम्','-ऋभ्याम्','-त्रोः','-त्रोः','हे -आरौ/अरौ'] },
+    { name:'आ.स्त्री (सीता)', cls:'col-fem', items:['-ए','-ए','-आभ्याम्','-आभ्याम्','-आभ्याम्','-अयोः','-अयोः','हे -ए'] },
+    { name:'ई.स्त्री (नदी)', cls:'col-fem', items:['-यौ','-यौ','-ईभ्याम्','-ईभ्याम्','-ईभ्याम्','-योः','-योः','हे -यौ'] },
+    { name:'ऊ.स्त्री (वधू)', cls:'col-fem', items:['-वौ','-वौ','-ऊभ्याम्','-ऊभ्याम्','-ऊभ्याम्','-वोः','-वोः','हे -वौ'] },
+    { name:'अ.नपुं (पुस्तक)', cls:'col-neut', items:['-ए','-ए','-आभ्याम्','-आभ्याम्','-आभ्याम्','-अयोः','-अयोः','हे -ए'] },
+    { name:'इ/उ.नपुं (वारि/मधु)', cls:'col-neut', items:['-इणी/उनी','-इणी/उनी','-भ्याम्','-भ्याम्','-भ्याम्','-णोः/नोः','-णोः/नोः','हे -इणी/उनी'] }
+  ],
+  bahu: [
+    { name:'अ.पुं (राम)', cls:'col-masc', items:['-आः','-आन्','-ऐः','-एभ्यः','-एभ्यः','-आनाम्/णाम्','-एषु','हे -आः'] },
+    { name:'इ/उ.पुं (हरि/गुरु)', cls:'col-masc', items:['-अयः/-अवः','-ईन्/-ऊन्','-भिः','-भ्यः','-भ्यः','-ईनाम्/-ऊनाम्','-इषु/-उषु','हे -अयः/-अवः'] },
+    { name:'ऋ.पुं (कर्तृ/पितृ)', cls:'col-masc', items:['-आरः/-अरः','-ॄन्','-ऋभिः','-ऋभ्यः','-ऋभ्यः','-ॄणाम्','-ऋषु','हे -आरः/-अरः'] },
+    { name:'आ/ई.स्त्री (सीता/नदी)', cls:'col-fem', items:['-आः/-यः','-आः/-ईः','-आभिः/-ईभिः','-भ्यः','-भ्यः','-आनाम्/-ईनाम्','-आसु/-ईषु','हे -आः/-यः'] },
+    { name:'ऊ.स्त्री (वधू)', cls:'col-fem', items:['-वः','-ऊः','-ऊभिः','-ऊभ्यः','-ऊभ्यः','-ऊनाम्','-ऊषु','हे -वः'] },
+    { name:'ऋ.स्त्री (मातृ/स्वसृ)', cls:'col-fem', items:['-अरः/-आरः','-ॄः','-ऋभिः','-ऋभ्यः','-ऋभ्यः','-ॄणाम्','-ऋषु','हे -अरः/-आरः'] },
+    { name:'अ/इ/उ.नपुं', cls:'col-neut', items:['-आनि/-ईणि/-ऊनि','-आनि/-ईणि/-ऊनि','-ऐः/-भिः','-एभ्यः/-भ्यः','-एभ्यः/-भ्यः','-नाम्/-णाम्','-एषु/-षु','हे -आनि/-ईणि/-ऊनि'] }
+  ]
+};
+
+function renderVerticalChains(numKey, btn) {
+  ['ek','dvi','bahu'].forEach(function(k){
+    const b = document.getElementById('vc-' + k);
+    if (b) b.classList.toggle('active', k === numKey);
+  });
+  const out = document.getElementById('vertical-chains-out');
+  if (!out) return;
+  const list = verticalChains[numKey] || [];
+  const labels = ['1','2','3','4','5','6','7','स'];
+  out.innerHTML = list.map(function(col){
+    const lis = col.items.map(function(it, idx){
+      return `<li><span>${labels[idx]}</span><span class="skt">${it}</span></li>`;
+    }).join('');
+    return `<div class="chain-col ${col.cls}"><h4>${col.name}</h4><ul class="chain-list">${lis}</ul></div>`;
+  }).join('');
+}
+
+const vibhaktiRules = [
+  ['1. प्रथमा (कर्ता)', 'Subject / सम्बोधनम् / इति योगे', 'Doer of the action; predicate noun; vocative.', 'रामः पुस्तकं पठति। हे राम, अत्र आगच्छ। अयं देवदत्तः इति प्रसिद्धः।'],
+  ['2. द्वितीया (कर्म)', 'Direct Object + गम्-अर्थकाः', 'Goal/destination of action or motion verbs.', 'बालकः ग्रामं गच्छति। सीता फलानि खादति।'],
+  ['2. द्वितीया (उपपद)', 'अभितः, परितः, उभयतः, सर्वतः, प्रति, विना, धिक्, अन्तरा', 'Around, both sides, towards, without, fie upon, between.', 'ग्रामं परितः वृक्षाः सन्ति। नदीम् उभयतः क्षेत्राणि सन्ति। छात्रः विद्यालयं प्रति गच्छति। जलं विना जीवनं नास्ति। धिक् मूर्खम्।'],
+  ['3. तृतीया (करणम्)', 'Instrument + सह, साकम्, सार्धम्, समम्', 'Tool used; accompaniment ("with").', 'लेखन्या लिखति। रामेण सह सीता वनं गच्छति। मित्रेण साकं क्रीडति।'],
+  ['3. तृतीया (उपपद)', 'विना, अलम् (Prohibition), हीनः, सदृशः, काणः/खञ्जः', 'Without; "enough of!"; devoid of; bodily defect (येनाङ्गविकारः).', 'ज्ञानेन विना सुखं नास्ति। अलं कोलाहलेन। अक्ष्णा काणः। विद्याहीनः पशुः।'],
+  ['4. चतुर्थी (सम्प्रदानम्)', 'दा/यच्छ्, नमः, स्वस्ति, स्वाहा, रुच् (रोचते)', 'Recipient of giving; salutation; liking.', 'गुरवे नमः। छात्रेभ्यः मोदकं ददाति। बालकाय लड्डुकं रोचते। प्रजाभ्यः स्वस्ति। अग्नये स्वाहा।'],
+  ['4. चतुर्थी (उपपद)', 'क्रुध्, द्रुह्, ईर्ष्य्, असूय्, स्पृह्, अलम् (Competence)', 'Anger towards, jealousy, longing for, sufficient/capable for.', 'पिता पुत्राय क्रुध्यति/कुप्यति। दुष्टः सज्जनाय द्रुह्यति। पुष्पेभ्यः स्पृहयति। मल्लो मल्लाय अलम्।'],
+  ['5. पञ्चमी (अपादानम्)', 'Separation + भी (बिभेति / भीतिः), रक्ष्', 'Origin/departure; fear from; protection from.', 'वृक्षात् पत्राणि पतन्ति। बालकः सिंहात् बिभेति (सिंहात् भीतिः)। रक्षकः चोरात् रक्षति।'],
+  ['5. पञ्चमी (उपपद)', 'बहिः, ऋते, पूर्वम्, अनन्तरम्, प्रभृति, आरभ्य, विना', 'Outside, except/without, before, after, starting from.', 'ग्रामात् बहिः मन्दिरम् अस्ति। ज्ञानात् ऋते न मुक्तिः। भोजनात् अनन्तरम् / आरभ्य पठति। बाल्यात् प्रभृति।'],
+  ['6. षष्ठी (सम्बन्धः)', 'Possession + उपरि, अधः, पुरतः, पृष्ठतः, समीपे, मध्ये, कृते', 'Ownership; spatial relations; "for the sake of".', 'दशरथस्य पुत्रः रामः। वृक्षस्य उपरि खगाः। गृहस्य अधः/पुरतः/समीपे उद्यानम्। छात्रस्य कृते पुस्तकम्।'],
+  ['7. सप्तमी (अधिकरणम्)', 'Location/Time + स्निह्, विश्वस्, निपुणः, कुशलः, प्रवीणः, आसक्तः', 'In/on/at; affection, trust, skill/proficiency.', 'जले मत्स्याः तरन्ति। माता पुत्रे स्निह्यति। सः मित्रे विश्वसिति। अर्जुनः धनुर्विद्यायां निपुणः / कुशलः।'],
+  ['7. सप्तमी (निर्धारणम्)', 'ततश्च निर्धारणम् (Comparison among group — 6th or 7th)', 'Selecting the best among a group (षष्ठी वा सप्तमी).', 'कविषु / कवीनां कालिदासः श्रेष्ठः। नदीषु / नदीनां गङ्गा श्रेष्ठा।']
+];
+
+function filterVibhaktiRules(q) {
+  const tbody = document.getElementById('vib-rules-tbody');
+  if (!tbody) return;
+  const t = q.trim().toLowerCase();
+  const rows = vibhaktiRules.filter(function(r){ return !t || r.join(' ').toLowerCase().includes(t); });
+  tbody.innerHTML = rows.map(function(r){
+    return `<tr><td><strong>${r[0]}</strong></td><td class="skt"><strong>${r[1]}</strong></td><td>${r[2]}</td><td class="skt">${r[3]}</td></tr>`;
+  }).join('');
+}
+
+// --- TAB 3 DATA: PRONOUN TABLES ---
+const pronounData = {
+  asmad: { title:'अस्मद् (I / We — 3 Genders Identical)', rows:[['अहम्','आवाम्','वयम्'],['माम् / मा','आवाम् / नौ','अस्मान् / नः'],['मया','आवाभ्याम्','अस्माभिः'],['मह्यम् / मे','आवाभ्याम् / नौ','अस्मभ्यम् / नः'],['मत्','आवाभ्याम्','अस्मत्'],['मम / मे','आवयोः / नौ','अस्माकम् / नः'],['मयि','आवयोः','अस्मासु']] },
+  yusmad: { title:'युष्मद् (You — 3 Genders Identical)', rows:[['त्वम्','युवाम्','यूयम्'],['त्वाम् / त्वा','युवाम् / वाम्','युष्मान् / वः'],['त्वया','युवाभ्याम्','युष्माभिः'],['तुभ्यम् / ते','युवाभ्याम् / वाम्','युष्मभ्यम् / वः'],['त्वत्','युवाभ्याम्','युष्मत्'],['तव / ते','युवयोः / वाम्','युष्माकम् / वः'],['त्वयि','युवयोः','युष्मासु']] },
+  bhavat: { title:'भवत् (You Polite — पुं. Masc.)', rows:[['भवान्','भवन्तौ','भवन्तः'],['भवन्तम्','भवन्तौ','भवतः'],['भवता','भवद्भ्याम्','भवद्भिः'],['भवते','भवद्भ्याम्','भवद्भ्यः'],['भवतः','भवद्भ्याम्','भवद्भ्यः'],['भवतः','भवतोः','भवताम्'],['भवति','भवतोः','भवत्सु']] },
+  bhavati: { title:'भवती (You Polite — स्त्री. Fem. like नदी)', rows:[['भवती','भवत्यौ','भवत्यः'],['भवतीम्','भवत्यौ','भवतीः'],['भवत्या','भवतीभ्याम्','भवतीभिः'],['भवत्यै','भवतीभ्याम्','भवतीभ्यः'],['भवत्याः','भवतीभ्याम्','भवतीभ्यः'],['भवत्याः','भवत्योः','भवतीनाम्'],['भवत्याम्','भवत्योः','भवतीषु']] },
+  tad_m: { title:'तद् (That / He — पुं. Masc.)', rows:[['सः','तौ','ते'],['तम्','तौ','तान्'],['तेन','ताभ्याम्','तैः'],['तस्मै','ताभ्याम्','तेभ्यः'],['तस्मात्','ताभ्याम्','तेभ्यः'],['तस्य','तयोः','तेषाम्'],['तस्मिन्','तयोः','तेषु']] },
+  tad_f: { title:'तद् (That / She — स्त्री. Fem.)', rows:[['सा','ते','ताः'],['ताम्','ते','ताः'],['तया','ताभ्याम्','ताभिः'],['तस्यै','ताभ्याम्','ताभ्यः'],['तस्याः','ताभ्याम्','ताभ्यः'],['तस्याः','तयोः','तासाम्'],['तस्याम्','तयोः','तासु']] },
+  tad_n: { title:'तद् (That / It — नपुं. Neut.)', rows:[['तत्','ते','तानि'],['तत्','ते','तानि'],['तेन','ताभ्याम्','तैः'],['तस्मै','ताभ्याम्','तेभ्यः'],['तस्मात्','ताभ्याम्','तेभ्यः'],['तस्य','तयोः','तेषाम्'],['तस्मिन्','तयोः','तेषु']] },
+  etad_m: { title:'एतद् (This — पुं. Masc.)', rows:[['एषः','एतौ','एते'],['एतम् / एनम्','एतौ / एनौ','एतान् / एनान्'],['एतेन / एनेन','एताभ्याम्','एतैः'],['एतस्मै','एताभ्याम्','एतेभ्यः'],['एतस्मात्','एताभ्याम्','एतेभ्यः'],['एतस्य','एतयोः / एनयोः','एतेषाम्'],['एतस्मिन्','एतयोः / एनयोः','एतेषु']] },
+  etad_f: { title:'एतद् (This — स्त्री. Fem.)', rows:[['एषा','एते','एताः'],['एताम् / एनाम्','एते / एने','एताः / एनाः'],['एतया / एनया','एताभ्याम्','एताभिः'],['एतस्यै','एताभ्याम्','एताभ्यः'],['एतस्याः','एताभ्याम्','एताभ्यः'],['एतस्याः','एतयोः / एनयोः','एतासाम्'],['एतस्याम्','एतयोः / एनयोः','एतासु']] },
+  etad_n: { title:'एतद् (This — नपुं. Neut.)', rows:[['एतत्','एते','एतानि'],['एतत् / एनत्','एते / एने','एतानि / एनानि'],['एतेन / एनेन','एताभ्याम्','एतैः'],['एतस्मै','एताभ्याम्','एतेभ्यः'],['एतस्मात्','एताभ्याम्','एतेभ्यः'],['एतस्य','एतयोः / एनयोः','एतेषाम्'],['एतस्मिन्','एतयोः / एनयोः','एतेषु']] }
+};
+
+function renderPronounTable(key) {
+  const out = document.getElementById('pronoun-table-out');
+  if (!out) return;
+  if (key === 'kim_all') {
+    const c = ajantaGroups.g5.cols;
+    let body = '';
+    for (let r=0; r<7; r++) {
+      body += `<tr><td><strong>${vibNames[r]}</strong></td>
+        <td class="skt col-masc">${c[0].rows[r].join(' · ')}</td>
+        <td class="skt col-fem">${c[1].rows[r].join(' · ')}</td>
+        <td class="skt col-neut">${c[2].rows[r].join(' · ')}</td></tr>`;
+    }
+    out.innerHTML = `<div class="table-wrap"><table><thead><tr><th>विभक्तिः</th><th class="col-masc">पुल्लिङ्ग (एक/द्वि/बहु)</th><th class="col-fem">स्त्रीलिङ्ग (एक/द्वि/बहु)</th><th class="col-neut">नपुंसकलिङ्ग (एक/द्वि/बहु)</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    return;
+  }
+  const p = pronounData[key];
+  if (!p) return;
+  const body = p.rows.map(function(r, i){
+    return `<tr><td><strong>${vibNames[i]}</strong></td><td class="skt">${r[0]}</td><td class="skt">${r[1]}</td><td class="skt">${r[2]}</td></tr>`;
+  }).join('');
+  out.innerHTML = `<div style="font-weight:700;margin-bottom:var(--space-xs);">${p.title}</div>
+    <div class="table-wrap"><table><thead><tr><th>विभक्तिः</th><th>एकवचनम्</th><th>द्विविचनम्</th><th>बहुवचनम्</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+// --- TAB 4 DATA: SVARA SANDHI CARDS & SCRIPTURAL BREAKDOWNS ---
+const sandhiCards = [
+  { type:'dirgha', title:'1. सवर्णदीर्घ-सन्धिः (Savarna Dīrgha)', sutra:'अकः सवर्णे दीर्घः (6.1.101)', formula:'अ/आ + अ/आ = आ · इ/ई + इ/ई = ई · उ/ऊ + उ/ऊ = ऊ · ऋ/ॠ + ऋ/ॠ = ॠ', examples:'विद्या + आलयः = विद्यालयः · राम + अयनम् = रामायणम् · गिरि + ईशः = गिरीशः · भानु + उदयः = भानूदयः · पितृ + ऋणम् = पितॄणम्' },
+  { type:'guna', title:'2. गुण-सन्धिः (Guṇa Sandhi)', sutra:'आद्गुणः (6.1.87)', formula:'अ/आ + इ/ई = ए · अ/आ + उ/ऊ = ओ · अ/आ + ऋ/ॠ = अर् · अ/आ + ऌ = अल्', examples:'महा + ईश्वरः = महेश्वरः · सूर्य + उदयः = सूर्योदयः · देव + ऋषिः = देवर्षिः · तव + ऌकारः = तवल्कारः · राजेति = राजा + इति' },
+  { type:'vrddhi', title:'3. वृद्धि-सन्धिः (Vṛddhi Sandhi)', sutra:'वृद्धिरेचि (6.1.88)', formula:'अ/आ + ए/ऐ = ऐ · अ/आ + ओ/औ = औ', examples:'एक + एकम् = एकैकम् · सदा + एव = सदैव · महा + औषधिः = महौषधिः · जल + ओघः = जलौघः' },
+  { type:'yan', title:'4. यण्-सन्धिः (Yaṇ Sandhi)', sutra:'इको यणचि (6.1.77)', formula:'इक् (इ,उ,ऋ,ऌ) + असवर्णस्वरः (Dissimilar Vowel) = यण् (य्, व्, र्, ल्)', examples:'इति + आदि = इत्यादि · प्रति + एकम् = प्रत्येकम् · सु + आगतम् = स्वागतम् · पितृ + आज्ञा = पित्राज्ञा · ऌ + आकृतिः = लाकृतिः' },
+  { type:'ayadi', title:'5. अयादि / यान्तवान्तादेश-सन्धिः (Ayādi / Yāntāvāntādeśa)', sutra:'एचोऽयवायावः (6.1.78)', formula:'एच् (ए, ओ, ऐ, औ) + स्वरः (अ विहाय for ए/ओ) = अय्, अव्, आय्, आव्', examples:'ने + अनम् = नयनम् (ए→अय्) · भो + अनम् = भवनम् (ओ→अव्) · नै + अकः = नायकः (ऐ→आय्) · पौ + अकः = पावकः (औ→आव्) · हरे + ए = हरये · विष्णो + ए = विष्णवे' },
+  { type:'purvarupa', title:'6. पूर्वरूप-सन्धिः (Pūrvarūpa Sandhi)', sutra:'एङः पदान्तादति (6.1.109)', formula:'पदान्त ए/ओ + ह्रस्व अ = एऽ / ओऽ (अ merges into preceding ए/ओ; Avagraha ऽ marks elision)', examples:'हरे + अव = हरेऽव · विष्णो + अव = विष्णोऽव · ते + अपि = तेऽपि · लोके + अस्मिन् = लोकेऽस्मिन् · को + अन्यः = कोऽन्यः' }
+];
+
+const sandhiVerses = [
+  { type:'dirgha', src:'Bhagavad Gītā 15.13', word:'गामाविश्य च भूतानि', split:'गाम् + आविश्य (संयोग) / चाहमोजसा (च + अहम्)', eq:'अ + अ = आ', label:'Savarna Dīrgha' },
+  { type:'guna', src:'Bhagavad Gītā 15.13', word:'चाहमोजसा', split:'च + अहम् + ओजसा / धारयाम्यहमोजसा', eq:'अ + अ = आ (Dīrgha) / इ + अ = य (Yaṇ)', label:'Dīrgha + Yaṇ' },
+  { type:'dirgha', src:'Bhagavad Gītā 2.38', word:'सुखदुःखे समे कृत्वा लाभालाभौ', split:'लाभ + अलाभौ = लाभालाभौ', eq:'अ + अ = आ', label:'Savarna Dīrgha' },
+  { type:'purvarupa', src:'Bhagavad Gītā 2.38', word:'ततो युद्धाय युज्यस्व नैवं पापमवाप्स्यसि', split:'न + एवम् = नैवम् (Vṛddhi) · ततः + युद्धाय', eq:'अ + ए = ऐ', label:'Vṛddhi' },
+  { type:'yan', src:'Bhagavad Gītā 1.30', word:'न च शक्नोम्यवस्थातुम्', split:'शक्नोमि + अवस्थातुम्', eq:'इ + अ = य् (असवर्णस्वरः)', label:'Yaṇ' },
+  { type:'guna', src:'Bhagavad Gītā 1.10', word:'अपर्याप्तं तदस्माकं / त्वन्ये', split:'तु + अन्ये = त्वन्ये (Yaṇ) · प्रथमेति = प्रथमा + इति', eq:'आ + इ = ए', label:'Guṇa / Yaṇ' },
+  { type:'purvarupa', src:'Bhagavad Gītā 2.15', word:'सोऽमृतत्वाय कल्पते', split:'सो (सः) + अमृतत्वाय', eq:'ओ + ह्रस्व अ = ओऽ', label:'Pūrvarūpa' },
+  { type:'purvarupa', src:'Bhagavad Gītā 15.16', word:'द्वाविमौ पुरुषौ लोके क्षरश्चाक्षर एव च', split:'द्वौ + इमौ = द्वाविमौ (Ayādi: औ→आव्) · च + अक्षरः', eq:'औ + इ = आव् + इ', label:'Ayādi / Yāntāvāntādeśa' },
+  { type:'ayadi', src:'S2 Class Slide 09/10', word:'तस्मावेतत् / नायकः / पावकः', split:'तस्मै + एतत् (ऐ→आय्) · नै + अकः · पौ + अकः', eq:'ऐ + स्व = आय् · औ + स्व = आव्', label:'Ayādi / Yāntāvāntādeśa' },
+  { type:'guna', src:'Saṅkṣepa Rāmāyaṇa v.3', word:'बुद्धिमान् नीतिमान् वाग्मी श्रीमान् शत्रुनिबर्हणः', split:'इक्ष्वाकुवंशप्रभवो रामो नाम जनैः श्रुतः', eq:'अ + इ / अ + उ compounds', label:'Guṇa / Visarga' },
+  { type:'yan', src:'Saṅkṣepa Rāmāyaṇa v.5', word:'रक्षिता स्वस्य धर्मस्य स्वजनस्य च रक्षिता', split:'वेदवेदाङ्गतत्त्वज्ञो धनुर्वेदे च निष्ठितः (वेद + अङ्ग)', eq:'अ + अ = आ', label:'Savarna Dīrgha' },
+  { type:'ayadi', src:'Saṅkṣepa Rāmāyaṇa v.6', word:'सर्वशास्त्रार्थतत्त्वज्ञः स्मृतिमान् प्रतिभानवान्', split:'शास्त्र + अर्थ = शास्त्रार्थ · प्र + अप्त = प्राप्त', eq:'अ + अ = आ', label:'Savarna Dīrgha' },
+  { type:'vrddhi', src:'S2 Class Slide 06', word:'ममैव / तथेति / गङ्गोदकम्', split:'मम + एव (Vṛddhi) · तथा + इति (Guṇa) · गङ्गा + उदकम् (Guṇa)', eq:'अ+ए=ऐ / आ+इ=ए / आ+उ=ओ', label:'Vṛddhi & Guṇa' }
+];
+
+function filterSandhi(type, btn) {
+  appState.sandhiFilter = type;
+  document.querySelectorAll('[data-sandhi]').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-sandhi') === type);
+  });
+  renderSandhiContent(type);
+}
+
+function resetSandhiFilter() {
+  const allBtn = document.querySelector('[data-sandhi="all"]');
+  filterSandhi('all', allBtn);
+}
+
+function renderSandhiContent(type) {
+  const cardsOut = document.getElementById('sandhi-cards-out');
+  const tbody = document.getElementById('sandhi-verse-tbody');
+  if (cardsOut) {
+    const cards = sandhiCards.filter(function(c){ return type === 'all' || c.type === type; });
+    cardsOut.innerHTML = cards.map(function(c){
+      return `<div class="panel">
+        <span class="tag tag-gold">${c.sutra}</span>
+        <h3 style="margin:var(--space-xs) 0;font-size:1.05rem;">${c.title}</h3>
+        <div class="formula-box skt" style="font-size:0.875rem;">${c.formula}</div>
+        <p class="skt" style="margin:var(--space-xs) 0 0;font-size:0.875rem;color:var(--secondary);">${c.examples}</p>
+      </div>`;
+    }).join('');
+  }
+  if (tbody) {
+    const rows = sandhiVerses.filter(function(r){ return type === 'all' || r.type === type; });
+    tbody.innerHTML = rows.map(function(r){
+      return `<tr><td><strong>${r.src}</strong></td><td class="skt">${r.word}</td><td class="skt">${r.split}</td><td class="skt">${r.eq}</td><td><span class="tag tag-amber">${r.label}</span></td></tr>`;
+    }).join('');
+  }
+}
+
+// --- TAB 5: ANUSVĀRA ANALYZER ---
+function checkAnusvara() {
+  const w1El = document.getElementById('anu-word1');
+  const w2El = document.getElementById('anu-word2');
+  const out = document.getElementById('anu-result');
+  if (!w1El || !w2El || !out) return;
+  const w1 = w1El.value.trim();
+  const w2 = w2El.value.trim();
+  if (!w2) {
+    out.innerHTML = `<span class="tag tag-gold">Sentence End (अवसानम्)</span> <span class="skt">${w1}</span> keeps full हलन्त <strong>म्</strong> (never ◌ं at sentence end!).`;
+    return;
+  }
+  const firstChar = w2.charAt(0);
+  const vowels = 'अआइईउऊऋॠऌएऐओऔ';
+  if (vowels.indexOf(firstChar) !== -1) {
+    out.innerHTML = `<span class="tag tag-pos">Followed by Vowel (${firstChar})</span> <span class="skt">${w1} + ${w2}</span> retains <strong>म्</strong> and joins with vowel (no Anusvāra).`;
+    return;
+  }
+  const vargas = [
+    { chars:'कखगघङ', nasal:'ङ्', name:'क-वर्ग' },
+    { chars:'चछजझञ', nasal:'ञ्', name:'च-वर्ग' },
+    { chars:'टठडढण', nasal:'ण्', name:'ट-वर्ग' },
+    { chars:'तथदधन', nasal:'न्', name:'त-वर्ग' },
+    { chars:'पफबभम', nasal:'म्', name:'प-वर्ग' }
+  ];
+  const base1 = w1.endsWith('म्') ? w1.slice(0, -2) : w1;
+  let found = null;
+  vargas.forEach(function(vg){ if (vg.chars.indexOf(firstChar) !== -1) found = vg; });
+  if (found) {
+    out.innerHTML = `<span class="tag tag-amber">Class Nasal (${found.name} → ${found.nasal})</span> External Sandhi: <span class="skt">${base1}ं ${w2}</span> (or optional Parasavarṇa <span class="skt">${base1}${found.nasal}${w2}</span>). Internally compulsory: <span class="skt">${base1}${found.nasal}${w2}</span>.`;
+  } else {
+    out.innerHTML = `<span class="tag tag-gold">अन्तस्थाः / ऊष्माणः (${firstChar})</span> Compulsory Anusvāra: <span class="skt">${base1}ं ${w2}</span> (no nasal stop conversion).`;
+  }
+}
+
+// --- TAB 6: 25 HOMEWORK SUITE & CARDINALS 1-100 ---
+const quizItems = [
+  { id:'q1', cat:'mcq', q:'HW01-05 (Lakāra): What is the लङ्-लकारः प्रथमपुरुषः बहुवचनम् of कृ (do)?', opts:['अकरोत्','अकुर्वन्','अकरवन्','कुर्वन्ति'], ans:1, exp:'कृ in लङ्: अकरोत् (1), अकुरुताम् (2), अकुर्वन् (3+).' },
+  { id:'q2', cat:'mcq', q:'HW06 (Upapada): Choose the correct form: "___ कोलाहलेन" (Prohibition — Enough of noise).', opts:['अलम् + द्वितीया','अलम् + तृतीया','अलम् + चतुर्थी','अलम् + पञ्चमी'], ans:1, exp:'अलम् means "enough/stop" with तृतीया (अलं कोलाहलेन), and "capable for" with चतुर्थी (मल्लो मल्लाय अलम्).' },
+  { id:'q3', cat:'mcq', q:'HW08 (Multi-Upasarga): Split प्रत्यागच्छति & identify the Sandhi:', opts:['प्र + आ + गच्छति (दीर्घः)','प्रति + आ + गच्छति (यण्)','प्रत्य + आ + गच्छति (गुणः)','प्रति + अ + गच्छति (अयादि)'], ans:1, exp:'प्रति + आ + गम् → इ + आ = या by Yaṇ Sandhi (इको यणचि).' },
+  { id:'q4', cat:'mcq', q:'HW10 (Special Ajanta): What is the 5th/6th singular of पति (husband)?', opts:['पतेः','पतिनः','पत्युः','पत्याः'], ans:2, exp:'पति is irregular: पत्या (3.1), पत्ये (4.1), पत्युः (5.1/6.1), पत्यौ (7.1). Compound भूपति follows हरि (भूपतेः).' },
+  { id:'q5', cat:'mcq', q:'HW12 (Ajanta Neuter): Choose the 1.2 (Dual) of वारि (water):', opts:['वारि','वारिणी','वारीणि','वार्या'], ans:1, exp:'वारि (1.1), वारिणी (1.2), वारीणि (1.3). Notice short इ + long ई in dual, long ई + short इ in plural!' },
+  { id:'q6', cat:'mcq', q:'HW14 (Special ऋ-Stem): Identify the 2nd plural (द्वितीया बहुवचनम्) of स्वसृ (sister):', opts:['स्वसारः','स्वसॄन्','स्वसॄः','स्वस्रीः'], ans:2, exp:'Feminine 2.3 ends in long vowel + visarga: स्वसॄः (just like मातॄः). Masculine takes -न् (पितॄन्).' },
+  { id:'q7', cat:'mcq', q:'HW16 (Upapada Vibhakti): "बालकः सिंहात् ___।" (fears the lion)', opts:['रक्षति','बिभेति','स्निह्यति','कुप्यति'], ans:1, exp:'भी (बिभेति) and रक्ष् trigger पञ्चमी अपादानम् (सिंहात्).' },
+  { id:'q8', cat:'mcq', q:'HW18 (Svara Sandhi): पौ + अकः = पावकः is an example of:', opts:['गुण-सन्धिः','वृद्धि-सन्धिः','यान्तवान्तादेश / अयादि-सन्धिः','पूर्वरूप-सन्धिः'], ans:2, exp:'औ + अ → आव् + अ = पावकः (H.C. एचोऽयवायावः — Yāntāvāntādeśa).' },
+  { id:'q9', cat:'mcq', q:'HW20 (Pūrvarūpa): What is the split of सोऽमृतत्वाय (Gītā 2.15)?', opts:['सः + अमृतत्वाय / सो + अमृतत्वाय','सा + अमृतत्वाय','सु + अमृतत्वाय','सौ + अमृतत्वाय'], ans:0, exp:'सः becomes सो before अ, then ओ + ह्रस्व अ = ओऽ (Pūrvarūpa).' },
+  { id:'q10', cat:'mcq', q:'HW22 (Anusvāra/Ṇatva): Which form is grammatically CORRECT?', opts:['रामेन','पुस्तकेण','कृष्णेन','रामाण्'], ans:2, exp:'कृष्णेन is correct because ट-वर्ग (ण्) intervenes and blocks णत्व on the final न्! रामेन should be रामेण (र् triggers णत्व), पुस्तकेण should be पुस्तकेन (no ऋ/र्/ष्), and word-final न् never becomes ण् (रामान्, not रामाण्).' },
+  { id:'q11', cat:'mcq', q:'HW24 (Ktavatu Nature): क्तवतुप्रत्ययान्त-पदं किं भवति?', opts:['तिङन्तपदम्','अव्ययपदम्','सुबन्तपदम्','उपसर्गपदम्'], ans:2, exp:'Ktavatu creates a nominal stem (प्रातिपदिकम्) taking सुप् endings across all 3 genders, 3 numbers, 7 cases.' },
+  { id:'q12', cat:'mcq', q:'HW25 (Cardinal Trap): How is 39 written in Sanskrit?', opts:['नवत्रिंशत् / एकोनचत्वारिंशत्','नवविंशतिः','त्रिंशन्नव','ऊनपञ्चाशत्'], ans:0, exp:'39 = नवत्रिंशत् or एकोनचत्वारिंशत् / ऊनचत्वारिंशत्.' },
+
+  // Fill in the blanks
+  { id:'q13', cat:'fib', q:'HW04: Fill in लोट्-लकारः (2.1 मध्यम-एक): त्वं पुस्तकं ___। (पठ्)', ansText:'पठ', exp:'लोट् 2.1 of पठ् is bare stem पठ!' },
+  { id:'q14', cat:'fib', q:'HW09: 3-Upasarga derivation: अभि + वि + आ + हरति = ___।', ansText:'अभिव्याहरति', exp:'वि + आ = व्या (Yaṇ), then अभि + व्या + हरति = अभिव्याहरति।' },
+  { id:'q15', cat:'fib', q:'HW11: 4th singular (चतुर्थी एक.) of नदी/लेखनी: ___ नमः। (नदी)', ansText:'नद्यै', exp:'Long ई feminine 4.1 ends in -यै: नद्यै, लेखन्यै, भवती → भवत्यै।' },
+  { id:'q16', cat:'fib', q:'HW15: Upapada Vibhakti: "मम गृहं मन्दिरात् ___ (outside) अस्ति।" (Use बहिः)', ansText:'बहिः', exp:'बहिः governs पञ्चमी (मन्दिरात् बहिः).' },
+  { id:'q17', cat:'fib', q:'HW19: Svara Sandhi: शक्नोमि + अवस्थातुम् (Gītā 1.30) = ___।', ansText:'शक्नोम्यवस्थातुम्', exp:'इ + अ = य् (Yaṇ Sandhi).' },
+  { id:'q18', cat:'fib', q:'HW21: Class-Nasal: सम् + तोषः = ___ (using पञ्चमाक्षर न्)।', ansText:'सन्तोषः', exp:'त-वर्ग 5th letter is न् → सन्तोषः।' },
+
+  // Sentence Combinations (Vibhakti + Ktavatu)
+  { id:'q19', cat:'combo', q:'HW17 (1st + 2nd): "बालकः फलं खादितवान्। अहं तं बालकं पश्यामि।" Combine using Ktavatu:', opts:['फलं खादितवन्तं बालकम् अहं पश्यामि।','फलं खादितवान् बालकम् अहं पश्यामि।','फलं खादितवता बालकम् अहं पश्यामि।','फलं खादितवते बालकम् अहं पश्यामि।'], ans:0, exp:'बालकम् is 2nd Masc. Sg. → Adjective खादितवत् must also be 2nd Masc. Sg. (खादितवन्तम्).' },
+  { id:'q20', cat:'combo', q:'HW21 (1st + 3rd): "कृष्णः गीताम् उक्तवान्। अर्जुनः तेन सह स्थितवान्।" Combine:', opts:['गीताम् उक्तवान् कृष्णेन सह अर्जुनः स्थितवान्।','गीताम् उक्तवता कृष्णेन सह अर्जुनः स्थितवान्।','गीताम् उक्तवतः कृष्णेन सह अर्जुनः स्थितवान्।','गीताम् उक्तवन्तं कृष्णेन सह अर्जुनः स्थितवान्।'], ans:1, exp:'सह governs 3rd case कृष्णेन → Modifier takes 3rd Masc. Sg. उक्तवता.' },
+  { id:'q21', cat:'combo', q:'HW23 (1st + 4th): "छात्रा श्लोकं लिखितवती। गुरुः तस्यै पुरस्कारं दत्तवान्।" Combine:', opts:['श्लोकं लिखितवत्यै छात्रायै गुरुः पुरस्कारं दत्तवान्।','श्लोकं लिखितवती छात्रायै गुरुः पुरस्कारं दत्तवान्।','श्लोकं लिखितवत्याः छात्रायै गुरुः पुरस्कारं दत्तवान्।','श्लोकं लिखितवते छात्रायै गुरुः पुरस्कारं दत्तवान्।'], ans:0, exp:'छात्रायै is 4th Fem. Sg. → Fem. नदी-type Ktavatu 4.1 is लिखितवत्यै.' },
+
+  // Ktavatu / Lyap / Laṅ Conversions
+  { id:'q22', cat:'conv', q:'HW07 (क्त्वा → ल्यप्): Convert "बालकः गृहं गत्वा पठति" using आ + गम्:', opts:['आगत्वा','आगत्य','आगमित्वा','आगच्छ्य'], ans:1, exp:'With an Upasarga (आ), क्त्वा changes to ल्यप् (-य): आ + गम् + ल्यप् = आगत्य (or आगम्य).' },
+  { id:'q23', cat:'conv', q:'HW13 (लङ् → क्तवतु): Convert "ताः बालिकाः गीतम् अगायन्" to Ktavatu:', opts:['ताः बालिकाः गीतं गीतवन्तः।','ताः बालिकाः गीतं गीतवत्यः।','ताः बालिकाः गीतं गीतवती।','ताः बालिकाः गीतं गीतवन्त्यः।'], ans:1, exp:'ताः बालिकाः is Fem. Plural → गीतवत् in Fem. Plural is गीतवत्यः.' },
+  { id:'q24', cat:'conv', q:'HW25 (Multi-prefix Lyap): Convert "सः श्लोकम् अभिव्याहरत्" into a participle clause ("Having uttered..."):', opts:['अभिव्याहृत्वा','अभिव्याहृत्य','अभिविआहृत्य','अभिव्याहरयित्वा'], ans:1, exp:'अभि + वि + आ + हृ + ल्यप् = अभिव्याहृत्य (with तुक् आगम त् after short ऋ).' }
+];
+
+let currentQuizFilter = 'all';
+function filterQuiz(cat, btn) {
+  currentQuizFilter = cat;
+  document.querySelectorAll('[data-qcat]').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-qcat') === cat);
+  });
+  renderQuiz();
+}
+
+function answerMCQ(qid, optIdx) {
+  const item = quizItems.find(function(q){ return q.id === qid; });
+  if (!item) return;
+  appState.quizAnswers[qid] = (optIdx === item.ans);
+  saveState();
+  renderQuiz();
+}
+
+function checkFIB(qid) {
+  const item = quizItems.find(function(q){ return q.id === qid; });
+  const inp = document.getElementById('fib-' + qid);
+  if (!item || !inp) return;
+  const val = inp.value.trim();
+  appState.fibInputs[qid] = val;
+  appState.quizAnswers[qid] = (val === item.ansText);
+  saveState();
+  renderQuiz();
+}
+
+function resetQuizProgress(btn) {
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'Confirm Reset?';
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = 'Reset Progress';
+  appState.quizAnswers = {};
+  appState.fibInputs = {};
+  saveState();
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const cont = document.getElementById('quiz-container');
+  if (!cont) return;
+  const items = quizItems.filter(function(q){ return currentQuizFilter === 'all' || q.cat === currentQuizFilter; });
+  cont.innerHTML = items.map(function(item){
+    const answered = Object.prototype.hasOwnProperty.call(appState.quizAnswers, item.id);
+    const isOk = appState.quizAnswers[item.id] === true;
+    let body = '';
+    if (item.cat === 'fib') {
+      const savedVal = appState.fibInputs[item.id] || '';
+      body = `<div class="controls-row">
+        <div class="field" style="flex:1 1 180px;">
+          <label for="fib-${item.id}">Your Answer (Devanagari)</label>
+          <input type="text" id="fib-${item.id}" value="${savedVal}" placeholder="Type exact form...">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="checkFIB('${item.id}')">Check</button>
+      </div>`;
+      if (answered) {
+        body += `<div class="feedback-msg ${isOk ? 'feedback-ok' : 'feedback-bad'}">${isOk ? 'Correct!' : 'Expected: ' + item.ansText} — ${item.exp}</div>`;
+      }
+    } else {
+      const opts = item.opts.map(function(o, idx){
+        let cls = 'quiz-opt skt';
+        if (answered) {
+          if (idx === item.ans) cls += ' correct';
+          else if (!isOk) cls += ' wrong';
+        }
+        return `<button type="button" class="${cls}" onclick="answerMCQ('${item.id}', ${idx})">${o}</button>`;
+      }).join('');
+      body = `<div class="quiz-opts">${opts}</div>`;
+      if (answered) {
+        body += `<div class="feedback-msg ${isOk ? 'feedback-ok' : 'feedback-bad'}">${isOk ? 'Correct!' : 'Review:'} ${item.exp}</div>`;
+      }
+    }
+    return `<div class="quiz-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);">
+        <span class="tag tag-gold">${item.cat.toUpperCase()}</span>
+        <span style="font-family:var(--font-label);font-size:0.75rem;color:var(--on-surface-variant);">${item.id.toUpperCase()}</span>
+      </div>
+      <div class="skt" style="font-weight:600;">${item.q}</div>
+      ${body}
+    </div>`;
+  }).join('');
+}
+
+// --- CARDINALS 1-100 ---
+const onesBase = ['','एक','द्वि','त्रि','चतुर्','पञ्च','षट्','सप्त','अष्ट','नव'];
+const onesCompound = ['','एक','द्वा','त्रयो','चतुर्','पञ्च','षड्','सप्त','अष्टा','नव'];
+const tensNames = ['','दश','विंशतिः','त्रिंशत्','चत्वारिंशत्','पञ्चाशत्','षष्टिः','सप्ततिः','अशीतिः','नवतिः'];
+const special1to10 = ['','एकः/एका/एकम्','द्वौ/द्वे/द्वे','त्रयः/तिस्रः/त्रीणि','चत्वारः/चतस्रः/चत्वारि','पञ्च','षट्','सप्त','अष्ट','नव','दश'];
+const special11to18 = {11:'एकादश',12:'द्वादश',13:'त्रयोदश',14:'चतुर्दश',15:'पञ्चदश',16:'षोडश',17:'सप्तदश',18:'अष्टादश'};
+
+function getSanskritNumber(n) {
+  if (n <= 10) return special1to10[n];
+  if (n <= 18) return special11to18[n];
+  if (n === 100) return 'शतम्';
+  const t = Math.floor(n / 10);
+  const u = n % 10;
+  if (u === 0) return tensNames[t];
+  if (u === 9) return `एकोन${tensNames[t+1] || 'शतम्'} / नव${tensNames[t]}`;
+  if (n === 22 || n === 32) return (n===22?'द्वाविंशतिः':'द्वात्रिंशत्');
+  if (n === 23 || n === 33) return (n===23?'त्रयोविंशतिः':'त्रयस्त्रिंशत्');
+  if (n === 24 || n === 34) return (n===24?'चतुर्विंशतिः':'चतुस्त्रिंशत्');
+  if (n === 26 || n === 36) return (n===26?'षड्विंशतिः':'षट्त्रिंशत्');
+  if (n === 82) return 'द्व्यशीतिः';
+  if (n === 83) return 'त्र्यशीतिः';
+  if (n === 84) return 'चतुरशीतिः';
+  if (n === 86) return 'षडशीतिः';
+  if (n === 88) return 'अष्टाशीतिः';
+  if (n === 96) return 'षण्णवतिः';
+  if (u === 6) return 'षट्' + tensNames[t];
+  if (u === 2 || u === 3 || u === 8) return onesCompound[u] + tensNames[t];
+  return onesBase[u] + tensNames[t];
+}
+
+function renderNumbers(q) {
+  const grid = document.getElementById('numbers-grid');
+  if (!grid) return;
+  const term = (q || '').trim().toLowerCase();
+  let html = '';
+  for (let i = 1; i <= 100; i++) {
+    const skt = getSanskritNumber(i);
+    if (term && !(String(i).includes(term) || skt.toLowerCase().includes(term))) continue;
+    const isTrap = (i % 10 === 9) || i === 16 || i === 96;
+    html += `<div class="num-cell ${isTrap ? 'trap' : ''}"><strong>${i}</strong> · <span class="skt">${skt}</span></div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// --- INIT ---
+async function initApp() {
+  populateVerbControls();
+  renderAjantaTable('g1');
+  renderVerticalChains('ek');
+  filterVibhaktiRules('');
+  renderPronounTable('asmad');
+  renderSandhiContent('all');
+  renderQuiz();
+  renderNumbers('');
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) {
+        if (saved.activeTab) appState.activeTab = saved.activeTab;
+        if (saved.sandhiFilter) appState.sandhiFilter = saved.sandhiFilter;
+        if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+        if (saved.fibInputs) appState.fibInputs = saved.fibInputs;
+        switchTab(appState.activeTab);
+        const sBtn = document.querySelector(`[data-sandhi="${appState.sandhiFilter}"]`);
+        filterSandhi(appState.sandhiFilter, sBtn);
+        renderQuiz();
+      }
+    } catch (e) {}
+  }
+  updateScoreUI();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

@@ -280,7 +280,7 @@ tbody tr:hover { background: var(--background); }
         <div class="field" style="flex:1 1 220px;">
           <label for="verb-search">Filter 40-Verb Master Table</label>
           <input type="text" id="verb-search" placeholder="Search root, meaning, or Sanskrit..." oninput="filterVerbTable(this.value)">
-        <span class="tag tag-gold" style="margin-top:var(--space-xs); font-size:0.8rem; display:inline-block;">✨ Gold rows = Viśeṣa-dhātus (root changes in Lakāras)</span>
+          <span class="tag tag-gold" style="font-size:0.75rem; margin-top:var(--space-2xs); display:inline-block;">✨ = Special Root Change</span>
         </div>
       </div>
       <div id="verb-detail-out" style="margin-top:var(--space-md);"></div>
@@ -578,14 +578,15 @@ tbody tr:hover { background: var(--background); }
       </ul>
     </div>
 
-    <div class="section-head">
+    <!-- EXHAUSTIVE 7-VIBHAKTI KTAVATU INSPECTOR -->
+    <div class="section-head" style="margin-top:var(--space-lg);">
       <h2>Exhaustive 7-Vibhakti -क्तवतु Declension Inspector (All 40 Dhātus)</h2>
-      <span class="section-tag">21 FORMS (7 VIBHAKTIS × 3 VACANAS + SAMBODHANA) ACROSS 3 GENDERS</span>
+      <span class="section-tag">सप्त-विभक्तिः • त्रि-लिङ्गम् • 40 धात्वन्तानि</span>
     </div>
 
     <div class="panel">
       <div class="controls-row">
-        <div class="field" style="flex:1 1 280px;">
+        <div class="field" style="flex:1 1 300px;">
           <label for="ktavatu-select">Select Dhātu for Full 7-Vibhakti Declension</label>
           <select id="ktavatu-select" onchange="renderKtavatuTable(this.value)"></select>
         </div>
@@ -593,12 +594,31 @@ tbody tr:hover { background: var(--background); }
       <div id="ktavatu-table-out" style="margin-top:var(--space-md);"></div>
     </div>
 
-    <div class="section-head">
-      <h2>Complete Kīdrś (कीदृश्) Declension &amp; Adjective-Agreement Matrix</h2>
-      <span class="section-tag">MASCULINE (रामवत्) • FEMININE (नदीवत्) • NEUTER (फलवत्)</span>
+    <!-- COMPLETE KĪDRŚ MATRIX -->
+    <div class="section-head" style="margin-top:var(--space-lg);">
+      <h2>Complete Kīdrś (कीदृश्) Declension &amp; Visheṣaṇa-Visheṣya Matrix</h2>
+      <span class="section-tag">कीदृशः (पुं) • कीदृशी (स्त्री) • कीदृशम् (नपुं)</span>
     </div>
 
-    <div class="two-col">
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom:var(--space-md);">
+      <div class="formula-box">
+        <strong>1. पुल्लिङ्गम् (Masc.): कीदृशः</strong><br>
+        <span class="skt" style="color:var(--primary);">राम-शब्दवत् अ-कारान्तः</span><br>
+        <em>कीदृशः बालकः आगच्छति? (What kind of boy is coming?)</em>
+      </div>
+      <div class="formula-box">
+        <strong>2. स्त्रीलिङ्गम् (Fem.): कीदृशी</strong><br>
+        <span class="skt" style="color:var(--secondary);">नदी-शब्दवत् ई-कारान्तः</span><br>
+        <em>कीदृशी बालिका पठति? (What kind of girl is reading?)</em>
+      </div>
+      <div class="formula-box">
+        <strong>3. नपुंसकलिङ्गम् (Neut.): कीदृशम्</strong><br>
+        <span class="skt" style="color:var(--tertiary);">फल-शब्दवत् अ-कारान्तः</span><br>
+        <em>कीदृशं भवनं वर्तते? (What kind of building is it?)</em>
+      </div>
+    </div>
+
+    <div class="panel">
       <div class="table-wrap">
         <table>
           <thead>
@@ -610,28 +630,120 @@ tbody tr:hover { background: var(--background); }
             </tr>
           </thead>
           <tbody class="skt">
-            <tr><td>1. प्रथमा</td><td class="col-masc">कीदृशः · कीदृशौ · कीदृशाः</td><td class="col-fem">कीदृशी · कीदृश्यौ · कीदृश्यः</td><td class="col-neut">कीदृशम् · कीदृशे · कीदृशानि</td></tr>
-            <tr><td>2. द्वितीया</td><td class="col-masc">कीदृशम् · कीदृशौ · कीदृशान्</td><td class="col-fem">कीदृशीम् · कीदृश्यौ · कीदृशीः</td><td class="col-neut">कीदृशम् · कीदृशे · कीदृशानि</td></tr>
-            <tr><td>3. तृतीया</td><td class="col-masc">कीदृशेन · कीदृशाभ्याम् · कीदृशैः</td><td class="col-fem">कीदृश्या · कीदृशीभ्याम् · कीदृशीभिः</td><td class="col-neut">कीदृशेन · कीदृशाभ्याम् · कीदृशैः</td></tr>
-            <tr><td>4. चतुर्थी</td><td class="col-masc">कीदृशाय · कीदृशाभ्याम् · कीदृशेभ्यः</td><td class="col-fem">कीदृश्यै · कीदृशीभ्याम् · कीदृशीभ्यः</td><td class="col-neut">कीदृशाय · कीदृशाभ्याम् · कीदृशेभ्यः</td></tr>
-            <tr><td>5. पञ्चमी</td><td class="col-masc">कीदृशात् · कीदृशाभ्याम् · कीदृशेभ्यः</td><td class="col-fem">कीदृश्याः · कीदृशीभ्याम् · कीदृशीभ्यः</td><td class="col-neut">कीदृशात् · कीदृशाभ्याम् · कीदृशेभ्यः</td></tr>
-            <tr><td>6. षष्ठी</td><td class="col-masc">कीदृशस्य · कीदृशयोः · कीदृशानाम्</td><td class="col-fem">कीदृश्याः · कीदृश्योः · कीदृशीनाम्</td><td class="col-neut">कीदृशस्य · कीदृशयोः · कीदृशानाम्</td></tr>
-            <tr><td>7. सप्तमी</td><td class="col-masc">कीदृशे · कीदृशयोः · कीदृशेषु</td><td class="col-fem">कीदृश्याम् · कीदृश्योः · कीदृशीषु</td><td class="col-neut">कीदृशे · कीदृशयोः · कीदृशेषु</td></tr>
+            <tr><td><strong>1. प्रथमा</strong></td><td class="col-masc">कीदृशः · कीदृशौ · कीदृशाः</td><td class="col-fem">कीदृशी · कीदृश्यौ · कीदृश्यः</td><td class="col-neut">कीदृशम् · कीदृशे · कीदृशानि</td></tr>
+            <tr><td><strong>2. द्वितीया</strong></td><td class="col-masc">कीदृशम् · कीदृशौ · कीदृशान्</td><td class="col-fem">कीदृशीम् · कीदृश्यौ · कीदृशीः</td><td class="col-neut">कीदृशम् · कीदृशे · कीदृशानि</td></tr>
+            <tr><td><strong>3. तृतीया</strong></td><td class="col-masc">कीदृशेन · कीदृशाभ्याम् · कीदृशैः</td><td class="col-fem">कीदृश्या · कीदृशीभ्याम् · कीदृशीभिः</td><td class="col-neut">कीदृशेन · कीदृशाभ्याम् · कीदृशैः</td></tr>
+            <tr><td><strong>4. चतुर्थी</strong></td><td class="col-masc">कीदृशाय · कीदृशाभ्याम् · कीदृशेभ्यः</td><td class="col-fem">कीदृश्यै · कीदृशीभ्याम् · कीदृशीभ्यः</td><td class="col-neut">कीदृशाय · कीदृशाभ्याम् · कीदृशेभ्यः</td></tr>
+            <tr><td><strong>5. पञ्चमी</strong></td><td class="col-masc">कीदृशात् · कीदृशाभ्याम् · कीदृशेभ्यः</td><td class="col-fem">कीदृश्याः · कीदृशीभ्याम् · कीदृशीभ्यः</td><td class="col-neut">कीदृशात् · कीदृशाभ्याम् · कीदृशेभ्यः</td></tr>
+            <tr><td><strong>6. षष्ठी</strong></td><td class="col-masc">कीदृशस्य · कीदृशयोः · कीदृशेशाम्</td><td class="col-fem">कीदृश्याः · कीदृश्योः · कीदृशीनाम्</td><td class="col-neut">कीदृशस्य · कीदृशयोः · कीदृशेशाम्</td></tr>
+            <tr><td><strong>7. सप्तमी</strong></td><td class="col-masc">कीदृशे · कीदृशयोः · कीदृशेषु</td><td class="col-fem">कीदृश्याम् · कीदृश्योः · कीदृशीषु</td><td class="col-neut">कीदृशे · कीदृशयोः · कीदृशेषु</td></tr>
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
 
-      <div class="panel">
-        <strong>Viśeṣaṇa-Viśeṣya Agreement with Kīdrś (कीदृश् - What kind of?):</strong>
-        <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem; font-size:0.9rem;">
-          <li><strong>Masculine:</strong> <span class="skt">कीदृशः बालकः? → शोभनः बालकः।</span> (Agrees in Gender 1.1)</li>
-          <li><strong>Feminine:</strong> <span class="skt">कीदृशी घटी? → सुन्दरी घटी।</span> (Agrees in Gender 1.1)</li>
-          <li><strong>Neuter:</strong> <span class="skt">कीदृशम् भवनम्? → विशालम् भवनम्।</span> (Agrees in Gender 1.1)</li>
-          <li><strong>2nd Case Agreement:</strong> <span class="skt">त्वं कीदृशं बालकम् पश्यसि? → अहं पठितवन्तं बालकम् पश्यामि।</span></li>
-          <li><strong>4th Case Agreement:</strong> <span class="skt">सः कीदृश्यै छात्रायै पुस्तकं यच्छति? → सः लिखितवत्यै छात्रायै पुस्तकं यच्छति।</span></li>
-        </ul>
+  <!-- TAB 7: SANSKRIT KINSHIP TERMS (ज्ञातिसम्बन्धाः) & GENERATIONAL HIERARCHY -->
+  <section id="tab-7" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-7">
+    <div class="section-head">
+      <h2>07. Sanskrit Kinship Terms (ज्ञातिसम्बन्धाः) &amp; Generational Hierarchy</h2>
+      <span class="section-tag">वंशवृक्षः • पूर्वजाः • सहोदराः • सम्बन्धिनः • सन्तानाः</span>
+    </div>
+
+    <!-- GENERATIONAL FAMILY TREE DIAGRAM -->
+    <div class="panel">
+      <div style="margin-bottom:var(--space-sm); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+        <div>
+          <strong style="font-size:1.05rem;">Generational Kinship Map (ज्ञातिसम्बन्ध-वंशवृक्षः)</strong>
+          <p style="margin:2px 0 0; font-size:0.85rem; color:var(--on-surface-variant);">Click any relation box to inspect lineage, Sanskrit terms, gender, and grammatical notes.</p>
+        </div>
+        <div class="controls-row" role="group" aria-label="Filter Family Tree Generations">
+          <button type="button" class="btn-pill active" data-kgen="all" onclick="filterKinshipTree('all', this)">समग्र-वंशक्रमः (All)</button>
+          <button type="button" class="btn-pill" data-kgen="ancestors" onclick="filterKinshipTree('ancestors', this)">पूर्वजाः (Gen +1..+3)</button>
+          <button type="button" class="btn-pill" data-kgen="siblings" onclick="filterKinshipTree('siblings', this)">सहोदराः (Gen 0)</button>
+          <button type="button" class="btn-pill" data-kgen="inlaws" onclick="filterKinshipTree('inlaws', this)">सम्बन्धिनः (In-Laws)</button>
+          <button type="button" class="btn-pill" data-kgen="children" onclick="filterKinshipTree('children', this)">सन्तानाः (Gen -1..-3)</button>
+        </div>
+      </div>
+
+      <div id="kinship-tree-container" class="chain-grid" style="grid-template-columns: 1fr;"></div>
+
+      <div id="kinship-inspector-out" class="formula-box" style="margin-top:var(--space-md); border-left:4px solid var(--primary);">
+        <span style="color:var(--on-surface-variant);">Select any relative above to inspect Sanskrit terminology and lineage derivation.</span>
       </div>
     </div>
+
+    <!-- MASTER DIRECTORY TABLE -->
+    <div class="section-head" style="margin-top:var(--space-lg);">
+      <h2>Exhaustive Kinship Directory (सर्व-ज्ञातिसम्बन्ध-सूची)</h2>
+      <span class="section-tag">54 RELATIONS • SEARCH &amp; CATEGORY FILTER</span>
+    </div>
+
+    <div class="panel">
+      <div class="controls-row">
+        <div class="field" style="flex:1 1 240px;">
+          <label for="kin-cat-select">Filter Family Branch</label>
+          <select id="kin-cat-select" onchange="renderKinshipDirectory()">
+            <option value="all">All Branches (54 Terms)</option>
+            <option value="core">Core Base Terms (Parents &amp; Self)</option>
+            <option value="ancestors">Ancestors &amp; Grandparents</option>
+            <option value="uncles">Uncles, Aunts &amp; Cousins</option>
+            <option value="siblings">Siblings &amp; Step-Siblings</option>
+            <option value="inlaws">In-Laws &amp; Spousal Relations</option>
+            <option value="children">Children, Grandchildren &amp; Nieces/Nephews</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1 1 240px;">
+          <label for="kin-search">Search Kinship Terms</label>
+          <input type="text" id="kin-search" placeholder="Search Sanskrit, IAST, or English..." oninput="renderKinshipDirectory()">
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:var(--space-md);">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Sanskrit (देवनागरी)</th>
+              <th>IAST Transliteration</th>
+              <th>Gender / Grammar</th>
+              <th>English Relation</th>
+              <th>Lineage Note / Derivation</th>
+            </tr>
+          </thead>
+          <tbody id="kinship-dir-tbody" class="skt"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div class="section-head" style="margin-top:var(--space-lg);">
+      <h2>Kinship Flashcard Deck (ज्ञातिसम्बन्ध-स्मरण-पत्राणि)</h2>
+      <span class="section-tag">SELF-PACED MEMORIZATION • FLIP &amp; SHUFFLE</span>
+    </div>
+
+    <div class="panel" style="text-align:center;">
+      <div class="controls-row" style="justify-content:center; margin-bottom:var(--space-md);">
+        <button type="button" class="btn-pill" onclick="navFlashcard(-1)">◄ Previous</button>
+        <button type="button" class="btn-pill active" onclick="flipFlashcard()">Flip Card ↺</button>
+        <button type="button" class="btn-pill" onclick="navFlashcard(1)">Next ►</button>
+        <button type="button" class="btn-pill" onclick="shuffleFlashcards()">🔀 Shuffle</button>
+        <span id="flashcard-counter" class="tag tag-gold" style="align-self:center;">Card 1 / 54</span>
+      </div>
+
+      <div id="flashcard-card" class="formula-box" onclick="flipFlashcard()" style="min-height:180px; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; background:var(--surface-container-high); border:2px solid var(--primary); transition:transform 0.2s ease;">
+        <div id="flashcard-front"></div>
+        <div id="flashcard-back" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- PRACTICE QUIZ -->
+    <div class="section-head" style="margin-top:var(--space-lg);">
+      <h2>Kinship Challenge Quiz (ज्ञातिसम्बन्ध-प्रश्नोत्तरी)</h2>
+      <span class="section-tag">EXAM PREP DRILLS • IMMEDIATE FEEDBACK</span>
+    </div>
+
+    <div id="kinship-quiz-container" class="card-grid"></div>
   </section>
 
   <!-- TAB 4: SVARA SANDHI EQUATIONS & FILTERS -->
@@ -756,123 +868,6 @@ tbody tr:hover { background: var(--background); }
     </div>
   </section>
 
-  <!-- TAB 7: SANSKRIT KINSHIP TERMS (ज्ञातिसम्बन्धाः) & GENERATIONAL HIERARCHY MAP -->
-  <section id="tab-7" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-7">
-    <div class="section-head">
-      <h2>07. Sanskrit Kinship Terms &amp; Generational Family Hierarchy Tree</h2>
-      <span class="section-tag">ज्ञातिसम्बन्धाः • 7 GENERATIONAL TIERS • FLASHCARDS &amp; QUIZ</span>
-    </div>
-
-    <!-- 1. HIERARCHY TREE MAP SECTION -->
-    <div class="panel">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
-        <strong style="font-size:1.05rem;">🌳 Generational Family Hierarchy Map (ज्ञातिसम्बन्ध-वंशवृक्षः)</strong>
-        <span style="font-size:0.85rem; color:var(--on-surface-variant);">Click any relation node to inspect detailed lineage &amp; grammatical gender</span>
-      </div>
-
-      <!-- Tier Filters -->
-      <div class="controls-row" role="group" aria-label="Filter Family Tree Tiers" style="margin-bottom:var(--space-md);">
-        <button type="button" class="btn-pill active" data-tier="all" onclick="filterKinshipTier('all', this)">समग्र-वंशक्रमः (All 7 Tiers)</button>
-        <button type="button" class="btn-pill" data-tier="anc" onclick="filterKinshipTier('anc', this)">पूर्वजाः (Ancestors: +1 to +3)</button>
-        <button type="button" class="btn-pill" data-tier="self" onclick="filterKinshipTier('self', this)">सहोदराः (Self &amp; Siblings: Gen 0)</button>
-        <button type="button" class="btn-pill" data-tier="inlaw" onclick="filterKinshipTier('inlaw', this)">सम्बन्धिनः (In-Laws: Gen 0)</button>
-        <button type="button" class="btn-pill" data-tier="desc" onclick="filterKinshipTier('desc', this)">सन्तानाः (Descendants: -1 to -3)</button>
-      </div>
-
-      <!-- Hierarchy Diagram Container -->
-      <div id="kinship-tree-container" style="display:flex; flex-direction:column; gap:var(--space-md);"></div>
-
-      <!-- Selected Node Inspector Box -->
-      <div id="kinship-node-out" class="aside-box" style="margin-top:var(--space-md); border-left:4px solid var(--primary);">
-        <span style="color:var(--on-surface-variant);">Click any card in the hierarchy map above to inspect relationship details, IAST transliteration, and derivation line.</span>
-      </div>
-    </div>
-
-    <!-- 2. DIRECTORY TABLE SECTION -->
-    <div class="section-head">
-      <h2>Complete Kinship Vocabulary Directory (सर्व-ज्ञातिसम्बन्ध-सूची)</h2>
-      <span class="section-tag">FILTERABLE BY FAMILY BRANCH &amp; SEARCH</span>
-    </div>
-
-    <div class="panel">
-      <div class="controls-row">
-        <div class="field" style="flex:1 1 240px;">
-          <label for="kinship-cat-select">Filter Family Branch</label>
-          <select id="kinship-cat-select" onchange="renderKinshipDirectory()">
-            <option value="all">All Kinship Terms (54 Terms)</option>
-            <option value="core">Core Base Terms (Parents &amp; Children)</option>
-            <option value="ancestors">Ancestors &amp; Grandparents (+1 to +3)</option>
-            <option value="uncles">Uncles &amp; Aunts (Paternal &amp; Maternal)</option>
-            <option value="siblings">Siblings &amp; Cousins</option>
-            <option value="inlaws">In-Laws &amp; Affinal Relatives</option>
-            <option value="children">Offspring &amp; Grandchildren (-1 to -3)</option>
-          </select>
-        </div>
-        <div class="field" style="flex:1 1 240px;">
-          <label for="kinship-search">Search Relationship</label>
-          <input type="text" id="kinship-search" placeholder="Search Sanskrit, IAST, or English..." oninput="renderKinshipDirectory()">
-        </div>
-      </div>
-
-      <div class="table-wrap" style="margin-top:var(--space-md);">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Sanskrit Term (देवनागरी)</th>
-              <th>IAST Transliteration</th>
-              <th>Gender &amp; Stem</th>
-              <th>English Meaning</th>
-              <th>Lineage Path / Notes</th>
-            </tr>
-          </thead>
-          <tbody id="kinship-dir-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 3. FLASHCARDS SECTION -->
-    <div class="section-head">
-      <h2>Interactive Kinship Study Flashcards (ज्ञातिसम्बन्ध-स्मरण-पत्राणि)</h2>
-      <span class="section-tag">SELF-PACED MEMORIZATION &amp; RECALL</span>
-    </div>
-
-    <div class="panel">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
-        <div id="flashcard-counter" style="font-weight:600; color:var(--primary);">Card 1 of 54</div>
-        <div class="controls-row" style="margin:0;">
-          <button type="button" class="btn-pill active" data-fc-branch="all" onclick="filterFlashcardBranch('all', this)">All</button>
-          <button type="button" class="btn-pill" data-fc-branch="ancestors" onclick="filterFlashcardBranch('ancestors', this)">Ancestors</button>
-          <button type="button" class="btn-pill" data-fc-branch="uncles" onclick="filterFlashcardBranch('uncles', this)">Uncles/Aunts</button>
-          <button type="button" class="btn-pill" data-fc-branch="inlaws" onclick="filterFlashcardBranch('inlaws', this)">In-Laws</button>
-          <button type="button" class="btn-pill" data-fc-branch="children" onclick="filterFlashcardBranch('children', this)">Descendants</button>
-        </div>
-      </div>
-
-      <!-- Flashcard Interactive Box -->
-      <div id="kinship-card-container" onclick="flipKinshipCard()" style="cursor:pointer; background:var(--surface-container); border:var(--card-border); border-radius:var(--rounded); padding:var(--space-lg); text-align:center; min-height:180px; display:flex; flex-direction:column; justify-content:center; align-items:center; transition:transform var(--dur-micro) var(--ease-out);">
-        <!-- Inner Card Content rendered via JS -->
-      </div>
-
-      <div class="controls-row" style="justify-content:center; margin-top:var(--space-md);">
-        <button type="button" class="btn btn-pill" onclick="prevKinshipCard()">◄ Previous</button>
-        <button type="button" class="btn btn-primary" onclick="flipKinshipCard()">Flip Card ↺</button>
-        <button type="button" class="btn btn-pill" onclick="nextKinshipCard()">Next ►</button>
-        <button type="button" class="btn btn-reset" onclick="shuffleKinshipCards()">🔀 Shuffle</button>
-      </div>
-    </div>
-
-    <!-- 4. PRACTICE QUIZ SECTION -->
-    <div class="section-head">
-      <h2>Kinship Mastery Quiz (ज्ञातिसम्बन्ध-अभ्यास-प्रश्नोत्तरी)</h2>
-      <span class="section-tag">TEST YOUR RECALL OF EXAM RELATIONS</span>
-    </div>
-
-    <div class="panel">
-      <div id="kinship-quiz-container" class="card-grid"></div>
-    </div>
-  </section>
-
   <!-- TAB 6: PRACTICE & HOMEWORK HUB -->
   <section id="tab-6" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-6">
     <div class="section-head">
@@ -943,8 +938,6 @@ function switchTab(num) {
   saveState();
 }
 
-// --- TAB 1 DATA: 40 PARASMAIPADA VERBS ---
-// [root, meaning, lat1, lat3, lrt1, lrt3, lot1, lot3, lan1, lan3, vid1, vid3, ktva, tumun, ktavatu1, ktavatu3]
 const verbs40 = [
   ['पठ्', 'read', 'पठति', 'पठन्ति', 'पठिष्यति', 'पठिष्यन्ति', 'पठतु', 'पठन्तु', 'अपठत्', 'अपठन्', 'पठेत्', 'पठेयुः', 'पठित्वा', 'पठितुम्', 'पठितवान्', 'पठितवन्तः'],
   ['लिख्', 'write', 'लिखति', 'लिखन्ति', 'लेखिष्यति', 'लेखिष्यन्ति', 'लिखतु', 'लिखन्तु', 'अलिखत्', 'अलिखन्', 'लिखेत्', 'लिखेयुः', 'लिखित्वा', 'लेखितुम्', 'लिखितवान्', 'लिखितवन्तः'],
@@ -988,8 +981,6 @@ const verbs40 = [
   ['प्रच्छ्', 'ask', 'पृच्छति', 'पृच्छन्ति', 'प्रक्ष्यति', 'प्रक्ष्यन्ति', 'पृच्छतु', 'पृच्छन्तु', 'अपृच्छत्', 'अपृच्छन्', 'पृच्छेत्', 'पृच्छेयुः', 'पृष्ट्वा', 'प्रष्टुम्', 'पृष्टवान्', 'पृष्टवन्तः']
 ];
 
-
-// Special Dhatu Map (Excluding pat which is a regular verb)
 const specialDhatuMap = {
   'गम्': 'Laṭ stem: गच्छति · Lṛṭ stem: गमिष्यति',
   'आ+गम्': 'Laṭ stem: आगच्छति · Lṛṭ stem: आगमिष्यति',
@@ -1000,9 +991,9 @@ const specialDhatuMap = {
   'उत्+स्था': 'Laṭ stem: उत्तिष्ठति · Lṛṭ stem: उत्थास्यति',
   'उप+विश्': 'Laṭ stem: उपविशति · Lṛṭ stem: उपवेक्ष्यति',
   'भू': 'Laṭ stem: भवति · Lṛṭ stem: भविष्यति',
-  'अस्': 'Laṭ: अस्ति · Vidhilin̄: स्यात् · Lङ्: आसीत्',
+  'अस्': 'Laṭ: अस्ति · Vidhilin̄: स्यात् · Lṛṭ: भविष्यति',
   'कृ': 'Laṭ: करोति · Vidhilin̄: कुर्यात् · Lङ्: अकरोत्',
-  'स्वी+कृ': 'Laṭ: स्वीकरोति · Vidhilin̄: स्वीकुर्यात्',
+  'स्वी+कृ': 'Laṭ: स्वीकृतवान् / स्वीकरोति · Vidhilin̄: स्वीकुर्यात्',
   'दा': 'Laṭ: ददाति · Lṛṭ: दास्यति · Vidhilin̄: दद्यात्',
   'प्र+दा': 'Laṭ: प्रददाति · Lṛṭ: प्रदास्यति · Vidhilin̄: प्रदद्यात्',
   'नी': 'Lṛṭ stem: नेष्यति · Ktvā: नीत्वा',
@@ -1019,7 +1010,7 @@ const specialDhatuMap = {
   'नृत्': 'Laṭ: नृत्यति · Lṛṭ: नर्तिष्यति',
   'गा (गै)': 'Laṭ: गायति · Lṛṭ: गास्यति · Ktvā: गीत्वा',
   'हृ': 'Lṛṭ stem: हरिष्यति · Ktvā: हृत्वा',
-  'चोर् (चुर्)': 'Laṭ: चोरयति · Lṛṭ: चोरयिष्यति',
+  'चोर् (चुर्)': 'Class 10 Laṭ: चोरयति · Lṛṭ: चोरयिष्यति',
   'प्रच्छ्': 'Laṭ: पृच्छति · Lṛṭ: प्रक्ष्यति · Ktvā: पृष्ट्वा'
 };
 
@@ -1027,82 +1018,15 @@ function populateVerbControls() {
   const sel = document.getElementById('verb-select');
   if (!sel) return;
   sel.innerHTML = verbs40.map(function(v, idx) {
-    const isSpecial = specialDhatuMap[v[0]] ? ' ★ [विशेष-धातुः]' : '';
-    return `<option value="${idx}">${idx+1}. ${v[0]} (${v[1]})${isSpecial} — ${v[2]}</option>`;
+    const isSpecial = Boolean(specialDhatuMap[v[0]]);
+    return `<option value="${idx}">${idx+1}. ${v[0]} (${v[1]}) — ${v[2]} ${isSpecial ? '★ [विशेष-धातुः]' : ''}</option>`;
   }).join('');
   renderVerbDetail(0);
   filterVerbTable('');
 }
 
-function getDualForm(v, lakaar) {
-  // Returns precise 3rd person dual form for any of the 40 verbs
-  const r = v[0];
-  if (r === 'अस्') {
-    if (lakaar === 'लट्') return 'स्तः';
-    if (lakaar === 'लृट्') return 'भविष्यतः';
-    if (lakaar === 'लोट्') return 'स्ताम्';
-    if (lakaar === 'लङ्') return 'आस्ताम्';
-    if (lakaar === 'विधिलिङ्') return 'स्याताम्';
-  }
-  if (r === 'कृ' || r === 'स्वी+कृ') {
-    const prefix = (r === 'स्वी+कृ') ? 'स्वी' : '';
-    if (lakaar === 'लट्') return prefix + 'कुरुतः';
-    if (lakaar === 'लृट्') return prefix + 'करिष्यतः';
-    if (lakaar === 'लोट्') return prefix + 'कुरुताम्';
-    if (lakaar === 'लङ्') return (r === 'स्वी+कृ') ? 'स्व्यकुर्वताम्' : 'अकुरुताम्';
-    if (lakaar === 'विधिलिङ्') return prefix + 'कुर्याताम्';
-  }
-  if (r === 'दा' || r === 'प्र+दा') {
-    const prefix = (r === 'प्र+दा') ? 'प्र' : '';
-    const lanPre = (r === 'प्र+दा') ? 'प्रा' : 'अ';
-    if (lakaar === 'लट्') return prefix + 'दत्तः';
-    if (lakaar === 'लृट्') return prefix + 'दास्यतः';
-    if (lakaar === 'लोट्') return prefix + 'दत्ताम्';
-    if (lakaar === 'लङ्') return lanPre + 'दत्ताम्';
-    if (lakaar === 'विधिलिङ्') return prefix + 'दद्याताम्';
-  }
-  if (r === 'ज्ञा') {
-    if (lakaar === 'लट्') return 'जानीतः';
-    if (lakaar === 'लृट्') return 'ज्ञास्यतः';
-    if (lakaar === 'लोट्') return 'जानीताम्';
-    if (lakaar === 'लङ्') return 'अजानीताम्';
-    if (lakaar === 'विधिलिङ्') return 'जानीयाताम्';
-  }
-  if (r === 'श्रु') {
-    if (lakaar === 'लट्') return 'शृणुतः';
-    if (lakaar === 'लृट्') return 'श्रोष्यतः';
-    if (lakaar === 'लोट्') return 'शृणुताम्';
-    if (lakaar === 'लङ्') return 'अशृणुताम्';
-    if (lakaar === 'विधिलिङ्') return 'शृणुयाताम्';
-  }
-  if (r === 'ग्रह्') {
-    if (lakaar === 'लट्') return 'गृह्णीतः';
-    if (lakaar === 'लृट्') return 'ग्रहीष्यतः';
-    if (lakaar === 'लोट्') return 'गृह्णीताम्';
-    if (lakaar === 'लङ्') return 'अगृह्णीताम्';
-    if (lakaar === 'विधिलिङ्') return 'गृह्णीयाताम्';
-  }
-  if (r === 'क्री') {
-    if (lakaar === 'लट्') return 'क्रीणीतः';
-    if (lakaar === 'लृट्') return 'क्रेष्यतः';
-    if (lakaar === 'लोट्') return 'क्रीणीताम्';
-    if (lakaar === 'लङ्') return 'अक्रीणीताम्';
-    if (lakaar === 'विधिलिङ्') return 'क्रीणीयाताम्';
-  }
-  if (r === 'रुद्') {
-    if (lakaar === 'लट्') return 'रुदितः';
-    if (lakaar === 'लृट्') return 'रोदिष्यतः';
-    if (lakaar === 'लोट्') return 'रुदिताम्';
-    if (lakaar === 'लङ्') return 'अरुदिताम्';
-    if (lakaar === 'विधिलिङ्') return 'रुद्याताम्';
-  }
-  // Standard thematic rule
-  if (lakaar === 'लट्') return v[2].replace(/ति$/, 'तः');
-  if (lakaar === 'लृट्') return v[4].replace(/ति$/, 'तः');
-  if (lakaar === 'लोट्') return v[6].replace(/तु$/, 'ताम्');
-  if (lakaar === 'लङ्') return v[8].replace(/त्$/, 'ताम्');
-  if (lakaar === 'विधिलिङ्') return v[10].replace(/त्$/, 'ताम्');
-  return '—';
+function buildStemForms(stemSg, stemPl, lakaar) {
+  return null;
 }
 
 function getFull9(v, idx) {
@@ -1121,7 +1045,7 @@ function getFull9(v, idx) {
       'लट्': [['करोति','कुरुतः','कुर्वन्ति'],['करोषि','कुरुथः','कुरुथ'],['करोमि','कुर्वः','कुर्मः']],
       'लृट्': [['करिष्यति','करिष्यतः','करिष्यन्ति'],['करिष्यसि','करिष्यथः','करिष्यथ'],['करिष्यामि','करिष्यावः','करिष्यामः']],
       'लोट्': [['करोतु','कुरुताम्','कुर्वन्तु'],['कुरु','कुरुतम्','कुरुत'],['करवाणि','करवाव','करवाम']],
-      'लङ्': [['अकरोत्','अकुरुताम्','अकुर्वन्'],['अकरोः','अकुरुतम्','अकुरुत'],['अकरवम्','अकुर्व','अकुर्म']],
+      'लङ्': [['अकरोत्','अकुरुताम्','अकुर्वन्'],['अकरोः','अकुरुतम्','अकुर्वत'],['अकरवम्','अकुर्व','अकुर्म']],
       'विधिलिङ्': [['कुर्यात्','कुर्याताम्','कुर्युः'],['कुर्याः','कुर्यातम्','कुर्यात'],['कुर्याम्','कुर्याव','कुर्याम']]
     };
   }
@@ -1181,14 +1105,14 @@ function renderVerbDetail(idxStr) {
     const m = forms[lk];
     rows += `<tr><td><strong>${lk}</strong></td><td class="skt">${m[0].join(' · ')}</td><td class="skt">${m[1].join(' · ')}</td><td class="skt">${m[2].join(' · ')}</td></tr>`;
   });
-  const specNote = specialDhatuMap[v[0]] ? `<span class="tag tag-gold skt">✨ ${specialDhatuMap[v[0]]}</span>` : '';
+  const note = specialDhatuMap[v[0]];
   out.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center; margin-bottom:var(--space-sm);">
       <span class="tag tag-gold skt">धातुः: ${v[0]} (${v[1]})</span>
-      ${specNote}
       <span class="tag tag-pos skt">क्त्वा/ल्यप्: ${v[12]}</span>
       <span class="tag tag-amber skt">तुमुन्: ${v[13]}</span>
       <span class="tag tag-masc skt">क्तवतु: ${v[14]} / ${v[15]}</span>
+      ${note ? `<span class="tag tag-err skt">✨ ${note}</span>` : ''}
     </div>
     <div class="table-wrap"><table><thead><tr><th>लकारः</th><th>प्रथमपुरुषः (एक / द्वि / बहु)</th><th>मध्यमपुरुषः (एक / द्वि / बहु)</th><th>उत्तमपुरुषः (एक / द्वि / बहु)</th></tr></thead><tbody>${rows}</tbody></table></div>
   `;
@@ -1204,30 +1128,27 @@ function filterVerbTable(q) {
   });
   tbody.innerHTML = filtered.map(function(item){
     const v = item.v;
-    const isSpecial = !!specialDhatuMap[v[0]];
-    const rowCls = isSpecial ? 'class="trap"' : '';
-    const badge = isSpecial ? ' <span class="tag tag-gold" style="font-size:0.75rem;">✨ विशेष-धातुः</span>' : '';
-    const ktvDual = v[14].endsWith('वान्') ? v[14].slice(0, -3) + 'वन्तौ' : v[14];
-    return `<tr ${rowCls}>
+    const isSpecial = Boolean(specialDhatuMap[v[0]]);
+    return `<tr class="${isSpecial ? 'same-form' : ''}">
       <td>${item.i+1}</td>
-      <td><strong class="skt">${v[0]}</strong>${badge}<br><span style="font-size:0.8rem;color:var(--on-surface-variant)">${v[1]}</span></td>
-      <td class="skt">${v[2]}<br>${getDualForm(v, 'लट्')}<br>${v[3]}</td>
-      <td class="skt">${v[4]}<br>${getDualForm(v, 'लृट्')}<br>${v[5]}</td>
-      <td class="skt">${v[6]}<br>${getDualForm(v, 'लोट्')}<br>${v[7]}</td>
-      <td class="skt">${v[8]}<br>${getDualForm(v, 'लङ्')}<br>${v[9]}</td>
-      <td class="skt">${v[10]}<br>${getDualForm(v, 'विधिलिङ्')}<br>${v[11]}</td>
-      <td class="skt">${v[14]}<br>${ktvDual}<br>${v[15]}</td>
+      <td><strong class="skt">${v[0]}</strong> ${isSpecial ? '<span class="tag tag-gold" style="font-size:0.68rem; padding:1px 4px;">✨ विशेष-धातुः</span>' : ''}<br><span style="font-size:0.8rem;color:var(--on-surface-variant)">${v[1]}</span></td>
+      <td class="skt">${v[2]}<br>${v[2].endsWith('ति') ? v[2].slice(0,-2)+'तः' : '—'}<br>${v[3]}</td>
+      <td class="skt">${v[4]}<br>${v[4].endsWith('ति') ? v[4].slice(0,-2)+'तः' : '—'}<br>${v[5]}</td>
+      <td class="skt">${v[6]}<br>${v[6].endsWith('तु') ? v[6].slice(0,-2)+'ताम्' : '—'}<br>${v[7]}</td>
+      <td class="skt">${v[8]}<br>${v[8].endsWith('त्') ? v[8].slice(0,-1)+'ताम्' : '—'}<br>${v[9]}</td>
+      <td class="skt">${v[10]}<br>${v[10].endsWith('त्') ? v[10].slice(0,-1)+'ताम्' : '—'}<br>${v[11]}</td>
+      <td class="skt">${v[14]}<br>${v[14].endsWith('वान्') ? v[14].slice(0,-3)+'वन्तौ' : '—'}<br>${v[15]}</td>
       <td class="skt">${v[12]}<br>${v[13]}</td>
     </tr>`;
   }).join('');
 }
 
-// --- TAB 3 DATA & FUNCTIONS: KTAVATU INSPECTOR ---
 function populateKtavatuControls() {
   const sel = document.getElementById('ktavatu-select');
   if (!sel) return;
   sel.innerHTML = verbs40.map(function(v, idx) {
-    return `<option value="${idx}">${idx+1}. ${v[0]} (${v[1]}) — ${v[14]}</option>`;
+    const raw = v[14].split('/')[0].trim();
+    return `<option value="${idx}">${idx+1}. ${v[0]} (${v[1]}) — ${raw}</option>`;
   }).join('');
   renderKtavatuTable(0);
 }
@@ -1237,68 +1158,61 @@ function renderKtavatuTable(idxStr) {
   const out = document.getElementById('ktavatu-table-out');
   if (!v || !out) return;
 
-  const rawKt = v[14];
-  let baseStem = '';
+  const raw1 = v[14].split('/')[0].trim();
+  // Strip 'वान्' completely from raw1 to get true stem (e.g. 'पठितवान्' -> 'पठित', 'गतवान्' -> 'गत')
+  const stem = raw1.replace(/वान्$/, '');
+  const pratipadikam = stem + 'वत्';
 
-  if (rawKt.includes('/')) {
-    baseStem = rawKt.split('/')[0].replace(/वान्$/, '');
-  } else if (rawKt.endsWith('वान्')) {
-    baseStem = rawKt.slice(0, -3);
-  } else {
-    baseStem = rawKt;
-  }
+  const m1 = stem + 'वान् · ' + stem + 'वन्तौ · ' + stem + 'वन्तः';
+  const m2 = stem + 'वन्तम् · ' + stem + 'वन्तौ · ' + stem + 'वतः';
+  const m3 = stem + 'वता · ' + stem + 'वद्भ्याम् · ' + stem + 'वद्भिः';
+  const m4 = stem + 'वते · ' + stem + 'वद्भ्याम् · ' + stem + 'वद्भ्यः';
+  const m5 = stem + 'वतः · ' + stem + 'वद्भ्याम् · ' + stem + 'वद्भ्यः';
+  const m6 = stem + 'वतः · ' + stem + 'वतोः · ' + stem + 'वताम्';
+  const m7 = stem + 'वति · ' + stem + 'वतोः · ' + stem + 'वत्सु';
+  const mS = 'हे ' + stem + 'वन् · हे ' + stem + 'वन्तौ · हे ' + stem + 'वन्तः';
 
-  const m1 = `${baseStem}वान् · ${baseStem}वन्तौ · ${baseStem}वन्तः`;
-  const m2 = `${baseStem}वन्तम् · ${baseStem}वन्तौ · ${baseStem}वतः`;
-  const m3 = `${baseStem}वता · ${baseStem}वद्भ्याम् · ${baseStem}वद्भिः`;
-  const m4 = `${baseStem}वते · ${baseStem}वद्भ्याम् · ${baseStem}वद्भ्यः`;
-  const m5 = `${baseStem}वतः · ${baseStem}वद्भ्याम् · ${baseStem}वद्भ्यः`;
-  const m6 = `${baseStem}वतः · ${baseStem}वतोः · ${baseStem}वताम्`;
-  const m7 = `${baseStem}वति · ${baseStem}वतोः · ${baseStem}वत्सु`;
-  const ms = `हे ${baseStem}वन् · हे ${baseStem}वन्तौ · हे ${baseStem}वन्तः`;
+  const f1 = stem + 'वती · ' + stem + 'वत्यौ · ' + stem + 'वत्यः';
+  const f2 = stem + 'वतीम् · ' + stem + 'वत्यौ · ' + stem + 'वतीः';
+  const f3 = stem + 'वत्या · ' + stem + 'वतीभ्याम् · ' + stem + 'वतीभिः';
+  const f4 = stem + 'वत्यै · ' + stem + 'वतीभ्याम् · ' + stem + 'वतीभ्यः';
+  const f5 = stem + 'वत्याः · ' + stem + 'वतीभ्याम् · ' + stem + 'वतीभ्यः';
+  const f6 = stem + 'वत्याः · ' + stem + 'वत्योः · ' + stem + 'वतीनाम्';
+  const f7 = stem + 'वत्याम् · ' + stem + 'वत्योः · ' + stem + 'वतीषु';
+  const fS = 'हे ' + stem + 'वति · हे ' + stem + 'वत्यौ · हे ' + stem + 'वत्यः';
 
-  const f1 = `${baseStem}वती · ${baseStem}वत्यौ · ${baseStem}वत्यः`;
-  const f2 = `${baseStem}वतीम् · ${baseStem}वत्यौ · ${baseStem}वतीः`;
-  const f3 = `${baseStem}वत्या · ${baseStem}वतीभ्याम् · ${baseStem}वतीभिः`;
-  const f4 = `${baseStem}वत्यै · ${baseStem}वतीभ्याम् · ${baseStem}वतीभ्यः`;
-  const f5 = `${baseStem}वत्याः · ${baseStem}वतीभ्याम् · ${baseStem}वतीभ्यः`;
-  const f6 = `${baseStem}वत्याः · ${baseStem}वत्योः · ${baseStem}वतीनाम्`;
-  const f7 = `${baseStem}वत्याम् · ${baseStem}वत्योः · ${baseStem}वतीषु`;
-  const fs = `हे ${baseStem}वति · हे ${baseStem}वत्यौ · हे ${baseStem}वत्यः`;
-
-  const n1 = `${baseStem}वत् · ${baseStem}वती · ${baseStem}वन्ति`;
-  const n2 = `${baseStem}वत् · ${baseStem}वती · ${baseStem}वन्ति`;
-  const n3 = `${baseStem}वता · ${baseStem}वद्भ्याम् · ${baseStem}वद्भिः`;
-  const n4 = `${baseStem}वते · ${baseStem}वद्भ्याम् · ${baseStem}वद्भ्यः`;
-  const n5 = `${baseStem}वतः · ${baseStem}वद्भ्याम् · ${baseStem}वद्भ्यः`;
-  const n6 = `${baseStem}वतः · ${baseStem}वतोः · ${baseStem}वताम्`;
-  const n7 = `${baseStem}वति · ${baseStem}वतोः · ${baseStem}वत्सु`;
-  const ns = `हे ${baseStem}वत् · हे ${baseStem}वती · हे ${baseStem}वन्ति`;
+  const n1 = stem + 'वत् · ' + stem + 'वती · ' + stem + 'वन्ति';
+  const n2 = stem + 'वत् · ' + stem + 'वती · ' + stem + 'वन्ति';
+  const n3 = m3;
+  const n4 = m4;
+  const n5 = m5;
+  const n6 = m6;
+  const n7 = m7;
+  const nS = 'हे ' + stem + 'वत् · हे ' + stem + 'वती · हे ' + stem + 'वन्ति';
 
   const rows = [
-    ['1. प्रथमा (Subject)', m1, f1, n1],
-    ['2. द्वितीया (Object)', m2, f2, n2],
-    ['3. तृतीया (By/With)', m3, f3, n3],
-    ['4. चतुर्थी (For/To)', m4, f4, n4],
-    ['5. पञ्चमी (From)', m5, f5, n5],
+    ["1. प्रथमा (Subject)", m1, f1, n1],
+    ["2. द्वितीया (Object)", m2, f2, n2],
+    ["3. तृतीया (By/With)", m3, f3, n3],
+    ["4. चतुर्थी (For/To)", m4, f4, n4],
+    ["5. पञ्चमी (From)", m5, f5, n5],
     ["6. षष्ठी (Of/'s)", m6, f6, n6],
-    ['7. सप्तमी (In/On)', m7, f7, n7],
-    ['सम्बोधनम् (Voc.)', ms, fs, ns]
+    ["7. सप्तमी (In/On)", m7, f7, n7],
+    ["सम्बोधनम् (Voc.)", mS, fS, nS]
   ];
 
-  let tbody = '';
-  rows.forEach(function(r) {
-    tbody += `<tr>
+  const tbodyHtml = rows.map(function(r) {
+    return `<tr>
       <td><strong>${r[0]}</strong></td>
       <td class="skt col-masc">${r[1]}</td>
       <td class="skt col-fem">${r[2]}</td>
       <td class="skt col-neut">${r[3]}</td>
     </tr>`;
-  });
+  }).join('');
 
   out.innerHTML = `
     <div style="margin-bottom:var(--space-xs); font-weight:700;">
-      <span class="skt" style="color:var(--primary); font-size:1.1rem;">धातुः: ${v[0]} (${v[1]})</span> — क्तवतु प्रातिपदिकम्: <span class="skt" style="color:var(--secondary);">${baseStem}वत्</span>
+      <span class="skt" style="color:var(--primary); font-size:1.1rem;">धातुः: ${v[0]} (${v[1]})</span> — क्तवतु प्रातिपदिकम्: <span class="skt" style="color:var(--secondary);">${pratipadikam}</span>
     </div>
     <div class="table-wrap">
       <table>
@@ -1310,7 +1224,7 @@ function renderKtavatuTable(idxStr) {
             <th class="col-neut">नपुंसकलिङ्गम् (एक/द्वि/बहु)</th>
           </tr>
         </thead>
-        <tbody>${tbody}</tbody>
+        <tbody>${tbodyHtml}</tbody>
       </table>
     </div>
   `;
@@ -1785,217 +1699,185 @@ function renderNumbers(q) {
 
 // --- INIT ---
 
+
 // --- TAB 7 DATA: SANSKRIT KINSHIP TERMS (ज्ञातिसम्बन्धाः) & GENERATIONAL HIERARCHY ---
 const kinshipTerms = [
-  {"cat":"core","catName":"Core Base Terms","skt":"पिता","iast":"Pitā","gender":"Masc. (ऋ-Stem)","eng":"Father","note":"जनकादिः (Father / Male Parent)"},
-  {"cat":"core","catName":"Core Base Terms","skt":"माता","iast":"Mātā","gender":"Fem. (ऋ-Stem)","eng":"Mother","note":"जननी (Mother / Female Parent)"},
-  {"cat":"core","catName":"Core Base Terms","skt":"पुत्रः","iast":"Putraḥ","gender":"Masc. (अ-Stem)","eng":"Son","note":"सुतः / तनयः (Male Child)"},
-  {"cat":"core","catName":"Core Base Terms","skt":"दुहिता / पुत्री","iast":"Duhitā / Putrī","gender":"Fem. (ऋ / ई-Stem)","eng":"Daughter","note":"सुता / तनया (Female Child)"},
-  {"cat":"ancestors","catName":"Ancestors (+1 to +3)","skt":"पितामहः","iast":"Pitāmahaḥ","gender":"Masc. (अ-Stem)","eng":"Paternal Grandfather","note":"पितुः पिता (Father's Father)"},
-  {"cat":"ancestors","catName":"Ancestors (+1 to +3)","skt":"पितामही","iast":"Pitāmahī","gender":"Fem. (ई-Stem)","eng":"Paternal Grandmother","note":"पितुः माता (Father's Mother)"},
-  {"cat":"ancestors","catName":"Ancestors (+1 to +3)","skt":"मातामहः","iast":"Mātāmahaḥ","gender":"Masc. (अ-Stem)","eng":"Maternal Grandfather","note":"मातुः पिता (Mother's Father)"},
-  {"cat":"ancestors","catName":"Ancestors (+1 to +3)","skt":"मातामही","iast":"Mātāmahī","gender":"Fem. (ई-Stem)","eng":"Maternal Grandmother","note":"मातुः माता (Mother's Mother)"},
-  {"cat":"ancestors","catName":"Ancestors (+1 to +3)","skt":"प्रपितामहः","iast":"Prapitāmahaḥ","gender":"Masc. (अ-Stem)","eng":"Great-Grandfather (Paternal)","note":"पितामहस्य पिता (Father's Grandfather)"},
-  {"cat":"ancestors","catName":"Ancestors (+1 to +3)","skt":"प्रपितामही","iast":"Prapitāmahī","gender":"Fem. (ई-Stem)","eng":"Great-Grandmother (Paternal)","note":"पितामहस्य माता (Father's Grandmother)"},
-  {"cat":"ancestors","catName":"Ancestors (+1 to +3)","skt":"प्रमातामहः","iast":"Pramātāmahaḥ","gender":"Masc. (अ-Stem)","eng":"Great-Grandfather (Maternal)","note":"मातामहस्य पिता (Mother's Grandfather)"},
-  {"cat":"ancestors","catName":"Ancestors (+1 to +3)","skt":"प्रमातामही","iast":"Pramātāmahī","gender":"Fem. (ई-Stem)","eng":"Great-Grandmother (Maternal)","note":"मातामहस्य माता (Mother's Grandmother)"},
-  {"cat":"ancestors","catName":"Ancestors (+1 to +3)","skt":"विमाता","iast":"Vimātā","gender":"Fem. (ऋ-Stem)","eng":"Stepmother","note":"पितुः अपरा पत्नी (Father's other wife)"},
-  {"cat":"uncles","catName":"Uncles & Aunts","skt":"पितृव्यः / याप्यः","iast":"Pitṛvyaḥ / Yāpyaḥ","gender":"Masc. (अ-Stem)","eng":"Father's Elder Brother","note":"पितुः ज्येष्ठभ्राता (Father's Elder Brother)"},
-  {"cat":"uncles","catName":"Uncles & Aunts","skt":"पितृव्यः / क्षुल्लतातः","iast":"Pitṛvyaḥ / Kṣullatātaḥ","gender":"Masc. (अ-Stem)","eng":"Father's Younger Brother","note":"पितुः कनिष्ठभ्राता (Father's Younger Brother)"},
-  {"cat":"uncles","catName":"Uncles & Aunts","skt":"पितृष्वसा","iast":"Pitṛṣvasā","gender":"Fem. (ऋ-Stem)","eng":"Paternal Aunt (Father's Sister)","note":"पितुः भगिनी (Father's Sister)"},
-  {"cat":"uncles","catName":"Uncles & Aunts","skt":"पितृष्वस्रीयः","iast":"Pitṛṣvasrīyaḥ","gender":"Masc. (अ-Stem)","eng":"Paternal Aunt's Son","note":"पितृष्वसुः पुत्रः (Father's Sister's Son)"},
-  {"cat":"uncles","catName":"Uncles & Aunts","skt":"मातुलः","iast":"Mātulaḥ","gender":"Masc. (अ-Stem)","eng":"Maternal Uncle","note":"मातुः भ्राता (Mother's Brother)"},
-  {"cat":"uncles","catName":"Uncles & Aunts","skt":"मातुलानी","iast":"Mātulānī","gender":"Fem. (ई-Stem)","eng":"Maternal Uncle's Wife","note":"मातुलस्य पत्नी (Maternal Uncle's Wife)"},
-  {"cat":"uncles","catName":"Uncles & Aunts","skt":"मातृष्वसा","iast":"Mātṛṣvasā","gender":"Fem. (ऋ-Stem)","eng":"Maternal Aunt (Mother's Sister)","note":"मातुः भगिनी (Mother's Sister)"},
-  {"cat":"uncles","catName":"Uncles & Aunts","skt":"मातृष्वस्रीयः","iast":"Mātṛṣvasrīyaḥ","gender":"Masc. (अ-Stem)","eng":"Maternal Aunt's Son","note":"मातृष्वसुः पुत्रः (Mother's Sister's Son)"},
-  {"cat":"siblings","catName":"Siblings & Relatives","skt":"अग्रजः / ज्येष्ठभ्राता","iast":"Agrajaḥ / Jyeṣṭhabhrātā","gender":"Masc. (अ / ऋ-Stem)","eng":"Elder Brother","note":"पूर्वजातः भ्राता"},
-  {"cat":"siblings","catName":"Siblings & Relatives","skt":"अनुजः / कनिष्ठभ्राता","iast":"Anujaḥ / Kaniṣṭhabhrātā","gender":"Masc. (अ / ऋ-Stem)","eng":"Younger Brother","note":"पश्चात् जातः भ्राता"},
-  {"cat":"siblings","catName":"Siblings & Relatives","skt":"अग्रजा / ज्येष्ठभगिनी","iast":"Agrajā / Jyeṣṭhabhaginī","gender":"Fem. (आ / ई-Stem)","eng":"Elder Sister","note":"पूर्वजाता भगिनी"},
-  {"cat":"siblings","catName":"Siblings & Relatives","skt":"अनुजा / कनिष्ठभगिनी","iast":"Anujā / Kaniṣṭhabhaginī","gender":"Fem. (आ / ई-Stem)","eng":"Younger Sister","note":"पश्चात् जाता भगिनी"},
-  {"cat":"siblings","catName":"Siblings & Relatives","skt":"आवुत्तः / भ्रातृपतिः","iast":"Āvuttaḥ / Bhrātṛpatiḥ","gender":"Masc. (अ / इ-Stem)","eng":"Sister's Husband / Brother-in-Law","note":"भगिन्याः पतिः"},
-  {"cat":"siblings","catName":"Siblings & Relatives","skt":"ज्येष्ठभाविका","iast":"Jyeṣṭhabhāvikā","gender":"Fem. (आ-Stem)","eng":"Elder Brother's Wife","note":"ज्येष्ठभ्रातुः पत्नी"},
-  {"cat":"siblings","catName":"Siblings & Relatives","skt":"कनिष्ठा / भ्रातृजाया","iast":"Kaniṣṭhā / Bhrātṛjāyā","gender":"Fem. (आ-Stem)","eng":"Younger Brother's Wife","note":"कनिष्ठभ्रातुः पत्नी"},
-  {"cat":"siblings","catName":"Siblings & Relatives","skt":"वैमात्रेयः","iast":"Vaimātreyaḥ","gender":"Masc. (अ-Stem)","eng":"Half-Brother (Stepmother's Son)","note":"विमातुः पुत्रः"},
-  {"cat":"siblings","catName":"Siblings & Relatives","skt":"वैमात्रेयी","iast":"Vaimātreyī","gender":"Fem. (ई-Stem)","eng":"Half-Sister (Stepmother's Daughter)","note":"विमातुः पुत्री"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"पतिः","iast":"Patiḥ","gender":"Masc. (इ-Stem)","eng":"Husband","note":"भर्ता / स्वामी"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"पत्नी","iast":"Patnī","gender":"Fem. (ई-Stem)","eng":"Wife","note":"भार्या / गृहिणी"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"श्वशुरः","iast":"Śvaśuraḥ","gender":"Masc. (अ-Stem)","eng":"Father-in-Law","note":"पत्युः / पत्न्याः पिता"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"श्वश्रूः","iast":"Śvaśrūḥ","gender":"Fem. (ऊ-Stem)","eng":"Mother-in-Law","note":"पत्युः / पत्न्याः माता"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"श्यालः","iast":"Śyālaḥ","gender":"Masc. (अ-Stem)","eng":"Wife's Brother / Brother-in-Law","note":"पत्न्याः भ्राता"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"श्याली","iast":"Śyālī","gender":"Fem. (ई-Stem)","eng":"Wife's Sister / Sister-in-Law","note":"पत्न्याः भगिनी"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"देवः / देवरः","iast":"Devaḥ / Devaraḥ","gender":"Masc. (अ-Stem)","eng":"Husband's Younger Brother","note":"पत्युः कनिष्ठभ्राता"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"ननान्दा","iast":"Nanāndā","gender":"Fem. (ऋ-Stem)","eng":"Husband's Sister","note":"पत्युः भगिनी"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"जामाता","iast":"Jāmātā","gender":"Masc. (ऋ-Stem)","eng":"Son-in-Law","note":"दुहितुः पतिः (Daughter's Husband)"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"स्नुषा / पुत्रवधूः","iast":"Snuṣā / Putravadhūḥ","gender":"Fem. (आ / ऊ-Stem)","eng":"Daughter-in-Law","note":"पुत्रस्य पत्नी (Son's Wife)"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"वैवाहिकः","iast":"Vaivāhikaḥ","gender":"Masc. (अ-Stem)","eng":"Son/Daughter's Father-in-Law (Samdhi)","note":"सन्तानस्य श्वशुरः"},
-  {"cat":"inlaws","catName":"In-Laws & Affinal","skt":"वैवाहिकी","iast":"Vaivāhikī","gender":"Fem. (ई-Stem)","eng":"Son/Daughter's Mother-in-Law (Samdhan)","note":"सन्तानस्य श्वश्रूः"},
-  {"cat":"children","catName":"Children & Offspring","skt":"पौत्रः","iast":"Pautraḥ","gender":"Masc. (अ-Stem)","eng":"Paternal Grandson (Son's Son)","note":"पुत्रस्य पुत्रः"},
-  {"cat":"children","catName":"Children & Offspring","skt":"पौत्री","iast":"Pautrī","gender":"Fem. (ई-Stem)","eng":"Paternal Granddaughter (Son's Daughter)","note":"पुत्रस्य पुत्री"},
-  {"cat":"children","catName":"Children & Offspring","skt":"दौहित्रः","iast":"Dauhitraḥ","gender":"Masc. (अ-Stem)","eng":"Maternal Grandson (Daughter's Son)","note":"दुहितुः पुत्रः"},
-  {"cat":"children","catName":"Children & Offspring","skt":"दौहित्री","iast":"Dauhitrī","gender":"Fem. (ई-Stem)","eng":"Maternal Granddaughter (Daughter's Daughter)","note":"दुहितुः पुत्री"},
-  {"cat":"children","catName":"Children & Offspring","skt":"प्रपौत्रः","iast":"Prapautraḥ","gender":"Masc. (अ-Stem)","eng":"Great-Grandson","note":"पौत्रस्य पुत्रः"},
-  {"cat":"children","catName":"Children & Offspring","skt":"प्रपौत्री","iast":"Prapautrī","gender":"Fem. (ई-Stem)","eng":"Great-Granddaughter","note":"पौत्रस्य पुत्री"},
-  {"cat":"children","catName":"Children & Offspring","skt":"भ्रातुष्पुत्रः","iast":"Bhrātuṣputraḥ","gender":"Masc. (अ-Stem)","eng":"Nephew (Brother's Son)","note":"भ्रातुः पुत्रः"},
-  {"cat":"children","catName":"Children & Offspring","skt":"भ्रात्री","iast":"Bhrātrī","gender":"Fem. (ई-Stem)","eng":"Niece (Brother's Daughter)","note":"भ्रातुः पुत्री"},
-  {"cat":"children","catName":"Children & Offspring","skt":"भागिनेयः","iast":"Bhāgineyaḥ","gender":"Masc. (अ-Stem)","eng":"Nephew (Sister's Son)","note":"भगिन्याः पुत्रः"},
-  {"cat":"children","catName":"Children & Offspring","skt":"भागिनेयी","iast":"Bhāgineyī","gender":"Fem. (ई-Stem)","eng":"Niece (Sister's Daughter)","note":"भगिन्याः पुत्री"}
+  {"cat":"core","catName":"Core Base Terms","skt":"पिता","iast":"Pitā","gen":"Masc. (ऋ-कारान्तः)","eng":"Father","note":"प्रथमा एकवचनम् (प्रातिपदिकम्: पितृ)"},
+  {"cat":"core","catName":"Core Base Terms","skt":"माता","iast":"Mātā","gen":"Fem. (ऋ-कारान्तः)","eng":"Mother","note":"प्रथमा एकवचनम् (प्रातिपदिकम्: मातृ)"},
+  {"cat":"core","catName":"Core Base Terms","skt":"जनः / अहम्","iast":"Janaḥ / Aham","gen":"Masc. / Neut.","eng":"Self / Ego (Individual)","note":"Center reference node of family tree"},
+  {"cat":"ancestors","catName":"Ancestors & Grandparents","skt":"पितामहः","iast":"Pitāmahaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Paternal Grandfather","note":"पितुः पिता (Father's Father)"},
+  {"cat":"ancestors","catName":"Ancestors & Grandparents","skt":"पितामही","iast":"Pitāmahī","gen":"Fem. (ई-कारान्तः)","eng":"Paternal Grandmother","note":"पितुः माता (Father's Mother)"},
+  {"cat":"ancestors","catName":"Ancestors & Grandparents","skt":"मातामहः","iast":"Mātāmahaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Maternal Grandfather","note":"मातुः पिता (Mother's Father)"},
+  {"cat":"ancestors","catName":"Ancestors & Grandparents","skt":"मातामही","iast":"Mātāmahī","gen":"Fem. (ई-कारान्तः)","eng":"Maternal Grandmother","note":"मातुः माता (Mother's Mother)"},
+  {"cat":"ancestors","catName":"Ancestors & Grandparents","skt":"प्रपितामहः","iast":"Prapitāmahaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Great-Grandfather (Paternal)","note":"पितामहस्य पिता"},
+  {"cat":"ancestors","catName":"Ancestors & Grandparents","skt":"प्रपितामही","iast":"Prapitāmahī","gen":"Fem. (ई-कारान्तः)","eng":"Great-Grandmother (Paternal)","note":"पितामहस्य माता"},
+  {"cat":"ancestors","catName":"Ancestors & Grandparents","skt":"प्रमातामहः","iast":"Pramātāmahaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Great-Grandfather (Maternal)","note":"मातामहस्य पिता"},
+  {"cat":"ancestors","catName":"Ancestors & Grandparents","skt":"प्रमातामही","iast":"Pramātāmahī","gen":"Fem. (ई-कारान्तः)","eng":"Great-Grandmother (Maternal)","note":"मातामहस्य माता"},
+  {"cat":"uncles","catName":"Uncles, Aunts & Cousins","skt":"याप्यः","iast":"Yāpyaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Father's Elder Brother","note":"पितुः ज्येष्ठभ्राता (Paternal Elder Uncle)"},
+  {"cat":"uncles","catName":"Uncles, Aunts & Cousins","skt":"क्षुल्लतातः","iast":"Kṣullatātaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Father's Younger Brother","note":"पितुः कनिष्ठभ्राता (Paternal Younger Uncle)"},
+  {"cat":"uncles","catName":"Uncles, Aunts & Cousins","skt":"पितृष्वसा","iast":"Pitṛṣvasā","gen":"Fem. (ऋ-कारान्तः)","eng":"Paternal Aunt (Father's Sister)","note":"पितुः भगिनी (Bua)"},
+  {"cat":"uncles","catName":"Uncles, Aunts & Cousins","skt":"मातुलः","iast":"Mātulaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Maternal Uncle (Mother's Brother)","note":"मातुः भ्राता (Mama)"},
+  {"cat":"uncles","catName":"Uncles, Aunts & Cousins","skt":"मातुलानी","iast":"Mātulānī","gen":"Fem. (ई-कारान्तः)","eng":"Maternal Aunt (Mother's Brother's Wife)","note":"मातुलस्य पत्नी (Mami)"},
+  {"cat":"uncles","catName":"Uncles, Aunts & Cousins","skt":"मातृष्वसा","iast":"Mātṛṣvasā","gen":"Fem. (ऋ-कारान्तः)","eng":"Maternal Aunt (Mother's Sister)","note":"मातुः भगिनी (Masi)"},
+  {"cat":"siblings","catName":"Siblings & Step-Siblings","skt":"अग्रजः","iast":"Agrajaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Elder Brother","note":"पूर्वजात भ्राता"},
+  {"cat":"siblings","catName":"Siblings & Step-Siblings","skt":"अनुजः / कनिष्ठः","iast":"Anujaḥ / Kaniṣṭhaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Younger Brother","note":"पश्चात् जातः भ्राता"},
+  {"cat":"siblings","catName":"Siblings & Step-Siblings","skt":"अग्रजा","iast":"Agrajā","gen":"Fem. (आ-कारान्तः)","eng":"Elder Sister","note":"पूर्वजाता भगिनी"},
+  {"cat":"siblings","catName":"Siblings & Step-Siblings","skt":"अनुजा / कनिष्ठा","iast":"Anujā / Kaniṣṭhā","gen":"Fem. (आ-कारान्तः)","eng":"Younger Sister","note":"पश्चात् जाता भगिनी"},
+  {"cat":"siblings","catName":"Siblings & Step-Siblings","skt":"भगिनी","iast":"Bhaginī","gen":"Fem. (ई-कारान्तः)","eng":"Sister","note":"सहोदरा (Sister)"},
+  {"cat":"siblings","catName":"Siblings & Step-Siblings","skt":"वैमात्रेयः","iast":"Vaimātreyaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Step-Brother (Other Mother)","note":"विमातुः पुत्रः"},
+  {"cat":"siblings","catName":"Siblings & Step-Siblings","skt":"वैमात्रेयी","iast":"Vaimātreyī","gen":"Fem. (ई-कारान्तः)","eng":"Step-Sister (Other Mother)","note":"विमातुः पुत्री"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"पतिः","iast":"Patiḥ","gen":"Masc. (इ-कारान्तः Special)","eng":"Husband","note":"भर्ता (Special declension in singular)"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"पत्नी","iast":"Patnī","gen":"Fem. (ई-कारान्तः)","eng":"Wife","note":"भार्या (Declines like नदी)"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"श्वशुरः","iast":"Śvaśuraḥ","gen":"Masc. (अ-कारान्तः)","eng":"Father-in-law","note":"पत्युः / पत्न्याः पिता"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"श्वश्रूः","iast":"Śvaśrūḥ","gen":"Fem. (ऊ-कारान्तः)","eng":"Mother-in-law","note":"पत्युः / पत्न्याः माता"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"श्यालः","iast":"Śyālaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Wife's Brother (Brother-in-law)","note":"पत्न्याः भ्राता"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"श्याली","iast":"Śyālī","gen":"Fem. (ई-कारान्तः)","eng":"Wife's Sister (Sister-in-law)","note":"पत्न्याः भगिनी"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"ननान्दा","iast":"Nanāndā","gen":"Fem. (ऋ-कारान्तः)","eng":"Husband's Sister","note":"पत्युः भगिनी"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"देवरः","iast":"Devaraḥ","gen":"Masc. (अ-कारान्तः)","eng":"Husband's Younger Brother","note":"पत्युः कनिष्ठभ्राता"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"आवुत्तः","iast":"Āvuttaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Sister's Husband (Brother-in-law)","note":"भगिन्याः पतिः"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"ज्येष्ठभाविका","iast":"Jyeṣṭhabhāvikā","gen":"Fem. (आ-कारान्तः)","eng":"Elder Brother's Wife","note":"अग्रजस्य पत्नी"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"वैवाहिकः","iast":"Vaimāhikaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Child's Father-in-law (Co-Father-in-law)","note":"पुत्रस्य/पुत्र्याः श्वशुरः (Samdhi)"},
+  {"cat":"inlaws","catName":"In-Laws & Spousal Relations","skt":"वैवाहिकी","iast":"Vaimāhikī","gen":"Fem. (ई-कारान्तः)","eng":"Child's Mother-in-law (Co-Mother-in-law)","note":"पुत्रस्य/पुत्र्याः श्वश्रूः"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"पुत्रः / तनयः","iast":"Putraḥ / Tanayaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Son","note":"आत्मजः"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"दुहिता / पुत्री","iast":"Duhitā / Putrī","gen":"Fem. (ऋ / ई)","eng":"Daughter","note":"आत्मजा (दुहिता declines like मातृ)"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"स्नुषा","iast":"Snuṣā","gen":"Fem. (आ-कारान्तः)","eng":"Daughter-in-law","note":"पुत्रस्य पत्नी"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"जामाता","iast":"Jāmātā","gen":"Masc. (ऋ-कारान्तः)","eng":"Son-in-law","note":"पुत्र्याः/दुहितुः पतिः (Declines like पितृ)"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"पौत्रः","iast":"Pautraḥ","gen":"Masc. (अ-कारान्तः)","eng":"Son's Son (Grandson)","note":"पुत्रस्य पुत्रः"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"पौत्री","iast":"Pautrī","gen":"Fem. (ई-कारान्तः)","eng":"Son's Daughter (Granddaughter)","note":"पुत्रस्य पुत्री"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"दौहित्रः","iast":"Dauhitraḥ","gen":"Masc. (अ-कारान्तः)","eng":"Daughter's Son (Grandson)","note":"पुत्र्याः पुत्रः"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"दौहित्री","iast":"Dauhitrī","gen":"Fem. (ई-कारान्तः)","eng":"Daughter's Daughter (Granddaughter)","note":"पुत्र्याः पुत्री"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"प्रपौत्रः","iast":"Prapautraḥ","gen":"Masc. (अ-कारान्तः)","eng":"Great-Grandson (Son's Grandson)","note":"पौत्रस्य पुत्रः"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"प्रपौत्री","iast":"Prapautrī","gen":"Fem. (ई-कारान्तः)","eng":"Great-Granddaughter","note":"पौत्रस्य पुत्री"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"भ्रातुष्पुत्रः","iast":"Bhrātuṣputraḥ","gen":"Masc. (अ-कारान्तः)","eng":"Brother's Son (Nephew)","note":"भ्रातुः पुत्रः"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"भ्रात्री","iast":"Bhrātrī","gen":"Fem. (ई-कारान्तः)","eng":"Brother's Daughter (Niece)","note":"भ्रातुः पुत्री"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"भागिनेयः","iast":"Bhāgineyaḥ","gen":"Masc. (अ-कारान्तः)","eng":"Sister's Son (Nephew)","note":"भगिन्याः पुत्रः"},
+  {"cat":"children","catName":"Children, Grandchildren & Nieces/Nephews","skt":"भागिनेयी","iast":"Bhāgineyī","gen":"Fem. (ई-कारान्तः)","eng":"Sister's Daughter (Niece)","note":"भगिन्याः पुत्री"}
 ];
 
 const kinshipTreeData = [
   {
-    tier: "+3", title: "Gen +3: Great-Grandparents (प्रपितामह-स्तरः)", code: "anc3",
+    tier: "Gen +3 (Great-Grandparents / प्रपितामह-प्रमातामह-स्तरः)",
+    genKey: "ancestors",
     nodes: [
-      { skt:"प्रपितामहः", iast:"Prapitāmahaḥ", eng:"Great-Grandfather (Paternal)", lineage:"पितुः पितामहः" },
-      { skt:"प्रपितामही", iast:"Prapitāmahī", eng:"Great-Grandmother (Paternal)", lineage:"पितुः पितामही" },
-      { skt:"प्रमातामहः", iast:"Pramātāmahaḥ", eng:"Great-Grandfather (Maternal)", lineage:"मातुः पितामहः" },
-      { skt:"प्रमातामही", iast:"Pramātāmahī", eng:"Great-Grandmother (Maternal)", lineage:"मातुः पितामही" }
+      { skt: "प्रपितामहः / प्रपितामही", iast: "Prapitāmahaḥ / Prapitāmahī", eng: "Great-Grandparents (Paternal)", desc: "पितामहस्य पिता / माता" },
+      { skt: "प्रमातामहः / प्रमातामही", iast: "Pramātāmahaḥ / Pramātāmahī", eng: "Great-Grandparents (Maternal)", desc: "मातामहस्य पिता / माता" }
     ]
   },
   {
-    tier: "+2", title: "Gen +2: Grandparents (पितामह-मातामह-स्तरः)", code: "anc2",
+    tier: "Gen +2 (Grandparents / पितामह-मातामह-स्तरः)",
+    genKey: "ancestors",
     nodes: [
-      { skt:"पितामहः", iast:"Pitāmahaḥ", eng:"Paternal Grandfather", lineage:"पितुः पिता" },
-      { skt:"पितामही", iast:"Pitāmahī", eng:"Paternal Grandmother", lineage:"पितुः माता" },
-      { skt:"मातामहः", iast:"Mātāmahaḥ", eng:"Maternal Grandfather", lineage:"मातुः पिता" },
-      { skt:"मातामही", iast:"Mātāmahī", eng:"Maternal Grandmother", lineage:"मातुः माता" }
+      { skt: "पितामहः / पितामही", iast: "Pitāmahaḥ / Pitāmahī", eng: "Paternal Grandparents", desc: "पितुः पिता / माता" },
+      { skt: "मातामहः / मातामही", iast: "Mātāmahaḥ / Mātāmahī", eng: "Maternal Grandparents", desc: "मातुः पिता / माता" }
     ]
   },
   {
-    tier: "+1", title: "Gen +1: Parents, Uncles & Aunts (पितृ-मातृ-स्तबकः)", code: "anc1",
+    tier: "Gen +1 (Parents, Uncles & Aunts / पितृ-मातृ-मातुल-स्तरः)",
+    genKey: "ancestors",
     nodes: [
-      { skt:"पिता", iast:"Pitā", eng:"Father", lineage:"जनकः" },
-      { skt:"माता", iast:"Mātā", eng:"Mother", lineage:"जननी" },
-      { skt:"विमाता", iast:"Vimātā", eng:"Stepmother", lineage:"पितुः अपरा पत्नी" },
-      { skt:"याप्यः", iast:"Yāpyaḥ", eng:"Father's Elder Brother", lineage:"पितुः ज्येष्ठभ्राता" },
-      { skt:"क्षुल्लतातः", iast:"Kṣullatātaḥ", eng:"Father's Younger Brother", lineage:"पितुः कनिष्ठभ्राता" },
-      { skt:"पितृष्वसा", iast:"Pitṛṣvasā", eng:"Paternal Aunt", lineage:"पितुः भगिनी" },
-      { skt:"मातुलः", iast:"Mātulaḥ", eng:"Maternal Uncle", lineage:"मातुः भ्राता" },
-      { skt:"मातुलानी", iast:"Mātulānī", eng:"Maternal Uncle's Wife", lineage:"मातुलस्य पत्नी" },
-      { skt:"मातृष्वसा", iast:"Mātṛṣvasā", eng:"Maternal Aunt", lineage:"मातुः भगिनी" }
+      { skt: "पिता / माता", iast: "Pitā / Mātā", eng: "Father & Mother", desc: "जनकः / जननी" },
+      { skt: "याप्यः / क्षुल्लतातः", iast: "Yāpyaḥ / Kṣullatātaḥ", eng: "Paternal Uncles (Elder / Younger)", desc: "पितुः भ्राता (Elder / Younger)" },
+      { skt: "पितृष्वसा", iast: "Pitṛṣvasā", eng: "Paternal Aunt (Bua)", desc: "पितुः भगिनी" },
+      { skt: "मातुलः / मातुलानी", iast: "Mātulaḥ / Mātulānī", eng: "Maternal Uncle & Aunt (Mama & Mami)", desc: "मातुः भ्राता / तस्य पत्नी" },
+      { skt: "मातृष्वसा", iast: "Mātṛṣvasā", eng: "Maternal Aunt (Masi)", desc: "मातुः भगिनी" }
     ]
   },
   {
-    tier: "0", title: "Gen 0: Self, Spouse, Siblings & In-Laws (आत्म-सहोदर-सम्बन्धी-स्तरः)", code: "self0",
+    tier: "Gen 0 (Self, Spouse, Siblings & In-Laws / आत्म-सहोदर-सम्बन्धी-स्तरः)",
+    genKey: "siblings",
     nodes: [
-      { skt:"जनः / अहम्", iast:"Janaḥ / Aham", eng:"Self / Person", lineage:"मूल-पुरुषः" },
-      { skt:"पतिः", iast:"Patiḥ", eng:"Husband", lineage:"भर्ता / स्वामी" },
-      { skt:"पत्नी", iast:"Patnī", eng:"Wife", lineage:"भार्या / गृहिणी" },
-      { skt:"अग्रजः", iast:"Agrajaḥ", eng:"Elder Brother", lineage:"पूर्वजातः भ्राता" },
-      { skt:"अनुजः", iast:"Anujaḥ", eng:"Younger Brother", lineage:"पश्चात् जातः भ्राता" },
-      { skt:"अग्रजा / भगिनी", iast:"Agrajā / Bhaginī", eng:"Elder Sister", lineage:"भगिनी" },
-      { skt:"आवुत्तः", iast:"Āvuttaḥ", eng:"Sister's Husband", lineage:"भगिन्याः पतिः" },
-      { skt:"ज्येष्ठभाविका", iast:"Jyeṣṭhabhāvikā", eng:"Elder Brother's Wife", lineage:"ज्येष्ठभ्रातुः पत्नी" },
-      { skt:"वैमात्रेयः", iast:"Vaimātreyaḥ", eng:"Half-Brother", lineage:"विमातुः पुत्रः" },
-      { skt:"श्वशुरः", iast:"Śvaśuraḥ", eng:"Father-in-Law", lineage:"पत्युः / पत्न्याः पिता" },
-      { skt:"श्वश्रूः", iast:"Śvaśrūḥ", eng:"Mother-in-Law", lineage:"पत्युः / पत्न्याः माता" },
-      { skt:"श्यालः", iast:"Śyālaḥ", eng:"Wife's Brother", lineage:"पत्न्याः भ्राता" },
-      { skt:"श्याली", iast:"Śyālī", eng:"Wife's Sister", lineage:"पत्न्याः भगिनी" },
-      { skt:"वैवाहिकः", iast:"Vaivāhikaḥ", eng:"Son/Daughter's Father-in-Law", lineage:"सन्तानस्य श्वशुरः" },
-      { skt:"वैवाहिकी", iast:"Vaivāhikī", eng:"Son/Daughter's Mother-in-Law", lineage:"सन्तानस्य श्वश्रूः" }
+      { skt: "जनः / अहम् (Self)", iast: "Self / Ego", eng: "Individual Reference Node", desc: "केंन्द्री-सम्बन्धः" },
+      { skt: "पतिः / पत्नी", iast: "Patiḥ / Patnī", eng: "Husband & Wife", desc: "दम्पती (Spouse)" },
+      { skt: "अग्रजः / अग्रजा", iast: "Agrajaḥ / Agrajā", eng: "Elder Brother & Sister", desc: "पूर्वजातः भ्राता / भगिनी" },
+      { skt: "अनुजः / अनुजा", iast: "Anujaḥ / Anujā", eng: "Younger Brother & Sister", desc: "पश्चाज्जातः भ्राता / भगिनी" },
+      { skt: "श्वशुरः / श्वश्रूः", iast: "Śvaśuraḥ / Śvaśrūḥ", eng: "Father-in-law & Mother-in-law", desc: "पत्युः / पत्न्याः माता-पितरौ" },
+      { skt: "श्यालः / श्याली", iast: "Śyālaḥ / Śyālī", eng: "Wife's Brother & Sister", desc: "पत्न्याः भ्राता / भगिनी" },
+      { skt: "आवुत्तः / ज्येष्ठभाविका", iast: "Āvuttaḥ / Jyeṣṭhabhāvikā", eng: "Sister's Husband / Elder Brother's Wife", desc: "भगिन्याः पतिः / भ्रातुः पत्नी" },
+      { skt: "वैवाहिकः / वैवाहिकी", iast: "Vaimāhikaḥ / Vaimāhikī", eng: "Child's Parents-in-law (Co-In-Laws)", desc: "पुत्रस्य/पुत्र्याः श्वशुरः/श्वश्रूः" }
     ]
   },
   {
-    tier: "-1", title: "Gen -1: Children, In-Laws & Nephews/Nieces (पुत्र-दुहितृ-स्तरः)", code: "desc1",
+    tier: "Gen -1 (Children, In-Laws & Nieces/Nephews / पुत्र-दुहितृ-स्तरः)",
+    genKey: "children",
     nodes: [
-      { skt:"पुत्रः", iast:"Putraḥ", eng:"Son", lineage:"आत्मजः पुत्रः" },
-      { skt:"दुहिता / पुत्री", iast:"Duhitā / Putrī", eng:"Daughter", lineage:"आत्मजा पुत्री" },
-      { skt:"जामाता", iast:"Jāmātā", eng:"Son-in-Law", lineage:"दुहितुः पतिः" },
-      { skt:"स्नुषा", iast:"Snuṣā", eng:"Daughter-in-Law", lineage:"पुत्रस्य पत्नी" },
-      { skt:"भ्रातुष्पुत्रः", iast:"Bhrātuṣputraḥ", eng:"Nephew (Brother's Son)", lineage:"भ्रातुः पुत्रः" },
-      { skt:"भ्रात्री", iast:"Bhrātrī", eng:"Niece (Brother's Daughter)", lineage:"भ्रातुः पुत्री" },
-      { skt:"भागिनेयः", iast:"Bhāgineyaḥ", eng:"Nephew (Sister's Son)", lineage:"भगिन्याः पुत्रः" },
-      { skt:"भागिनेयी", iast:"Bhāgineyī", eng:"Niece (Sister's Daughter)", lineage:"भगिन्याः पुत्री" }
+      { skt: "पुत्रः / दुहिता", iast: "Putraḥ / Duhitā", eng: "Son & Daughter", desc: "आत्मजः / आत्मजा" },
+      { skt: "स्नुषा / जामाता", iast: "Snuṣā / Jāmātā", eng: "Daughter-in-law & Son-in-law", desc: "पुत्रस्य पत्नी / पुत्र्याः पतिः" },
+      { skt: "भ्रातुष्पुत्रः / भ्रात्री", iast: "Bhrātuṣputraḥ / Bhrātrī", eng: "Brother's Son & Daughter (Nephew/Niece)", desc: "भ्रातुः पुत्रः / पुत्री" },
+      { skt: "भागिनेयः / भागिनेयी", iast: "Bhāgineyaḥ / Bhāgineyī", eng: "Sister's Son & Daughter (Nephew/Niece)", desc: "भगिन्याः पुत्रः / पुत्री" }
     ]
   },
   {
-    tier: "-2", title: "Gen -2: Grandchildren (पौत्र-दौहित्र-स्तरः)", code: "desc2",
+    tier: "Gen -2 (Grandchildren / पौत्र-दौहित्र-स्तरः)",
+    genKey: "children",
     nodes: [
-      { skt:"पौत्रः", iast:"Pautraḥ", eng:"Paternal Grandson", lineage:"पुत्रस्य पुत्रः" },
-      { skt:"पौत्री", iast:"Pautrī", eng:"Paternal Granddaughter", lineage:"पुत्रस्य पुत्री" },
-      { skt:"दौहित्रः", iast:"Dauhitraḥ", eng:"Maternal Grandson", lineage:"दुहितुः पुत्रः" },
-      { skt:"दौहित्री", iast:"Dauhitrī", eng:"Maternal Granddaughter", lineage:"दुहितुः पुत्री" }
+      { skt: "पौत्रः / पौत्री", iast: "Pautraḥ / Pautrī", eng: "Son's Children (Grandson / Granddaughter)", desc: "पुत्रस्य पुत्रः / पुत्री" },
+      { skt: "दौहित्रः / दौहित्री", iast: "Dauhitraḥ / Dauhitrī", eng: "Daughter's Children (Grandson / Granddaughter)", desc: "पुत्र्याः पुत्रः / पुत्री" }
     ]
   },
   {
-    tier: "-3", title: "Gen -3: Great-Grandchildren (प्रपौत्र-स्तरः)", code: "desc3",
+    tier: "Gen -3 (Great-Grandchildren / प्रपौत्र-स्तरः)",
+    genKey: "children",
     nodes: [
-      { skt:"प्रपौत्रः", iast:"Prapautraḥ", eng:"Great-Grandson", lineage:"पौत्रस्य पुत्रः" },
-      { skt:"प्रपौत्री", iast:"Prapautrī", eng:"Great-Granddaughter", lineage:"पौत्रस्य पुत्री" }
+      { skt: "प्रपौत्रः / प्रपौत्री", iast: "Prapautraḥ / Prapautrī", eng: "Great-Grandchildren", desc: "पौत्रस्य पुत्रः / पुत्री" }
     ]
   }
 ];
 
-const kinshipQuizData = [
-  { q: "What is your Father's Elder Brother called in Sanskrit?", opts: ["क्षुल्लतातः", "याप्यः", "मातुलः", "पितृव्यः"], ans: 1, exp: "Father's elder brother is याप्यः. (Younger brother is क्षुल्लतातः)." },
-  { q: "What is your Sister's Husband called in Sanskrit?", opts: ["जामाता", "आवुत्तः / भ्रातृपतिः", "श्यालः", "देवरः"], ans: 1, exp: "Sister's husband is आवुत्तः (or भ्रातृपतिः). Son-in-law is जामाता." },
-  { q: "What is the distinction between पौत्रः and दौहित्रः?", opts: ["पौत्रः = Daughter's Son, दौहित्रः = Son's Son", "पौत्रः = Son's Son, दौहित्रः = Daughter's Son", "Both are Paternal Grandsons", "Both are Maternal Grandsons"], ans: 1, exp: "पौत्रः comes from पुत्र (Son's Son); दौहित्रः comes from दुहितृ (Daughter's Son)." },
-  { q: "What is your Child's Mother-in-law called in Sanskrit?", opts: ["श्वश्रूः", "वैवाहिकी", "विमाता", "मातुलानी"], ans: 1, exp: "Child's Mother-in-law is वैवाहिकी (Samdhan). Your own Mother-in-law is श्वश्रूः." },
-  { q: "What is Stepmother called in Sanskrit?", opts: ["विमाता", "मातामही", "पितृष्वसा", "मातृष्वसा"], ans: 0, exp: "Stepmother is विमाता (Father's other wife)." },
-  { q: "What is Maternal Uncle's Wife called in Sanskrit?", opts: ["मातृष्वसा", "मातुलानी", "श्वश्रूः", "ज्येष्ठभाविका"], ans: 1, exp: "Maternal Uncle is मातुलः; his wife is मातुलानी." },
-  { q: "What is Sister's Son called in Sanskrit?", opts: ["भ्रातुष्पुत्रः", "भागिनेयः", "दौहित्रः", "वैमात्रेयः"], ans: 1, exp: "Sister's son is भागिनेयः (from भगिनी). Brother's son is भ्रातुष्पुत्रः." },
-  { q: "What is Wife's Brother called in Sanskrit?", opts: ["देवरः", "श्यालः", "आवुत्तः", "वैवाहिकः"], ans: 1, exp: "Wife's brother is श्यालः. Husband's younger brother is देवरः." }
-];
-
-let kinshipTierFilter = 'all';
-let currentFlashcardIdx = 0;
-let currentFlashcardBranch = 'all';
-let filteredFlashcards = [...kinshipTerms];
-let flashcardFlipped = false;
-let kinshipQuizAnswers = {};
+let curKinGen = 'all';
 
 function renderKinshipTree() {
   const container = document.getElementById('kinship-tree-container');
   if (!container) return;
 
   let html = '';
-  kinshipTreeData.forEach(function(tier) {
-    if (kinshipTierFilter === 'anc' && !['+1','+2','+3'].includes(tier.tier)) return;
-    if (kinshipTierFilter === 'self' && tier.tier !== '0') return;
-    if (kinshipTierFilter === 'inlaw' && tier.tier !== '0') return;
-    if (kinshipTierFilter === 'desc' && !['-1','-2','-3'].includes(tier.tier)) return;
+  kinshipTreeData.forEach(function(tierObj) {
+    if (curKinGen !== 'all' && curKinGen !== tierObj.genKey && !(curKinGen === 'inlaws' && tierObj.tier.includes('Gen 0'))) return;
 
     let nodesHtml = '';
-    tier.nodes.forEach(function(n) {
-      if (kinshipTierFilter === 'inlaw' && !['श्वशुरः','श्वश्रूः','श्यालः','श्याली','वैवाहिकः','वैवाहिकी','पतिः','पत्नी'].some(k=>n.skt.includes(k))) return;
-
-      nodesHtml += `<div class="quiz-opt" style="flex:1 1 180px; margin:0; padding:var(--space-xs) var(--space-sm); cursor:pointer; background:var(--surface-container-high);" onclick="inspectKinshipNode('${n.skt}', '${n.iast}', '${n.eng}', '${n.lineage}')">
-        <strong class="skt" style="color:var(--primary); font-size:1.05rem;">${n.skt}</strong><br>
-        <span style="font-size:0.8rem; color:var(--on-surface-variant);">${n.iast}</span><br>
-        <span style="font-size:0.82rem; font-weight:600;">${n.eng}</span>
-      </div>`;
+    tierObj.nodes.forEach(function(node) {
+      nodesHtml += `
+        <div class="formula-box" onclick="inspectKinshipNode('${node.skt}')" style="cursor:pointer; padding:var(--space-xs) var(--space-sm); background:var(--surface-container-high); border:1px solid var(--outline-variant); border-radius:var(--rounded); text-align:center; transition:transform 0.15s ease, border-color 0.15s ease;">
+          <strong class="skt" style="color:var(--primary); font-size:1rem; display:block;">${node.skt}</strong>
+          <span style="font-size:0.78rem; color:var(--on-surface-variant); display:block;">${node.iast}</span>
+          <span style="font-size:0.8rem; font-weight:600; color:var(--secondary); display:block; margin-top:2px;">${node.eng}</span>
+        </div>
+      `;
     });
 
-    if (!nodesHtml) return;
-
-    html += `<div style="background:var(--surface-container-low); border:var(--card-border); border-radius:var(--rounded); padding:var(--space-sm);">
-      <div style="font-weight:700; font-size:0.9rem; color:var(--secondary); margin-bottom:var(--space-xs);">${tier.title}</div>
-      <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">${nodesHtml}</div>
-    </div>`;
+    html += `
+      <div style="background:var(--surface-container-low); padding:var(--space-sm); border-radius:var(--rounded); border:1px solid var(--card-border); margin-bottom:var(--space-sm);">
+        <div style="font-size:0.85rem; font-weight:700; color:var(--gold); margin-bottom:var(--space-xs); text-transform:uppercase; letter-spacing:0.5px;">${tierObj.tier}</div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:var(--space-xs);">
+          ${nodesHtml}
+        </div>
+      </div>
+    `;
   });
 
-  container.innerHTML = html || '<div class="aside-box">No relations found for selected tier filter.</div>';
+  container.innerHTML = html;
 }
 
-function filterKinshipTier(tier, btn) {
-  kinshipTierFilter = tier;
-  const p = btn.parentElement;
-  if (p) p.querySelectorAll('.btn-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+function filterKinshipTree(genKey, btn) {
+  curKinGen = genKey;
+  const btns = document.querySelectorAll('[data-kgen]');
+  btns.forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
   renderKinshipTree();
 }
 
-function inspectKinshipNode(skt, iast, eng, lineage) {
-  const out = document.getElementById('kinship-node-out');
+function inspectKinshipNode(sktQuery) {
+  const out = document.getElementById('kinship-inspector-out');
   if (!out) return;
+
+  const item = kinshipTerms.find(function(t) { return t.skt.includes(sktQuery) || sktQuery.includes(t.skt.split(' ')[0]); }) || kinshipTerms[0];
+
   out.innerHTML = `
-    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
-      <span class="skt" style="font-size:1.3rem; font-weight:700; color:var(--primary);">${skt}</span>
-      <span class="tag tag-gold">${iast}</span>
-      <span class="tag tag-pos">${eng}</span>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+      <span class="skt" style="font-size:1.3rem; font-weight:700; color:var(--primary);">${item.skt}</span>
+      <span class="tag tag-gold">${item.gen}</span>
     </div>
-    <div style="margin-top:var(--space-xs); font-size:0.9rem;">
-      <strong>Lineage / Derivation Path:</strong> <span class="skt" style="color:var(--secondary); font-size:1rem;">${lineage}</span>
-    </div>
+    <div style="font-size:0.95rem; margin-bottom:var(--space-2xs);"><strong>IAST:</strong> <em>${item.iast}</em> — <strong>English Relation:</strong> <span style="color:var(--secondary); font-weight:600;">${item.eng}</span></div>
+    <div style="font-size:0.88rem; color:var(--on-surface-variant);"><strong>Lineage &amp; Grammar Derivation:</strong> ${item.note}</div>
   `;
 }
 
@@ -2003,145 +1885,177 @@ function renderKinshipDirectory() {
   const tbody = document.getElementById('kinship-dir-tbody');
   if (!tbody) return;
 
-  const catSel = document.getElementById('kinship-cat-select');
-  const cat = catSel ? catSel.value : 'all';
-  const qEl = document.getElementById('kinship-search');
-  const term = qEl ? qEl.value.trim().toLowerCase() : '';
+  const catVal = document.getElementById('kin-cat-select') ? document.getElementById('kin-cat-select').value : 'all';
+  const qVal = document.getElementById('kin-search') ? document.getElementById('kin-search').value.trim().toLowerCase() : '';
 
   const filtered = kinshipTerms.filter(function(item) {
-    if (cat !== 'all' && item.cat !== cat) return false;
-    if (!term) return true;
-    return item.skt.toLowerCase().includes(term) || item.iast.toLowerCase().includes(term) || item.eng.toLowerCase().includes(term) || item.note.toLowerCase().includes(term);
+    const matchCat = (catVal === 'all' || item.cat === catVal);
+    const matchQ = (!qVal || item.skt.toLowerCase().includes(qVal) || item.iast.toLowerCase().includes(qVal) || item.eng.toLowerCase().includes(qVal));
+    return matchCat && matchQ;
   });
 
   tbody.innerHTML = filtered.map(function(item, idx) {
     return `<tr>
       <td>${idx + 1}</td>
-      <td class="skt"><strong>${item.skt}</strong></td>
-      <td class="skt">${item.iast}</td>
-      <td><span class="tag tag-amber">${item.gender}</span></td>
+      <td><strong style="color:var(--primary);">${item.skt}</strong></td>
+      <td><em>${item.iast}</em></td>
+      <td><span class="tag tag-gold" style="font-size:0.75rem;">${item.gen}</span></td>
       <td><strong>${item.eng}</strong></td>
-      <td class="skt">${item.note}</td>
+      <td style="font-size:0.85rem; color:var(--on-surface-variant);">${item.note}</td>
     </tr>`;
   }).join('');
 }
 
-function filterFlashcardBranch(branch, btn) {
-  currentFlashcardBranch = branch;
-  const p = btn.parentElement;
-  if (p) p.querySelectorAll('.btn-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-
-  if (branch === 'all') {
-    filteredFlashcards = [...kinshipTerms];
-  } else {
-    filteredFlashcards = kinshipTerms.filter(k => k.cat === branch);
-  }
-  currentFlashcardIdx = 0;
-  flashcardFlipped = false;
-  renderFlashcard();
-}
+let curFlashcardIdx = 0;
+let isFlashcardFlipped = false;
 
 function renderFlashcard() {
-  const container = document.getElementById('kinship-card-container');
+  const card = document.getElementById('flashcard-card');
+  const front = document.getElementById('flashcard-front');
+  const back = document.getElementById('flashcard-back');
   const counter = document.getElementById('flashcard-counter');
-  if (!container) return;
+  if (!card || !front || !back) return;
 
-  if (!filteredFlashcards.length) {
-    container.innerHTML = '<div>No flashcards available for this category.</div>';
-    return;
-  }
+  const item = kinshipTerms[curFlashcardIdx];
+  if (counter) counter.innerText = `Card ${curFlashcardIdx + 1} / ${kinshipTerms.length}`;
 
-  const card = filteredFlashcards[currentFlashcardIdx];
-  if (counter) counter.innerText = `Card ${currentFlashcardIdx + 1} of ${filteredFlashcards.length}`;
+  front.innerHTML = `
+    <span class="skt" style="font-size:1.8rem; font-weight:700; color:var(--primary); display:block; margin-bottom:var(--space-2xs);">${item.skt}</span>
+    <span class="tag tag-gold" style="display:inline-block; margin-bottom:var(--space-2xs);">${item.gen}</span>
+    <span style="font-size:0.85rem; color:var(--on-surface-variant); display:block;">(Click to reveal English meaning &amp; lineage)</span>
+  `;
 
-  if (!flashcardFlipped) {
-    container.innerHTML = `
-      <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-bottom:var(--space-xs);">SANSKRIT RELATIONSHIP (CLICK TO REVEAL ENGLISH)</div>
-      <div class="skt" style="font-size:2.2rem; font-weight:700; color:var(--primary); margin-bottom:var(--space-xs);">${card.skt}</div>
-      <div style="font-size:1rem; color:var(--secondary); font-weight:600;">${card.iast}</div>
-      <div style="margin-top:var(--space-sm); font-size:0.8rem; color:var(--on-surface-variant);">Grammar: ${card.gender}</div>
-    `;
+  back.innerHTML = `
+    <span style="font-size:1.3rem; font-weight:700; color:var(--secondary); display:block; margin-bottom:var(--space-2xs);">${item.eng}</span>
+    <span style="font-size:1rem; font-style:italic; display:block; margin-bottom:var(--space-xs);">${item.iast}</span>
+    <span style="font-size:0.88rem; color:var(--on-surface-variant); display:block;">${item.note}</span>
+  `;
+
+  if (isFlashcardFlipped) {
+    front.style.display = 'none';
+    back.style.display = 'block';
   } else {
-    container.innerHTML = `
-      <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-bottom:var(--space-xs);">ENGLISH MEANING &amp; LINEAGE</div>
-      <div style="font-size:1.6rem; font-weight:700; color:var(--tertiary); margin-bottom:var(--space-xs);">${card.eng}</div>
-      <div class="skt" style="font-size:1.1rem; color:var(--secondary); font-weight:600;">Lineage: ${card.note}</div>
-      <div style="margin-top:var(--space-sm); font-size:0.85rem; color:var(--primary);">Sanskrit: ${card.skt} (${card.iast})</div>
-    `;
+    front.style.display = 'block';
+    back.style.display = 'none';
   }
 }
 
-function flipKinshipCard() {
-  flashcardFlipped = !flashcardFlipped;
+function flipFlashcard() {
+  isFlashcardFlipped = !isFlashcardFlipped;
   renderFlashcard();
 }
 
-function nextKinshipCard() {
-  if (!filteredFlashcards.length) return;
-  currentFlashcardIdx = (currentFlashcardIdx + 1) % filteredFlashcards.length;
-  flashcardFlipped = false;
+function navFlashcard(dir) {
+  isFlashcardFlipped = false;
+  curFlashcardIdx = (curFlashcardIdx + dir + kinshipTerms.length) % kinshipTerms.length;
   renderFlashcard();
 }
 
-function prevKinshipCard() {
-  if (!filteredFlashcards.length) return;
-  currentFlashcardIdx = (currentFlashcardIdx - 1 + filteredFlashcards.length) % filteredFlashcards.length;
-  flashcardFlipped = false;
+function shuffleFlashcards() {
+  isFlashcardFlipped = false;
+  curFlashcardIdx = Math.floor(Math.random() * kinshipTerms.length);
   renderFlashcard();
 }
 
-function shuffleKinshipCards() {
-  for (let i = filteredFlashcards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [filteredFlashcards[i], filteredFlashcards[j]] = [filteredFlashcards[j], filteredFlashcards[i]];
+const kinshipQuizData = [
+  {
+    q: "1. What is the Sanskrit term for Father's Elder Brother?",
+    opts: ["क्षुल्लतातः", "याप्यः", "मातुलः", "पितृष्वसा"],
+    ans: 1,
+    exp: "Father's elder brother is याप्यः. (Younger brother is क्षुल्लतातः)."
+  },
+  {
+    q: "2. How do you say Maternal Uncle's Wife (Mami) in Sanskrit?",
+    opts: ["मातृष्वसा", "मातुलानी", "श्वश्रूः", "ज्येष्ठभाविका"],
+    ans: 1,
+    exp: "Maternal uncle (Mama) is मातुलः; his wife (Mami) is मातुलानी."
+  },
+  {
+    q: "3. What is the difference between पौत्रः and दौहित्रः?",
+    opts: [
+      "पौत्रः = Son's Son; दौहित्रः = Daughter's Son",
+      "पौत्रः = Daughter's Son; दौहित्रः = Son's Son",
+      "Both mean Brother's Son",
+      "Both mean Sister's Son"
+    ],
+    ans: 0,
+    exp: "पुत्रस्य पुत्रः = पौत्रः (Son's Son). पुत्र्याः/दुहितुः पुत्रः = दौहित्रः (Daughter's Son)."
+  },
+  {
+    q: "4. What is the Sanskrit term for Sister's Husband (Brother-in-law)?",
+    opts: ["श्यालः", "देवरः", "आवुत्तः", "जामाता"],
+    ans: 2,
+    exp: " भगिन्याः पतिः = आवुत्तः. (Wife's brother is श्यालः; Husband's younger brother is देवरः)."
+  },
+  {
+    q: "5. How is Daughter-in-law specified in Sanskrit?",
+    opts: ["स्नुषा", "जामाता", "श्याली", "कनिष्ठा"],
+    ans: 0,
+    exp: "पुत्रस्य पत्नी = स्नुषा. (Son-in-law is जामाता)."
+  },
+  {
+    q: "6. What is the term for Child's Father-in-law (Co-Father-in-law / Samdhi)?",
+    opts: ["श्वशुरः", "वैवाहिकः", "जामाता", "पितामहः"],
+    ans: 1,
+    exp: " child's father-in-law is वैवाहिकः (Co-Father-in-law)."
+  },
+  {
+    q: "7. What is Step-Mother called in Sanskrit?",
+    opts: ["प्रमातामही", "मातृष्वसा", "विमाता", "मातुलानी"],
+    ans: 2,
+    exp: " Step-mother is विमाता; her children are वैमात्रेयः (step-brother) and वैमात्रेयी (step-sister)."
+  },
+  {
+    q: "8. What is Sister's Daughter (Niece) called in Sanskrit?",
+    opts: ["भ्रात्री", "भागिनेयी", "पौत्री", "दौहित्री"],
+    ans: 1,
+    exp: "भगिन्याः पुत्री = भागिनेयी. (Brother's daughter is भ्रात्री)."
   }
-  currentFlashcardIdx = 0;
-  flashcardFlipped = false;
-  renderFlashcard();
-}
+];
+
+const kinshipQuizAnswers = {};
 
 function renderKinshipQuiz() {
   const container = document.getElementById('kinship-quiz-container');
   if (!container) return;
 
-  let html = '';
-  kinshipQuizData.forEach(function(q, qIdx) {
+  container.innerHTML = kinshipQuizData.map(function(item, qIdx) {
     const userAns = kinshipQuizAnswers[qIdx];
-    let optsHtml = '';
-    q.opts.forEach(function(opt, optIdx) {
-      let cls = 'quiz-opt';
-      if (userAns !== undefined) {
-        if (optIdx === q.ans) cls += ' correct';
-        else if (optIdx === userAns) cls += ' wrong';
-      }
-      optsHtml += `<div class="${cls}" onclick="answerKinshipQuiz(${qIdx}, ${optIdx}, this)">${opt}</div>`;
-    });
+    const isAnswered = (userAns !== undefined);
 
-    let fb = '';
-    if (userAns !== undefined) {
-      const isOk = userAns === q.ans;
-      fb = `<div class="${isOk ? 'feedback-ok' : 'feedback-bad'}" style="margin-top:var(--space-xs); font-size:0.85rem;">
-        ${isOk ? '✅ Correct!' : '❌ Incorrect.'} ${q.exp}
-      </div>`;
+    const optsHtml = item.opts.map(function(optText, oIdx) {
+      let optCls = 'quiz-opt';
+      if (isAnswered) {
+        if (oIdx === item.ans) optCls += ' correct';
+        else if (oIdx === userAns) optCls += ' wrong';
+      }
+      return `<button type="button" class="${optCls}" onclick="answerKinshipQuiz(${qIdx}, ${oIdx})">${optText}</button>`;
+    }).join('');
+
+    let feedbackHtml = '';
+    if (isAnswered) {
+      const isCorrect = (userAns === item.ans);
+      feedbackHtml = `
+        <div class="feedback-msg ${isCorrect ? 'feedback-ok' : 'feedback-bad'}" style="margin-top:var(--space-xs);">
+          ${isCorrect ? '✅ Correct!' : '❌ Incorrect.'} ${item.exp}
+        </div>
+      `;
     }
 
-    html += `<div class="quiz-card">
-      <div style="font-weight:700; margin-bottom:var(--space-xs);">${qIdx + 1}. ${q.q}</div>
-      <div class="quiz-opts">${optsHtml}</div>
-      ${fb}
-    </div>`;
-  });
-
-  container.innerHTML = html;
+    return `
+      <div class="quiz-card panel">
+        <strong style="display:block; margin-bottom:var(--space-xs);">${item.q}</strong>
+        <div class="quiz-opts" style="display:flex; flex-direction:column; gap:var(--space-2xs);">${optsHtml}</div>
+        ${feedbackHtml}
+      </div>
+    `;
+  }).join('');
 }
 
-function answerKinshipQuiz(qIdx, optIdx, el) {
-  if (kinshipQuizAnswers[qIdx] !== undefined) return;
-  kinshipQuizAnswers[qIdx] = optIdx;
+function answerKinshipQuiz(qIdx, oIdx) {
+  kinshipQuizAnswers[qIdx] = oIdx;
   renderKinshipQuiz();
 }
-
 
 async function initApp() {
   populateVerbControls();

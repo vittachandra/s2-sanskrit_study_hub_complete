@@ -288,7 +288,7 @@ tbody tr:hover { background: var(--background); }
       <table>
         <thead>
           <tr>
-            <th>#</th><th>धातुः &amp; Meaning</th><th>लट् (एक / बहु)</th><th>लृट् (एक / बहु)</th><th>लोट् (एक / बहु)</th><th>लङ् (एक / बहु)</th><th>विधिलिङ् (एक / बहु)</th><th>क्तवतु (पुं. एक / बहु)</th><th>क्त्वा / ल्यप् &amp; तुमुन्</th>
+            <th>#</th><th>धातुः &amp; Meaning</th><th>लट् (एक / द्वि / बहु)</th><th>लृट् (एक / द्वि / बहु)</th><th>लोट् (एक / द्वि / बहु)</th><th>लङ् (एक / द्वि / बहु)</th><th>विधिलिङ् (एक / द्वि / बहु)</th><th>क्तवतु (पुं. एक / द्वि / बहु)</th><th>क्त्वा / ल्यप् &amp; तुमुन्</th>
           </tr>
         </thead>
         <tbody id="verb-master-tbody"></tbody>
@@ -575,6 +575,60 @@ tbody tr:hover { background: var(--background); }
         <li><strong>1st + 7th:</strong> <span class="skt">बालिका सुन्दरं चित्रं लिखितवती। पिता तस्यां स्निह्यति। → सुन्दरं चित्रं लिखितवत्यां बालिकायां पिता स्निह्यति।</span></li>
       </ul>
     </div>
+  
+    <!-- EXHAUSTIVE 7-VIBHAKTI KTAVATU DECLENSION INSPECTOR -->
+    <div class="section-head" style="margin-top:var(--space-lg);">
+      <h2>Exhaustive 7-Vibhakti -क्तवतु Declension Inspector (All 40 Dhātus)</h2>
+      <span class="section-tag">7 VIBHAKTIS × 3 VACANAS × 3 GENDERS</span>
+    </div>
+
+    <div class="panel">
+      <div class="controls-row">
+        <div class="field" style="flex:1 1 300px;">
+          <label for="ktavatu-select">Select Dhātu for Full 7-Vibhakti Declension</label>
+          <select id="ktavatu-select" onchange="renderKtavatuTable(this.value)"></select>
+        </div>
+      </div>
+      <div id="ktavatu-table-out" style="margin-top:var(--space-md);"></div>
+    </div>
+
+    <!-- KĪDRŚ (कीदृश्) DECLENSION & AGREEMENT MATRIX -->
+    <div class="section-head" style="margin-top:var(--space-lg);">
+      <h2>Complete Kīdrś (कीदृश् — What Kind Of?) Declension &amp; Agreement Matrix</h2>
+      <span class="section-tag">विशेषण-विशेष्य-भावः • MASC. / FEM. / NEUT.</span>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <strong>Core Concept &amp; Agreement Principle:</strong>
+        <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+          <strong>कीदृश्</strong> (adjective interrogative stem meaning "what kind of?") takes subanta endings matching its noun (विशेष्यम्) in <strong>Gender, Number, and Case</strong>.
+        </p>
+        <div class="card-grid" style="margin-top:var(--space-sm);">
+          <div class="formula-box">पुँल्लिङ्गम् (like राम)<br><span class="skt" style="color:var(--secondary);">कीदृशः बालकः?</span></div>
+          <div class="formula-box">स्त्रीलिङ्गम् (like नदी)<br><span class="skt" style="color:var(--secondary);">कीदृशी घटी?</span></div>
+          <div class="formula-box">नपुंसकलिङ्गम् (like फल)<br><span class="skt" style="color:var(--secondary);">कीदृशं भवनम्?</span></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>विभक्तिः</th><th class="col-masc">पुं. कीदृशः (रामवत्)</th><th class="col-fem">स्त्री. कीदृशी (नदीवत्)</th><th class="col-neut">नपुं. कीदृशम् (फलवत्)</th></tr>
+          </thead>
+          <tbody class="skt">
+            <tr><td>1. प्रथमा</td><td>कीदृशः · कीदृशौ · कीदृशाः</td><td>कीदृशी · कीदृश्यौ · कीदृश्यः</td><td>कीदृशम् · कीदृशे · कीदृशानि</td></tr>
+            <tr><td>2. द्वितीया</td><td>कीदृशम् · कीदृशौ · कीदृशान्</td><td>कीदृशीम् · कीदृश्यौ · कीदृशीः</td><td>कीदृशम् · कीदृशे · कीदृशानि</td></tr>
+            <tr><td>3. तृतीया</td><td>कीदृशेन · कीदृशाभ्याम् · कीदृशैः</td><td>कीदृश्या · कीदृशीभ्याम् · कीदृशीभिः</td><td>कीदृशेन · कीदृशाभ्याम् · कीदृशैः</td></tr>
+            <tr><td>4. चतुर्थी</td><td>कीदृशाय · कीदृशाभ्याम् · कीदृशेभ्यः</td><td>कीदृश्याः / कीदृश्यै · कीदृशीभ्याम् · कीदृशीभ्यः</td><td>कीदृशाय · कीदृशाभ्याम् · कीदृशेभ्यः</td></tr>
+            <tr><td>5. पञ्चमी</td><td>कीदृशात् · कीदृशाभ्याम् · कीदृशेभ्यः</td><td>कीदृश्याः · कीदृशीभ्याम् · कीदृशीभ्यः</td><td>कीदृशात् · कीदृशाभ्याम् · कीदृशेभ्यः</td></tr>
+            <tr><td>6. षष्ठी</td><td>कीदृशस्य · कीदृशयोः · कीदृशानाम्</td><td>कीदृश्याः · कीदृश्योः · कीदृशीनाम्</td><td>कीदृशस्य · कीदृशयोः · कीदृशानाम्</td></tr>
+            <tr><td>7. सप्तमी</td><td>कीदृशे · कीदृशयोः · कीदृशेषु</td><td>कीदृश्याम् · कीदृश्योः · कीदृशीषु</td><td>कीदृशे · कीदृशयोः · कीदृशेषु</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
   </section>
 
   <!-- TAB 4: SVARA SANDHI EQUATIONS & FILTERS -->
@@ -936,6 +990,94 @@ function renderVerbDetail(idxStr) {
   `;
 }
 
+function getDualForm(v, mode) {
+  const r = v[0];
+  if (r === 'अस्') {
+    if (mode === 'lat') return 'स्तः';
+    if (mode === 'lrt') return 'भविष्यतः';
+    if (mode === 'lot') return 'स्ताम्';
+    if (mode === 'lan') return 'आस्ताम्';
+    if (mode === 'vid') return 'स्याताम्';
+  }
+  if (r === 'कृ') {
+    if (mode === 'lat') return 'कुरुतः';
+    if (mode === 'lrt') return 'करिष्यतः';
+    if (mode === 'lot') return 'कुरुताम्';
+    if (mode === 'lan') return 'अकुरुताम्';
+    if (mode === 'vid') return 'कुर्याताम्';
+  }
+  if (r === 'दा') {
+    if (mode === 'lat') return 'दत्तः';
+    if (mode === 'lrt') return 'दास्यतः';
+    if (mode === 'lot') return 'दत्ताम्';
+    if (mode === 'lan') return 'अदत्ताम्';
+    if (mode === 'vid') return 'दद्याताम्';
+  }
+  if (r === 'स्वी+कृ') {
+    if (mode === 'lat') return 'स्वीकुरुतः';
+    if (mode === 'lrt') return 'स्वीकरिष्यतः';
+    if (mode === 'lot') return 'स्वीकुरुताम्';
+    if (mode === 'lan') return 'स्व्यकुरुताम्';
+    if (mode === 'vid') return 'स्वीकुर्याताम्';
+  }
+  if (r === 'प्र+दा') {
+    if (mode === 'lat') return 'प्रदत्तः';
+    if (mode === 'lrt') return 'प्रदास्यतः';
+    if (mode === 'lot') return 'प्रदत्ताम्';
+    if (mode === 'lan') return 'प्रादत्ताम्';
+    if (mode === 'vid') return 'प्रदद्याताम्';
+  }
+  if (r === 'क्री') {
+    if (mode === 'lat') return 'क्रीणीतः';
+    if (mode === 'lrt') return 'क्रेष्यतः';
+    if (mode === 'lot') return 'क्रीणीताम्';
+    if (mode === 'lan') return 'अक्रीणीताम्';
+    if (mode === 'vid') return 'क्रीणीयाताम्';
+  }
+  if (r === 'ज्ञा') {
+    if (mode === 'lat') return 'जानीतः';
+    if (mode === 'lrt') return 'ज्ञास्यतः';
+    if (mode === 'lot') return 'जानीताम्';
+    if (mode === 'lan') return 'अजानीताम्';
+    if (mode === 'vid') return 'जानीयाताम्';
+  }
+  if (r === 'नि+द्रा') {
+    if (mode === 'lat') return 'निद्रातः';
+    if (mode === 'lrt') return 'निद्रास्यतः';
+    if (mode === 'lot') return 'निद्राताम्';
+    if (mode === 'lan') return 'अनिद्राताम्';
+    if (mode === 'vid') return 'निद्रायाताम्';
+  }
+  if (r === 'श्रु') {
+    if (mode === 'lat') return 'शृणुतः';
+    if (mode === 'lrt') return 'श्रोष्यतः';
+    if (mode === 'lot') return 'शृणुताम्';
+    if (mode === 'lan') return 'अशृणुताम्';
+    if (mode === 'vid') return 'शृणुयाताम्';
+  }
+  if (r === 'ग्रह्') {
+    if (mode === 'lat') return 'गृह्णीतः';
+    if (mode === 'lrt') return 'ग्रहीष्यतः';
+    if (mode === 'lot') return 'गृह्णीताम्';
+    if (mode === 'lan') return 'अगृह्णीताम्';
+    if (mode === 'vid') return 'गृह्णीयाताम्';
+  }
+  if (r === 'रुद्') {
+    if (mode === 'lat') return 'रुदितः';
+    if (mode === 'lrt') return 'रोदिष्यतः';
+    if (mode === 'lot') return 'रुदिताम्';
+    if (mode === 'lan') return 'अरुदिताम्';
+    if (mode === 'vid') return 'रुद्याताम्';
+  }
+  // Standard thematic verbs
+  const sg3 = (mode === 'lat') ? v[2] : (mode === 'lrt') ? v[4] : (mode === 'lot') ? v[6] : (mode === 'lan') ? v[8] : v[10];
+  const pl3 = (mode === 'lat') ? v[3] : (mode === 'lrt') ? v[5] : (mode === 'lot') ? v[7] : (mode === 'lan') ? v[9] : v[11];
+  
+  if (mode === 'lat' || mode === 'lrt') return sg3.slice(0,-2) + 'तः';
+  if (mode === 'lot' || mode === 'lan' || mode === 'vid') return sg3.slice(0,-2) + 'ताम्';
+  return '—';
+}
+
 function filterVerbTable(q) {
   const tbody = document.getElementById('verb-master-tbody');
   if (!tbody) return;
@@ -946,15 +1088,16 @@ function filterVerbTable(q) {
   });
   tbody.innerHTML = filtered.map(function(item){
     const v = item.v;
+    const kvDual = (v[14] || '').replace('वान्', 'वन्तौ');
     return `<tr>
       <td>${item.i+1}</td>
       <td><strong class="skt">${v[0]}</strong><br><span style="font-size:0.8rem;color:var(--on-surface-variant)">${v[1]}</span></td>
-      <td class="skt">${v[2]}<br>${v[3]}</td>
-      <td class="skt">${v[4]}<br>${v[5]}</td>
-      <td class="skt">${v[6]}<br>${v[7]}</td>
-      <td class="skt">${v[8]}<br>${v[9]}</td>
-      <td class="skt">${v[10]}<br>${v[11]}</td>
-      <td class="skt">${v[14]}<br>${v[15]}</td>
+      <td class="skt">${v[2]}<br>${getDualForm(v, 'lat')}<br>${v[3]}</td>
+      <td class="skt">${v[4]}<br>${getDualForm(v, 'lrt')}<br>${v[5]}</td>
+      <td class="skt">${v[6]}<br>${getDualForm(v, 'lot')}<br>${v[7]}</td>
+      <td class="skt">${v[8]}<br>${getDualForm(v, 'lan')}<br>${v[9]}</td>
+      <td class="skt">${v[10]}<br>${getDualForm(v, 'vid')}<br>${v[11]}</td>
+      <td class="skt">${v[14]}<br>${kvDual}<br>${v[15]}</td>
       <td class="skt">${v[12]}<br>${v[13]}</td>
     </tr>`;
   }).join('');
@@ -1430,6 +1573,7 @@ function renderNumbers(q) {
 // --- INIT ---
 async function initApp() {
   populateVerbControls();
+  populateKtavatuControls();
   renderAjantaTable('g1');
   renderVerticalChains('ek');
   filterVibhaktiRules('');
@@ -1460,6 +1604,95 @@ async function initApp() {
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
+
+
+function populateKtavatuControls() {
+  const sel = document.getElementById('ktavatu-select');
+  if (!sel) return;
+  sel.innerHTML = verbs40.map(function(v, idx) {
+    const stem = (v[14] || '').split('/')[0].replace('वान्', 'वत्');
+    return `<option value="${idx}">${idx+1}. ${v[0]} (${v[1]}) — प्रातिपदिकम्: ${stem}</option>`;
+  }).join('');
+  renderKtavatuTable(0);
+}
+
+function renderKtavatuTable(idxStr) {
+  const v = verbs40[Number(idxStr) || 0];
+  const out = document.getElementById('ktavatu-table-out');
+  if (!v || !out) return;
+  
+  // Extract base stem
+  const rawMasc = (v[14] || 'पठितवान्').split('/')[0];
+  const rawFem = (v[15] || 'पठितवत्यः').replace('वत्यः', 'वती');
+  
+  let baseStem = rawMasc.endsWith('वान्') ? rawMasc.slice(0, -3) : 'पठित';
+  if (v[0] === 'नि+द्रा') baseStem = 'निद्राण';
+  
+  const vats = baseStem + 'वत्';
+  const van = baseStem + 'वान्';
+  const vantau = baseStem + 'वन्तौ';
+  const vantah = baseStem + 'वन्तः';
+  const vantam = baseStem + 'वन्तम्';
+  const vatah = baseStem + 'वतः';
+  const vata = baseStem + 'वता';
+  const vadbhyam = baseStem + 'वद्भ्याम्';
+  const vadbhih = baseStem + 'वद्भिः';
+  const vate = baseStem + 'वते';
+  const vadbhyah = baseStem + 'वद्भ्यः';
+  const vatoh = baseStem + 'वतोः';
+  const vatām = baseStem + 'वताम्';
+  const vati = baseStem + 'वति';
+  const vatsu = baseStem + 'वत्सु';
+
+  // Fem river-like
+  const vatiF = baseStem + 'वती';
+  const vatyauF = baseStem + 'वत्यौ';
+  const vatyahF = baseStem + 'वत्यः';
+  const vatimF = baseStem + 'वतीम्';
+  const vatihsF = baseStem + 'वतीः';
+  const vatyaF = baseStem + 'वत्या';
+  const vatibhyamF = baseStem + 'वतीभ्याम्';
+  const vatibhihF = baseStem + 'वतीभिः';
+  const vatyaiF = baseStem + 'वत्यै';
+  const vatibhyahF = baseStem + 'वतीभ्यः';
+  const vatyahsF = baseStem + 'वत्याः';
+  const vatyoF = baseStem + 'वत्योः';
+  const vatinamF = baseStem + 'वतीनाम्';
+  const vatyamF = baseStem + 'वत्याम्';
+  const vatisuF = baseStem + 'वतीषु';
+
+  const rows = [
+    ['1. प्रथमा', `${van} · ${vantau} · ${vantah}`, `${vatiF} · ${vatyauF} · ${vatyahF}`, `${vats} · ${vatiF} · ${vantah.replace('वन्तः','वन्ति')}`],
+    ['2. द्वितीया', `${vantam} · ${vantau} · ${vatah}`, `${vatimF} · ${vatyauF} · ${vatihsF}`, `${vats} · ${vatiF} · ${vantah.replace('वन्तः','वन्ति')}`],
+    ['3. तृतीया', `${vata} · ${vadbhyam} · ${vadbhih}`, `${vatyaF} · ${vatibhyamF} · ${vatibhihF}`, `${vata} · ${vadbhyam} · ${vadbhih}`],
+    ['4. चतुर्थी', `${vate} · ${vadbhyam} · ${vadbhyah}`, `${vatyaiF} · ${vatibhyamF} · ${vatibhyahF}`, `${vate} · ${vadbhyam} · ${vadbhyah}`],
+    ['5. पञ्चमी', `${vatah} · ${vadbhyam} · ${vadbhyah}`, `${vatyahsF} · ${vatibhyamF} · ${vatibhyahF}`, `${vatah} · ${vadbhyam} · ${vadbhyah}`],
+    ['6. षष्ठी', `${vatah} · ${vatoh} · ${vatām}`, `${vatyahsF} · ${vatyoF} · ${vatinamF}`, `${vatah} · ${vatoh} · ${vatām}`],
+    ['7. सप्तमी', `${vati} · ${vatoh} · ${vatsu}`, `${vatyamF} · ${vatyoF} · ${vatisuF}`, `${vati} · ${vatoh} · ${vatsu}`],
+    ['सम्बोधनम्', `हे ${van.slice(0,-1)} · ${vantau} · ${vantah}`, `हे ${vatiF.slice(0,-1)}ति · ${vatyauF} · ${vatyahF}`, `हे ${vats} · ${vatiF} · ${vantah.replace('वन्तः','वन्ति')}`]
+  ];
+
+  let bodyHtml = rows.map(function(r) {
+    return `<tr><td><strong>${r[0]}</strong></td><td class="skt col-masc">${r[1]}</td><td class="skt col-fem">${r[2]}</td><td class="skt col-neut">${r[3]}</td></tr>`;
+  }).join('');
+
+  out.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center; margin-bottom:var(--space-sm);">
+      <span class="tag tag-gold skt">धातुः: ${v[0]} (${v[1]})</span>
+      <span class="tag tag-masc skt">प्रातिपदिकम्: ${vats}</span>
+      <span class="tag tag-pos skt">प्रथमा (पुं): ${van} / ${vantau} / ${vantah}</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>विभक्तिः</th><th class="col-masc">पुँल्लिङ्गम् (एक / द्वि / बहु)</th><th class="col-fem">स्त्रीलिङ्गम् (एक / द्वि / बहु)</th><th class="col-neut">नपुंसकलिङ्गम् (एक / द्वि / बहु)</th></tr>
+        </thead>
+        <tbody>${bodyHtml}</tbody>
+      </table>
+    </div>
+  `;
+}
+
 </script>
 </body>
 </html>
